@@ -6,6 +6,19 @@ down to a single 35-colour palette.
 
 Static files. No build step, no dependencies, no framework.
 
+## Live
+
+- https://tools-skills-portfolio.vercel.app — the production alias, public.
+- https://tools-skills-portfolio-git-arena-245946-5643aa-jusnies-projects.vercel.app
+  — the branch alias. Vercel rebuilds it on every push to the working branch, so
+  it is the one to watch while a change is in progress. It sits behind Vercel
+  SSO, so it needs a signed-in session.
+
+The Vercel project is `tools-skills-portfolio` (team `jusnies-projects`), linked
+to `jusnie/Tools-Skills` with `portfolio/` as its root directory and no build
+command: this folder is served exactly as it sits in the repo, so a push is a
+deploy and nothing needs compiling.
+
 ```
 portfolio/
 ├── index.html              the page
