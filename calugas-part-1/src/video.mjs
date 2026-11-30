@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { W, H, FPS } from './lib/core.mjs';
-import { makeCanvas, renderFrame, loadTimeline } from './render.mjs';
+import { makeCanvas, renderFrame, loadTimeline, loadPlates } from './render.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+await loadPlates();
 const FF = process.env.FFMPEG || '/tmp/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2';
 
 const args = process.argv.slice(2);

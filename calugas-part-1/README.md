@@ -21,13 +21,22 @@ An animated 9:16 short built from `beat_sheet.md`, `narration_script.md`, `sourc
 
 ## How the animation is made
 
-Nothing is a still that gets zoomed. Every beat is drawn in code at **1080×1920 / 30 fps** and
-animated continuously:
+Two layers composited at **1080×1920 / 30 fps**:
+
+1. **Painted environment plates** (`assets/plates/`) — flat-vector illustrated backgrounds in the
+   reference style: sunset parade grounds, a shelled battery, a jungle camp at dusk, a memorial hill,
+   a satellite view of Luzon. Each beat slowly pushes in or drifts across its plate (Ken Burns), and the
+   plates are pre-processed (lanczos upscale + light blur + grain) so they stay clean at full frame.
+2. **Animated characters and effects drawn in code** — the slim illustrated soldier rig below, plus
+   smoke, embers, muzzle flashes, shell bursts, dust and vibration.
+
+The character rig is drawn live:
 
 - **Layered staging** — sky gradient → sun with rotating god rays → two mountain ridges → palm and
   tent silhouettes → ground plane → figures → foreground grass. Each layer has its own depth cue.
 - **Characters** are parametric: head, helmet, torso, arms, legs and props are posed per frame, so they
-  salute, march, run, cook, aim and dig. Each carries a rim light on the sun side and a cast shadow.
+  salute, march, run, cook, aim and dig. Each carries a rim light on the sun side, a cast shadow and a
+  slung rifle that swings with the pose. Proportions, outlines and shading follow the reference frames.
 - **Ambient motion in every beat** — drifting dust motes, smoke plumes, fire flicker and embers, muzzle
   flashes, shell bursts, dirt fountains, expanding sound rings, drifting light shafts, moonlit fireflies.
 - **Camera** — slow push-ins (1.00 → 1.05), a pan on the retreat and the escape, a globe-to-pin zoom on
@@ -45,8 +54,8 @@ animated continuously:
 npm install                     # @napi-rs/canvas, fontsource fonts
 export FFMPEG=/path/to/ffmpeg   # ffmpeg 6+ with libx264
 
-node src/render.mjs still 4,9,16        # preview single frames -> build/stills
-node src/render.mjs sheet               # contact sheet -> build/sheet/sheet_preview.jpg
+node src/render.mjs still 4,9,16        # preview single frames -> build/stills (PNG)
+node src/render.mjs sheet               # contact sheet -> build/sheet/sheet_preview.png
 node src/audio.mjs split                # split takes on pauses, build data/timeline.json
 node src/audio.mjs track                # mix narration -> build/voice_track.wav
 node src/video.mjs --crf=20             # render frames -> build/video_silent.mp4
@@ -57,6 +66,17 @@ ffmpeg -i build/video_silent.mp4 -i build/voice_track.wav \
 ```
 
 Rendering is about 90 ms per frame (≈2.2 minutes for the full 1,456 frames on 2 cores).
+
+## Reference match
+
+The second pass was rebuilt against the reference video (`ref`, "Every Country's Craziest Soldier"
+Part 7) and now matches its language:
+
+- illustrated environments instead of flat gradients
+- characters at roughly a fifth of frame height, standing in the plate's own ground plane
+- the same type stack: bold outlined captions, gold punch words, dark location plate with a gold rule,
+  scale-popped numbers, slanted stamps, rotated paper notes
+- soft god rays, embers and dust over every scene
 
 ## Notes on fidelity to the storyboard
 

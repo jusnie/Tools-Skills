@@ -9,6 +9,8 @@ import * as T from './lib/type.mjs';
 import * as A1 from './scenes/act1.mjs';
 import * as A2 from './scenes/act2.mjs';
 import * as A3 from './scenes/act3.mjs';
+import { SCENES2 } from './scenes2.mjs';
+import { initPlates } from './lib/plate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.__canvasLib = { createCanvas };
@@ -32,26 +34,11 @@ export function loadFonts() {
 
 export const BEATS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'beats.json'), 'utf8')).beats;
 
-const SCENES = {
-  hook: A1.hook,
-  globe: A1.globeScene,
-  bataan: A1.bataan,
-  scouts: A1.scouts,
-  fallback: A1.fallback,
-  shelled: A1.shelled,
-  cooking: A2.cooking,
-  silent: A2.silent,
-  sixteen: A2.sixteen,
-  barrage: A2.barrage,
-  didnt: A2.didnt,
-  gun: A2.gun,
-  dinner: A3.dinner,
-  buried: A3.buried,
-  escape: A3.escape,
-  medal: A3.medalScene,
-  fifty: A3.fifty,
-  cta: A3.cta,
-};
+export const SCENES = SCENES2;
+
+export async function loadPlates() {
+  await initPlates(path.join(ROOT, 'assets', 'plates'));
+}
 
 // Fixed estimate used before the voice track exists.
 export const EST_DUR = [4.1, 3.0, 3.0, 4.1, 3.3, 3.7, 3.0, 3.0, 3.0, 3.3, 3.0, 4.1, 3.3, 3.3, 4.1, 3.3, 4.8, 4.5];
@@ -124,12 +111,12 @@ export function renderFrame(ctx, beat, tLocal, frame, globalT) {
     if (a > 0) T.flash(ctx, a * 0.55);
   }
 
-  grade(ctx, getGrade(beat));
-  vignette(ctx, 0.5);
+  grade(ctx, { ...getGrade(beat), amount: 0.09 });
+  vignette(ctx, 0.34);
   // cinematic bottom scrim so figures never collide with the frame edge
   const scrim = ctx.createLinearGradient(0, H * 0.82, 0, H);
   scrim.addColorStop(0, 'rgba(0,0,0,0)');
-  scrim.addColorStop(1, 'rgba(0,0,0,0.5)');
+  scrim.addColorStop(1, 'rgba(0,0,0,0.32)');
   ctx.fillStyle = scrim;
   ctx.fillRect(0, H * 0.82, W, H * 0.18);
 
@@ -171,6 +158,7 @@ if (process.argv[1] && process.argv[1].endsWith('render.mjs')) {
   const outDir = path.join(ROOT, 'build', 'stills');
   fs.mkdirSync(outDir, { recursive: true });
   const { canvas, ctx } = makeCanvas();
+  await loadPlates();
 
   if (cmd === 'still') {
     const list = (process.argv[3] || '1,4,7,12,16').split(',').map(Number);
@@ -179,8 +167,8 @@ if (process.argv[1] && process.argv[1].endsWith('render.mjs')) {
       const tLocal = b.dur * 0.9;
       ctx.clearRect(0, 0, W, H);
       renderFrame(ctx, b, tLocal, Math.round(b.start * FPS) + Math.round(tLocal * FPS), b.start + tLocal);
-      const f = path.join(outDir, `beat-${String(n).padStart(2, '0')}.jpg`);
-      fs.writeFileSync(f, canvas.toBuffer('image/jpeg', 0.92));
+      const f = path.join(outDir, `beat-${String(n).padStart(2, '0')}.png`);
+      fs.writeFileSync(f, canvas.toBuffer('image/png'));
       console.log('wrote', f);
     }
   }
@@ -208,9 +196,9 @@ if (process.argv[1] && process.argv[1].endsWith('render.mjs')) {
       s.lineWidth = 3;
       s.strokeRect(x, y, cw, ch);
     });
-    const f = path.join(ROOT, 'build', 'sheet', 'sheet_preview.jpg');
+    const f = path.join(ROOT, 'build', 'sheet', 'sheet_preview.png');
     fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, sheet.toBuffer('image/jpeg', 0.9));
+    fs.writeFileSync(f, sheet.toBuffer('image/png'));
     console.log('wrote', f, sheet.width, sheet.height);
   }
 }
