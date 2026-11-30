@@ -1,0 +1,647 @@
+{
+  "total": 48.668,
+  "beats": [
+    {
+      "n": 1,
+      "label": "hook",
+      "scene": "hook",
+      "caption": "He wasn't a gunner. He was the cook.",
+      "highlight": [
+        "cook"
+      ],
+      "speech": "He wasn't a gunner. He was the cook.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 1400,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.05
+      },
+      "flash": true,
+      "start": 0.12,
+      "dur": 2.569,
+      "voiceDur": 2.069,
+      "voiceFile": "build/audio/beat-01.wav",
+      "wordTimes": [
+        0.02,
+        0.151414201183432,
+        0.5098165680473373,
+        0.6412307692307692,
+        1.1549408284023672,
+        1.2863550295857988,
+        1.4655562130177515,
+        1.6447573964497042
+      ]
+    },
+    {
+      "n": 2,
+      "label": "globe",
+      "scene": "globe",
+      "caption": "Part one. The Philippines.",
+      "highlight": [
+        "Philippines"
+      ],
+      "speech": "Part one. The Philippines.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 1150,
+      "cam": {
+        "type": "push",
+        "from": 1.02,
+        "to": 1.09
+      },
+      "flash": true,
+      "start": 2.689,
+      "dur": 1.9,
+      "voiceDur": 1.488,
+      "voiceFile": "build/audio/beat-02.wav",
+      "wordTimes": [
+        0.02,
+        0.23954198473282443,
+        0.5469007633587786,
+        0.711557251908397
+      ]
+    },
+    {
+      "n": 3,
+      "label": "bataan",
+      "scene": "bataan",
+      "caption": "Bataan, January 1942.",
+      "highlight": [
+        "Bataan"
+      ],
+      "speech": "Bataan. January, nineteen forty-two.",
+      "plate": {
+        "l1": "Bataan, Philippines",
+        "l2": "January 1942"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 1360,
+      "cam": {
+        "type": "zoomPin",
+        "from": 1,
+        "to": 1.16,
+        "origin": [
+          416,
+          1040
+        ]
+      },
+      "flash": true,
+      "start": 4.589,
+      "dur": 2.746,
+      "voiceDur": 2.296,
+      "voiceFile": "build/audio/beat-03.wav",
+      "wordTimes": [
+        0.02,
+        0.8900720720720721,
+        1.5982702702702705
+      ]
+    },
+    {
+      "n": 4,
+      "label": "scouts",
+      "scene": "scouts",
+      "caption": "Jose Calugas joined the Philippine Scouts at twenty-three.",
+      "highlight": [
+        "Scouts"
+      ],
+      "speech": "Jose Calugas joined the Philippine Scouts at twenty-three.",
+      "plate": {
+        "l1": "Philippine Scouts",
+        "l2": "Enlisted 1930 · Age 23"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 880,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.06
+      },
+      "flash": true,
+      "start": 7.335,
+      "dur": 3.361,
+      "voiceDur": 2.911,
+      "voiceFile": "build/audio/beat-04.wav",
+      "wordTimes": [
+        0.02,
+        0.24092664092664093,
+        0.6275482625482626,
+        0.9589382239382239,
+        1.1246332046332046,
+        1.676949806949807,
+        2.008339768339768,
+        2.1298494208494207
+      ]
+    },
+    {
+      "n": 5,
+      "label": "fallback",
+      "scene": "fallback",
+      "caption": "The Japanese pushed. Allies fell back.",
+      "highlight": [
+        "back"
+      ],
+      "speech": "The Japanese pushed. Allies fell back.",
+      "plate": {
+        "l1": "Luzon",
+        "l2": "Withdrawal to Bataan"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "pan",
+        "from": 60,
+        "to": -70
+      },
+      "flash": true,
+      "start": 10.696,
+      "dur": 2.578,
+      "voiceDur": 2.178,
+      "voiceFile": "build/audio/beat-05.wav",
+      "wordTimes": [
+        0.02,
+        0.196353591160221,
+        0.6666298342541437,
+        1.1721767955801106,
+        1.5248839779005525,
+        1.760022099447514
+      ]
+    },
+    {
+      "n": 6,
+      "label": "shelled",
+      "scene": "shelled",
+      "caption": "A battery was shelled. Every gunner, down.",
+      "highlight": [
+        "shelled"
+      ],
+      "speech": "A battery was shelled. Every gunner, down.",
+      "plate": {
+        "l1": "Culis, Bataan",
+        "l2": "Jan 16, 1942 · 2 PM"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "shake",
+        "from": 1.03,
+        "to": 1.1
+      },
+      "flash": true,
+      "shake": 1,
+      "start": 13.274,
+      "dur": 2.954,
+      "voiceDur": 2.554,
+      "voiceFile": "build/audio/beat-06.wav",
+      "wordTimes": [
+        0.02,
+        0.15116190476190475,
+        0.568495238095238,
+        0.7473523809523809,
+        1.319695238095238,
+        1.617790476190476,
+        2.130514285714286
+      ]
+    },
+    {
+      "n": 7,
+      "label": "cooking",
+      "scene": "cooking",
+      "caption": "Calugas was cooking dinner.",
+      "highlight": [
+        "cooking"
+      ],
+      "speech": "Calugas was cooking dinner.",
+      "plate": {
+        "l1": "Battery B",
+        "l2": "Mess Sergeant"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.07
+      },
+      "flash": true,
+      "start": 16.229,
+      "dur": 1.9,
+      "voiceDur": 1.456,
+      "voiceFile": "build/audio/beat-07.wav",
+      "wordTimes": [
+        0.02,
+        0.40445312499999997,
+        0.56921875,
+        0.953671875
+      ]
+    },
+    {
+      "n": 8,
+      "label": "silent",
+      "scene": "silent",
+      "caption": "Then the guns went silent.",
+      "highlight": [
+        "silent"
+      ],
+      "speech": "Then the guns went silent.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "push",
+        "from": 1.08,
+        "to": 1
+      },
+      "flash": true,
+      "start": 18.128,
+      "dur": 2.314,
+      "voiceDur": 1.764,
+      "voiceFile": "build/audio/beat-08.wav",
+      "wordTimes": [
+        0.02,
+        0.3105084745762712,
+        0.5283898305084745,
+        0.8188983050847457,
+        1.109406779661017
+      ]
+    },
+    {
+      "n": 9,
+      "label": "sixteen",
+      "scene": "sixteen",
+      "caption": "He rallied sixteen volunteers.",
+      "highlight": [
+        "sixteen"
+      ],
+      "speech": "He rallied sixteen volunteers.",
+      "plate": null,
+      "big": {
+        "text": "16",
+        "sub": "Volunteers rallied by the cook",
+        "y": 560
+      },
+      "stamp": null,
+      "captionY": 1040,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.05
+      },
+      "flash": true,
+      "start": 20.442,
+      "dur": 2.524,
+      "voiceDur": 2.074,
+      "voiceFile": "build/audio/beat-09.wav",
+      "wordTimes": [
+        0.02,
+        0.17461111111111113,
+        0.6665555555555557,
+        1.1585
+      ]
+    },
+    {
+      "n": 10,
+      "label": "barrage",
+      "scene": "barrage",
+      "caption": "Half a mile. Through the barrage.",
+      "highlight": [
+        "barrage"
+      ],
+      "speech": "Half a mile. Through the barrage.",
+      "plate": null,
+      "big": {
+        "text": "½ MILE",
+        "sub": "Under constant shelling",
+        "y": 560
+      },
+      "stamp": null,
+      "captionY": 1040,
+      "cam": {
+        "type": "shake",
+        "from": 1.05,
+        "to": 1.02
+      },
+      "flash": true,
+      "shake": 1,
+      "start": 22.966,
+      "dur": 2.096,
+      "voiceDur": 1.646,
+      "voiceFile": "build/audio/beat-10.wav",
+      "wordTimes": [
+        0.02,
+        0.21703703703703703,
+        0.3254074074074074,
+        0.6505185185185185,
+        0.9953333333333333,
+        1.143111111111111
+      ]
+    },
+    {
+      "n": 11,
+      "label": "didnt",
+      "scene": "didnt",
+      "caption": "Some turned back. He didn't.",
+      "highlight": [
+        "didn't"
+      ],
+      "speech": "Some turned back. He didn't.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "whip",
+        "from": 140,
+        "to": 0
+      },
+      "flash": true,
+      "start": 25.063,
+      "dur": 2.027,
+      "voiceDur": 1.627,
+      "voiceFile": "build/audio/beat-11.wav",
+      "wordTimes": [
+        0.02,
+        0.2502189781021898,
+        0.5955474452554744,
+        0.9754087591240876,
+        1.102029197080292
+      ]
+    },
+    {
+      "n": 12,
+      "label": "gun",
+      "scene": "gun",
+      "caption": "He fixed the gun. Fired back for hours.",
+      "highlight": [
+        "fixed"
+      ],
+      "speech": "He fixed the gun. Fired back for hours.",
+      "plate": {
+        "l1": "The gun position",
+        "l2": "Battle of Bataan"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 880,
+      "cam": {
+        "type": "shake",
+        "from": 1.02,
+        "to": 1.09
+      },
+      "flash": true,
+      "shake": 1,
+      "start": 27.09,
+      "dur": 2.705,
+      "voiceDur": 2.305,
+      "voiceFile": "build/audio/beat-12.wav",
+      "wordTimes": [
+        0.02,
+        0.16014124293785315,
+        0.4786440677966103,
+        0.6697457627118646,
+        1.0264689265536724,
+        1.3449717514124293,
+        1.5997740112994352,
+        1.7908757062146896
+      ]
+    },
+    {
+      "n": 13,
+      "label": "dinner",
+      "scene": "dinner",
+      "caption": "Then he went back to cooking.",
+      "highlight": [
+        "cooking"
+      ],
+      "speech": "Then he went back to cooking.",
+      "plate": null,
+      "big": null,
+      "stamp": {
+        "text": "Still on duty",
+        "y": 1150,
+        "rot": -0.12
+      },
+      "captionY": 900,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.07
+      },
+      "flash": true,
+      "start": 29.795,
+      "dur": 1.9,
+      "voiceDur": 1.386,
+      "voiceFile": "build/audio/beat-13.wav",
+      "wordTimes": [
+        0.02,
+        0.22553846153846152,
+        0.3385846153846154,
+        0.5441230769230768,
+        0.7496615384615384,
+        0.8627076923076922
+      ]
+    },
+    {
+      "n": 14,
+      "label": "buried",
+      "scene": "buried",
+      "caption": "Captured, he buried his medal order.",
+      "highlight": [
+        "buried"
+      ],
+      "speech": "Captured, he buried his medal order.",
+      "plate": {
+        "l1": "Bataan Death March",
+        "l2": "April 1942"
+      },
+      "big": null,
+      "stamp": {
+        "text": "Hidden",
+        "y": 1120,
+        "rot": -0.2
+      },
+      "captionY": 880,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.05
+      },
+      "flash": true,
+      "start": 31.695,
+      "dur": 2.696,
+      "voiceDur": 2.246,
+      "voiceFile": "build/audio/beat-14.wav",
+      "wordTimes": [
+        0.02,
+        0.6966744186046512,
+        0.8371162790697676,
+        1.2201395348837212,
+        1.4116511627906978,
+        1.7308372093023259
+      ]
+    },
+    {
+      "n": 15,
+      "label": "escape",
+      "scene": "escape",
+      "caption": "He faked shivers, then escaped to fight on.",
+      "highlight": [
+        "escaped"
+      ],
+      "speech": "He faked shivers, then escaped to fight on.",
+      "plate": {
+        "l1": "Pampanga",
+        "l2": "Oct 1943 · Guerrillas"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 880,
+      "cam": {
+        "type": "pan",
+        "from": -60,
+        "to": 60
+      },
+      "flash": true,
+      "start": 34.391,
+      "dur": 2.977,
+      "voiceDur": 2.527,
+      "voiceFile": "build/audio/beat-15.wav",
+      "wordTimes": [
+        0.02,
+        0.15691959798994978,
+        0.4681005025125629,
+        1.0655678391959802,
+        1.3145125628140706,
+        1.750165829145729,
+        1.8870854271356787,
+        2.1982663316582918
+      ]
+    },
+    {
+      "n": 16,
+      "label": "medal",
+      "scene": "medal",
+      "caption": "Medal of Honor. April 30th, 1945.",
+      "highlight": [
+        "Honor"
+      ],
+      "speech": "Medal of Honor. April thirtieth, nineteen forty-five.",
+      "plate": {
+        "l1": "Camp Olivas, Pampanga",
+        "l2": "April 30, 1945"
+      },
+      "big": {
+        "text": "1945",
+        "sub": null,
+        "y": 520
+      },
+      "stamp": null,
+      "captionY": 1150,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.06
+      },
+      "flash": true,
+      "start": 37.368,
+      "dur": 3.48,
+      "voiceDur": 2.93,
+      "voiceFile": "build/audio/beat-16.wav",
+      "wordTimes": [
+        0.02,
+        0.45636363636363647,
+        0.6483636363636365,
+        1.3116363636363637,
+        1.7480000000000002,
+        2.3240000000000003
+      ]
+    },
+    {
+      "n": 17,
+      "label": "fifty",
+      "scene": "fifty",
+      "caption": "The only Filipino recipient of the war. For fifty years.",
+      "highlight": [
+        "fifty"
+      ],
+      "speech": "The only Filipino recipient of the war. For fifty years.",
+      "plate": {
+        "l1": "Mt. Samat, Bataan",
+        "l2": "National Shrine"
+      },
+      "big": {
+        "text": "50+",
+        "sub": "Years the only Filipino recipient",
+        "y": 540
+      },
+      "stamp": null,
+      "captionY": 1150,
+      "cam": {
+        "type": "rise",
+        "from": 1.02,
+        "to": 1.09
+      },
+      "flash": true,
+      "start": 40.848,
+      "dur": 3.698,
+      "voiceDur": 3.098,
+      "voiceFile": "build/audio/beat-17.wav",
+      "wordTimes": [
+        0.02,
+        0.20142857142857143,
+        0.44333333333333336,
+        0.9271428571428572,
+        1.4714285714285715,
+        1.6044761904761906,
+        1.785904761904762,
+        2.1245714285714286,
+        2.306,
+        2.6083809523809522
+      ]
+    },
+    {
+      "n": 18,
+      "label": "next",
+      "scene": "cta",
+      "caption": "Which country next? Comment below. Follow for Part 2.",
+      "highlight": [
+        "next"
+      ],
+      "speech": "Which country next? Comment below. Follow for Part two.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 1700,
+      "cam": {
+        "type": "push",
+        "from": 1,
+        "to": 1.04
+      },
+      "flash": true,
+      "start": 44.546,
+      "dur": 4.122,
+      "voiceDur": 3.422,
+      "voiceFile": "build/audio/beat-18.wav",
+      "wordTimes": [
+        0.02,
+        0.3505882352941177,
+        0.8134117647058824,
+        1.2497882352941179,
+        1.7126117647058825,
+        2.2151058823529413,
+        2.611811764705883,
+        2.8101647058823533,
+        3.0746352941176474
+      ]
+    }
+  ]
+}

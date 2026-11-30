@@ -1,0 +1,434 @@
+{
+  "series": "Every Country's Craziest Soldier",
+  "part": 1,
+  "subject": "Jose Calugas",
+  "country": "Philippines",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "beats": [
+    {
+      "n": 1,
+      "label": "hook",
+      "scene": "hook",
+      "caption": "He wasn't a gunner. He was the cook.",
+      "highlight": [
+        "cook"
+      ],
+      "speech": "He wasn't a gunner. He was the cook.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 1400,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 2,
+      "label": "globe",
+      "scene": "globe",
+      "caption": "Part one. The Philippines.",
+      "highlight": [
+        "Philippines"
+      ],
+      "speech": "Part one. The Philippines.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 1150,
+      "cam": {
+        "type": "push",
+        "from": 1.02,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 3,
+      "label": "bataan",
+      "scene": "bataan",
+      "caption": "Bataan, January 1942.",
+      "highlight": [
+        "Bataan"
+      ],
+      "speech": "Bataan. January, nineteen forty-two.",
+      "plate": {
+        "l1": "Bataan, Philippines",
+        "l2": "January 1942"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 1360,
+      "cam": {
+        "type": "zoomPin",
+        "from": 1.0,
+        "to": 1.05,
+        "origin": [
+          416,
+          1040
+        ]
+      },
+      "flash": true
+    },
+    {
+      "n": 4,
+      "label": "scouts",
+      "scene": "scouts",
+      "caption": "Jose Calugas joined the Philippine Scouts at twenty-three.",
+      "highlight": [
+        "Scouts"
+      ],
+      "speech": "Jose Calugas joined the Philippine Scouts at twenty-three.",
+      "plate": {
+        "l1": "Philippine Scouts",
+        "l2": "Enlisted 1930 · Age 23"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 880,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 5,
+      "label": "fallback",
+      "scene": "fallback",
+      "caption": "The Japanese pushed. Allies fell back.",
+      "highlight": [
+        "back"
+      ],
+      "speech": "The Japanese pushed. Allies fell back.",
+      "plate": {
+        "l1": "Luzon",
+        "l2": "Withdrawal to Bataan"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "pan",
+        "from": 60,
+        "to": -70
+      },
+      "flash": true
+    },
+    {
+      "n": 6,
+      "label": "shelled",
+      "scene": "shelled",
+      "caption": "A battery was shelled. Every gunner, down.",
+      "highlight": [
+        "shelled"
+      ],
+      "speech": "A battery was shelled. Every gunner, down.",
+      "plate": {
+        "l1": "Culis, Bataan",
+        "l2": "Jan 16, 1942 · 2 PM"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "shake",
+        "from": 1.03,
+        "to": 1.05
+      },
+      "flash": true,
+      "shake": 1
+    },
+    {
+      "n": 7,
+      "label": "cooking",
+      "scene": "cooking",
+      "caption": "Calugas was cooking dinner.",
+      "highlight": [
+        "cooking"
+      ],
+      "speech": "Calugas was cooking dinner.",
+      "plate": {
+        "l1": "Battery B",
+        "l2": "Mess Sergeant"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 8,
+      "label": "silent",
+      "scene": "silent",
+      "caption": "Then the guns went silent.",
+      "highlight": [
+        "silent"
+      ],
+      "speech": "Then the guns went silent.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "push",
+        "from": 1.08,
+        "to": 1.0
+      },
+      "flash": true
+    },
+    {
+      "n": 9,
+      "label": "sixteen",
+      "scene": "sixteen",
+      "caption": "He rallied sixteen volunteers.",
+      "highlight": [
+        "sixteen"
+      ],
+      "speech": "He rallied sixteen volunteers.",
+      "plate": null,
+      "big": {
+        "text": "16",
+        "sub": "Volunteers rallied by the cook",
+        "y": 560
+      },
+      "stamp": null,
+      "captionY": 1040,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 10,
+      "label": "barrage",
+      "scene": "barrage",
+      "caption": "Half a mile. Through the barrage.",
+      "highlight": [
+        "barrage"
+      ],
+      "speech": "Half a mile. Through the barrage.",
+      "plate": null,
+      "big": {
+        "text": "½ MILE",
+        "sub": "Under constant shelling",
+        "y": 560
+      },
+      "stamp": null,
+      "captionY": 1040,
+      "cam": {
+        "type": "shake",
+        "from": 1.05,
+        "to": 1.02
+      },
+      "flash": true,
+      "shake": 1
+    },
+    {
+      "n": 11,
+      "label": "didnt",
+      "scene": "didnt",
+      "caption": "Some turned back. He didn't.",
+      "highlight": [
+        "didn't"
+      ],
+      "speech": "Some turned back. He didn't.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 900,
+      "cam": {
+        "type": "whip",
+        "from": 140,
+        "to": 0
+      },
+      "flash": true
+    },
+    {
+      "n": 12,
+      "label": "gun",
+      "scene": "gun",
+      "caption": "He fixed the gun. Fired back for hours.",
+      "highlight": [
+        "fixed"
+      ],
+      "speech": "He fixed the gun. Fired back for hours.",
+      "plate": {
+        "l1": "The gun position",
+        "l2": "Battle of Bataan"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 880,
+      "cam": {
+        "type": "shake",
+        "from": 1.02,
+        "to": 1.05
+      },
+      "flash": true,
+      "shake": 1
+    },
+    {
+      "n": 13,
+      "label": "dinner",
+      "scene": "dinner",
+      "caption": "Then he went back to cooking.",
+      "highlight": [
+        "cooking"
+      ],
+      "speech": "Then he went back to cooking.",
+      "plate": null,
+      "big": null,
+      "stamp": {
+        "text": "Still on duty",
+        "y": 1150,
+        "rot": -0.12
+      },
+      "captionY": 900,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 14,
+      "label": "buried",
+      "scene": "buried",
+      "caption": "Captured, he buried his medal order.",
+      "highlight": [
+        "buried"
+      ],
+      "speech": "Captured, he buried his medal order.",
+      "plate": {
+        "l1": "Bataan Death March",
+        "l2": "April 1942"
+      },
+      "big": null,
+      "stamp": {
+        "text": "Hidden",
+        "y": 1120,
+        "rot": -0.2
+      },
+      "captionY": 880,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 15,
+      "label": "escape",
+      "scene": "escape",
+      "caption": "He faked shivers, then escaped to fight on.",
+      "highlight": [
+        "escaped"
+      ],
+      "speech": "He faked shivers, then escaped to fight on.",
+      "plate": {
+        "l1": "Pampanga",
+        "l2": "Oct 1943 · Guerrillas"
+      },
+      "big": null,
+      "stamp": null,
+      "captionY": 880,
+      "cam": {
+        "type": "pan",
+        "from": -60,
+        "to": 60
+      },
+      "flash": true
+    },
+    {
+      "n": 16,
+      "label": "medal",
+      "scene": "medal",
+      "caption": "Medal of Honor. April 30th, 1945.",
+      "highlight": [
+        "Honor"
+      ],
+      "speech": "Medal of Honor. April thirtieth, nineteen forty-five.",
+      "plate": {
+        "l1": "Camp Olivas, Pampanga",
+        "l2": "April 30, 1945"
+      },
+      "big": {
+        "text": "1945",
+        "sub": null,
+        "y": 520
+      },
+      "stamp": null,
+      "captionY": 1150,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 17,
+      "label": "fifty",
+      "scene": "fifty",
+      "caption": "The only Filipino recipient of the war. For fifty years.",
+      "highlight": [
+        "fifty"
+      ],
+      "speech": "The only Filipino recipient of the war. For fifty years.",
+      "plate": {
+        "l1": "Mt. Samat, Bataan",
+        "l2": "National Shrine"
+      },
+      "big": {
+        "text": "50+",
+        "sub": "Years the only Filipino recipient",
+        "y": 540
+      },
+      "stamp": null,
+      "captionY": 1150,
+      "cam": {
+        "type": "rise",
+        "from": 1.02,
+        "to": 1.05
+      },
+      "flash": true
+    },
+    {
+      "n": 18,
+      "label": "next",
+      "scene": "cta",
+      "caption": "Which country next? Comment below. Follow for Part 2.",
+      "highlight": [
+        "next"
+      ],
+      "speech": "Which country next? Comment below. Follow for Part two.",
+      "plate": null,
+      "big": null,
+      "stamp": null,
+      "captionY": 1700,
+      "cam": {
+        "type": "push",
+        "from": 1.0,
+        "to": 1.04
+      },
+      "flash": true
+    }
+  ]
+}

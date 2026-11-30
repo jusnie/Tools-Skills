@@ -1,0 +1,6 @@
+# Sources
+- U.S. Army / DOD News, "Medal of Honor: Army Capt. Jose Calugas" (Katie Lange, May 3, 2023): https://www.army.mil/article/266346/medal_of_honor_army_capt_jose_calugas
+  Used for: born Dec 29, 1907 in Leon, Panay; joined the Philippine Scouts in 1930 at 23; Jan 16, 1942 attack near Culis, Bataan (about 2 p.m.); battery bombed, one gun disabled, cannoneers wounded or killed; Calugas a mess sergeant in Battery B; about 16 volunteers, about half a mile through shelling; fixed the gun and fired back for hours; went back to mess duty to feed the men; Bataan surrender April 1942; buried the Medal of Honor order; malaria and the burlap-shivering act; guerrilla spy network, escaped Oct 1943; Medal of Honor April 30, 1945 at Camp Olivas, Pampanga; only Filipino WWII recipient until June 2000; Mt. Samat memorial; died Jan 18, 1998.
+- National WWII Museum, "Sergeant Jose Calugas Medal of Honor": https://www.nationalww2museum.org/war/articles/sergeant-jose-calugas-medal-of-honor
+- Military Times Hall of Valor entry for Calugas: https://valor.militarytimes.com/?p=29616
+Notes: the map and Philippines outline in the frames are stylized drawings, not survey-accurate. Scene illustrations are artistic, not depictions of specific people.

@@ -1,0 +1,18 @@
+{
+  "series": "Every Country's Craziest Soldier",
+  "part": 1,
+  "topic": "War heroes and soldiers",
+  "country": "Philippines",
+  "subject": "Jose Calugas",
+  "hook_stat": "He wasn't a gunner. He was the cook.",
+  "received": "Medal of Honor, April 30, 1945, Camp Olivas, Pampanga",
+  "format": { "size": [1080, 1920], "fps": 30, "runtime_s": 48.67, "beats": 18 },
+  "audio": { "voice": "English documentary male (voice-00)", "music": "none", "sfx": "none" },
+  "sources": [
+    "https://www.army.mil/article/266346/medal_of_honor_army_capt_jose_calugas",
+    "https://www.nationalww2museum.org/war/articles/sergeant-jose-calugas-medal-of-honor",
+    "https://valor.militarytimes.com/?p=29616"
+  ],
+  "date": "2026-11-30",
+  "next_part_idea": "Part 2: the only soldier to be a one-man army at 16 — Audie Murphy (USA), or Leo Major (Canada), the scout who took a town alone."
+}
