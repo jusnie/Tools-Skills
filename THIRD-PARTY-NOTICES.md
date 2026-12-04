@@ -56,3 +56,26 @@ The four scenes and the portrait in `portfolio/assets/img/` were generated for
 this site, then reduced to one 35-colour palette with ImageMagick. They are not
 third-party assets. `portfolio/assets/fonts/paperboy.*` is drawn from this
 repository's own 5×7 bitmap in `portfolio/tools/pixelfont.mjs`.
+
+## pixel-art-studio
+
+- **Skill:** `skills/pixel-art-studio`
+- **Author:** Gamezxz ([Gamezxz](https://github.com/Gamezxz))
+- **Source:** https://github.com/Gamezxz/pixel-art-studio (commit `f8c246635c46`)
+- **License:** MIT, full text in [`skills/pixel-art-studio/LICENSE`](skills/pixel-art-studio/LICENSE)
+- **Changes:** none to the skill content, references or scripts. Vendored files are
+  `SKILL.md`, `README.md`, `references/` (9 craft notes plus `learned/`) and
+  `scripts/`. The upstream `docs/` site and the `pixel-art/` example outputs, which
+  are demo art rather than part of the skill, are not copied. `SKILL.md` shows an
+  absolute `/Users/game/...` path when adding `scripts/` to `sys.path`; substitute
+  wherever this repo is checked out.
+
+## codixel
+
+- **Skill:** `skills/codixel`
+- **Author:** mankidev ([mankidev](https://github.com/mankidev))
+- **Source:** https://github.com/mankidev/codixel (commit `604a9dcbcc4e`)
+- **License:** MIT, full text in [`skills/codixel/LICENSE`](skills/codixel/LICENSE)
+- **Changes:** none to the skill content or `core/pixel.js`. The upstream `images/`
+  folder, which holds the demo GIFs referenced in `SKILL.md`, is not copied; the
+  skill works without them.
