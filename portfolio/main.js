@@ -6,20 +6,121 @@
 (() => {
   'use strict';
 
-  /* ---------------- 0. loading screen: one rep per 10% of the load ---------------- */
+  /* ---------------- 0. the pointer: scroll and hover pick a folder ---------------- */
+
+  const APPS = ['work', 'art', 'tools', 'about', 'contact'];
+
+  // a desktop = a screen element with its own five folders and its own arrow
+  const desktop = (screen) => {
+    const cursor = screen.querySelector('.desk__cursor');
+    const status = screen.parentElement.querySelector('.desk__status')
+      || screen.querySelector('.desk__status');
+    const items = [...screen.querySelectorAll('.app')];
+    if (!cursor || items.length === 0) return null;
+
+    let index = 0;
+
+    const move = (i) => {
+      index = Math.max(0, Math.min(items.length - 1, i));
+      const item = items[index];
+      const app = item.querySelector('img');
+
+      // land the tip of the arrow just inside the folder, like a real pointer
+      const x = item.offsetLeft + item.offsetWidth / 2 - 2;
+      const y = item.offsetTop + (app ? app.offsetHeight * 0.62 : 15);
+      cursor.style.transform = `translate(${x}px, ${y}px)`;
+
+      items.forEach((el, n) => el.classList.toggle('app--active', n === index));
+      if (status) status.textContent = APPS[index] || '';
+    };
+
+    // hover or keyboard focus parks the arrow on that folder
+    items.forEach((el, n) => {
+      el.addEventListener('mouseenter', () => move(n));
+      el.addEventListener('focus', () => move(n));
+    });
+
+    return {
+      move,
+      get index() {
+        return index;
+      },
+      count: items.length,
+    };
+  };
+
+  // clock in the taskbar, Manila like the rest of the site
+  const tickers = [...document.querySelectorAll('.desk__clock')];
+  if (tickers.length) {
+    const clock = () => {
+      let now;
+      try {
+        now = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Manila',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }).format(new Date());
+      } catch {
+        now = new Date().toTimeString().slice(0, 5);
+      }
+      tickers.forEach((el) => { el.textContent = now; });
+    };
+    clock();
+    window.setInterval(clock, 15000);
+  }
+
+  /* ---------------- 0b. the hero desktop follows the scroll ---------------- */
+
+  const heroScreen = document.querySelector('#desk .desk__screen');
+  const heroDesk = heroScreen ? desktop(heroScreen) : null;
+
+  if (heroDesk) {
+    let framed = false;
+
+    // one folder per band of the first half-screen of scroll
+    const frame = () => {
+      framed = false;
+      const span = Math.min(window.innerHeight * 0.55, 620);
+      const raw = (window.scrollY - 24) / span;
+      const p = Math.max(0, Math.min(0.999, raw));
+      heroDesk.move(Math.floor(p * heroDesk.count));
+    };
+
+    const request = () => {
+      if (framed) return;
+      framed = true;
+      requestAnimationFrame(frame);
+    };
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    frame();
+  }
+
+  /* ---------------- 0c. boot screen: one folder per 20% of the real load ---------------- */
 
   const lift = document.getElementById('lift');
 
   if (lift) {
-    const frame = document.getElementById('lift-frame');
     const pct = document.getElementById('lift-pct');
     const bar = document.getElementById('lift-bar');
-    const repEl = document.getElementById('lift-rep');
+    const app = document.getElementById('lift-app');
+    const bootScreen = lift.querySelector('.desk__screen');
+    const boot = bootScreen ? desktop(bootScreen) : null;
+    const items = bootScreen ? [...bootScreen.querySelectorAll('.app')] : [];
 
-    // the four bench frames, warm in the cache before the first paint matters
-    const sheets = [1, 2, 3, 4].map((n) => {
+    // everything the first screen needs: wallpaper, folders, arrow, hero art
+    const sources = [
+      'assets/svg/scene-screen.svg',
+      'assets/svg/cursor.svg',
+      ...APPS.map((slug) => `assets/svg/app-${slug}.svg`),
+      'assets/svg/sprite-avatar-full.svg',
+    ];
+
+    const images = sources.map((src) => {
       const img = new Image();
-      img.src = `assets/svg/sprite-bench-${n}.svg`;
+      img.src = src;
       return img;
     });
 
@@ -36,9 +137,8 @@
       lift.remove();
       document.body.classList.remove('is-lifting');
     } else {
-      // what actually has to arrive before the page is usable
       const jobs = [
-        ...sheets.map(
+        ...images.map(
           (img) =>
             new Promise((resolve) => {
               if (img.complete) resolve();
@@ -58,7 +158,7 @@
       let done = 0;
       for (const job of jobs) job.then(() => { done += 1; });
 
-      const MIN = 1900;           // long enough to read as a lift, short enough not to annoy
+      const MIN = 1900;
       const start = performance.now();
       let shown = -1;
       let finished = false;
@@ -70,14 +170,15 @@
           bar.style.width = `${pc}%`;
           shown = pc;
         }
-        const phase = (p * 5) % 1;                        // one rep = 20% of the bar
-        const index = Math.min(4, Math.max(1, Math.floor(phase * 4) + 1));
-        if (frame.dataset.frame !== String(index)) {
-          frame.dataset.frame = String(index);
-          frame.src = sheets[index - 1].src;
+
+        // each fifth of the bar drops one folder onto the desktop
+        const unlocked = Math.min(items.length, Math.floor(p * items.length + 0.0001));
+        items.forEach((el, n) => el.classList.toggle('app--in', n < unlocked));
+
+        if (boot && unlocked > 0) {
+          boot.move(unlocked - 1);
+          if (app) app.textContent = APPS[unlocked - 1];
         }
-        const rep = Math.min(5, Math.floor(p * 5) + 1);
-        if (repEl.textContent !== String(rep)) repEl.textContent = String(rep);
       };
 
       const finish = () => {
@@ -86,9 +187,6 @@
         draw(1);
         pct.textContent = '100';
         bar.style.width = '100%';
-        frame.dataset.frame = '4';                        // hold the lockout before the fade
-        frame.src = sheets[3].src;
-        repEl.textContent = '5';
         lift.classList.add('lift--done');
         try {
           sessionStorage.setItem('lift-seen', '1');
@@ -101,14 +199,11 @@
         }, 300);
       };
 
-      // smoothstep, so the bar eases in and out instead of climbing linearly
       const ease = (t) => t * t * (3 - 2 * t);
 
       const tick = () => {
         const elapsed = performance.now() - start;
-        const real = done / jobs.length;                    // 0..1, from the actual assets
-        // the bar rises on a smooth MIN-second ramp, but can never pass 92% while
-        // anything is still in flight — slow assets show up as a stalled bar
+        const real = done / jobs.length;
         const ramp = ease(Math.min(1, elapsed / MIN));
         const p = Math.min(ramp, real >= 1 ? 1 : 0.92);
 
@@ -120,10 +215,9 @@
 
       draw(0);
       requestAnimationFrame(tick);
-      window.setTimeout(finish, 8000);        // never trap the page behind the lift
+      window.setTimeout(finish, 8000);
     }
   }
-
 
   /* ---------------- 1. mobile menu ---------------- */
 

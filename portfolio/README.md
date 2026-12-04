@@ -22,7 +22,8 @@ portfolio/
     ├── build-avatar-full.py  the 80×112 About sprite: capsule skeleton → cel bands → selout
     ├── avatar.sprite.json  the 16×16 mark, as ASCII art plus a colour key
     ├── sprites/            six 16×16 sprites for the sheet, same format
-    │   ├── bench-1..4.json  the loading-screen lift, one per bar height
+    │   ├── app-*.json       the five desktop folders, one ramp each
+    │   ├── cursor.json      the 8 × 10 arrow
     │   ├── avatar.json      the 32×32 portrait, drawn from a photo
     │   └── avatar-full.json the 80×112 full body: guard stance, hood, headphones, onyx v5
     ├── preview.py          rasterizes the generated SVGs without a browser
@@ -75,26 +76,41 @@ python3 tools/preview.py assets/svg/sprite-sheep.svg /tmp/sheep.png 8   # look a
   icon, `robots.txt`, and a print stylesheet that drops the lift, the nav and the
   shadows.
 
-## The lift
+## The desktop
 
-The page opens on a 72 × 48 bench-press scene that doubles as the loading bar.
-One rep is 20% of the bar, so `rep N of 5` and the percentage are the same fact
-told twice; the bar's height between frames is the progress.
+The page opens on a home screen, not a spinner: a 128 × 96 pixel hillside with a
+taskbar, five folders (Work, Art, Tools, About, Contact) and an arrow. Each fifth
+of the loaded bar drops one folder onto the grass and the pointer hops to it, so
+`boot:N` and the percentage are the same fact told twice.
 
-It is driven by real load, not a spinner on a timer: `main.js` waits on the four
-sprite frames, `document.fonts.ready` and `window.load`, and the bar's ramp is
-**capped at 92%** until all three resolve, so a slow asset shows up as a stalled
-bar rather than a lie. The minimum on-screen time is 1.9s (below that the lift
+The same machine is the hero art. Once it is on screen, every scroll step walks
+the pointer to the next folder and lights it up; hover or keyboard focus parks
+the arrow on a folder too, and each folder is a link into its section. One
+`desktop()` helper in `main.js` drives three of the arrows: boot screen, hero,
+and any later copy of the component.
+
+The wallpaper is generated, not drawn by hand — `tools/build-scene.py` writes
+`assets/svg/scene-screen.svg` as horizontal colour runs (sky bands, sun, clouds,
+three hills, moss, a trodden path, a fence, two trees). Run
+`python3 tools/build-scene.py` to rebuild it.
+
+The boot screen is driven by real load, not a timer: `main.js` waits on the
+wallpaper, the folders, the arrow and the About sprite, plus
+`document.fonts.ready` and `window.load`, and the bar's ramp is **capped at 92%**
+until all of them resolve, so a slow asset shows up as a stalled bar rather than
+a lie. The minimum on-screen time is 1.9s (below that the lift
 would flash), it plays once per session (`sessionStorage`), and
 `prefers-reduced-motion` removes it entirely. There is an 8s failsafe so a hung
 asset can never trap the page behind the lift.
 
-Four frames, four JSONs, same pipeline:
+Folders and pointer, same pipeline:
 
 ```bash
-for i in 1 2 3 4; do
-  node tools/pixelfont.mjs --sprite tools/sprites/bench-$i.json --out assets/svg/sprite-bench-$i.svg --scale 1
+python3 tools/build-apps.py
+for a in work art tools about contact; do
+  node tools/pixelfont.mjs --sprite tools/sprites/app-$a.json --out assets/svg/app-$a.svg --scale 1
 done
+node tools/pixelfont.mjs --sprite tools/sprites/cursor.json --out assets/svg/cursor.svg --scale 1
 ```
 
 ## The About sprite

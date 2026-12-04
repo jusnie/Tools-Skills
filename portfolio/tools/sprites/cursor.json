@@ -1,0 +1,19 @@
+{
+ "art": [
+  "a.......",
+  "aa......",
+  "aba.....",
+  "abba....",
+  "abbba...",
+  "abbbba..",
+  "abbbbba.",
+  "abbbbaa.",
+  "abbaa...",
+  "aaa....."
+ ],
+ "key": {
+  "a": "#16181f",
+  "b": "#f4efe4"
+ },
+ "scale": 1
+}

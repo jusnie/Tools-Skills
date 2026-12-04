@@ -1,0 +1,23 @@
+{
+ "art": [
+  "................",
+  "................",
+  ".bbbb...........",
+  "bccccb..........",
+  "bccccbbbbbbbbbb.",
+  "bccccccccccccccb",
+  "bccccccccccccccb",
+  "bddddddddddddddb",
+  "bddddddddddddddb",
+  "baaaaaaaaaaaaab.",
+  ".bbbbbbbbbbbbb..",
+  "................"
+ ],
+ "key": {
+  "a": "#24422f",
+  "b": "#16181f",
+  "c": "#5f8f74",
+  "d": "#356049"
+ },
+ "scale": 1
+}

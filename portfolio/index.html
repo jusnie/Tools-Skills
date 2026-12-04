@@ -42,13 +42,31 @@
 <body class="is-lifting">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- loading screen: the character benches, one rep per 10% of real load -->
+<!-- loading screen: a home screen that boots, one folder per 20% of the real load -->
 <div class="lift" id="lift" aria-hidden="true">
-  <img class="lift__frame" id="lift-frame" src="assets/svg/sprite-bench-1.svg" alt="" width="288" height="192" fetchpriority="high">
+  <div class="desk desk--boot">
+      <div class="desk__monitor">
+        <div class="desk__screen">
+          <img class="desk__wall" src="assets/svg/scene-screen.svg" alt="" width="128" height="96">
+          <ul class="desk__apps" role="list">
+            <li><span class="app" data-app="work"><img src="assets/svg/app-work.svg" alt="" width="32" height="24"><span>Work</span></span></li>
+            <li><span class="app" data-app="art"><img src="assets/svg/app-art.svg" alt="" width="32" height="24"><span>Art</span></span></li>
+            <li><span class="app" data-app="tools"><img src="assets/svg/app-tools.svg" alt="" width="32" height="24"><span>Tools</span></span></li>
+            <li><span class="app" data-app="about"><img src="assets/svg/app-about.svg" alt="" width="32" height="24"><span>About</span></span></li>
+            <li><span class="app" data-app="contact"><img src="assets/svg/app-contact.svg" alt="" width="32" height="24"><span>Contact</span></span></li>
+          </ul>
+          <img class="desk__cursor" id="lift-cursor" src="assets/svg/cursor.svg" alt="" width="16" height="20">
+          <div class="desk__bar"><span class="desk__chip">Jusnie.OS</span><span class="desk__status" id="lift-status">Work</span><span class="desk__clock" id="lift-clock">--:--</span></div>
+        </div>
+      </div>
+      <div class="desk__stand" aria-hidden="true"></div>
+      <div class="desk__foot" aria-hidden="true"></div>
+      <div class="desk__keys" aria-hidden="true"></div>
+  </div>
   <div class="lift__meter">
     <p class="lift__pct"><span id="lift-pct">0</span>%</p>
     <div class="lift__track"><span class="lift__bar" id="lift-bar"></span></div>
-    <p class="lift__reps">rep <span id="lift-rep">1</span> of 5</p>
+    <p class="lift__boot">booting <span id="lift-app">work</span></p>
   </div>
 </div>
 <noscript><style>.lift{display:none}body.is-lifting{overflow:auto}</style></noscript>
@@ -124,18 +142,26 @@
       </div>
 
       <figure class="hero__art">
-        <div class="frame">
-          <picture>
-            <source srcset="assets/img/keyart.webp" type="image/webp">
-            <img src="assets/img/keyart.png" width="384" height="216" fetchpriority="high" decoding="async" alt="Key art at night: terraced vegetable plots and a lit farmhouse under a full moon, a lantern glowing on the path, a sheep asleep by the fence">
-          </picture>
-          <div class="frame__bar">
-            <span class="frame__name">Meadowlight</span>
-            <span>Godot 4</span>
-            <span class="frame__state">In development</span>
+        <div class="desk" id="desk">
+        <div class="desk__monitor">
+          <div class="desk__screen">
+            <img class="desk__wall" src="assets/svg/scene-screen.svg" alt="" width="128" height="96">
+            <ul class="desk__apps" role="list">
+              <li><a class="app" href="#work" data-app="work"><img src="assets/svg/app-work.svg" alt="" width="32" height="24"><span>Work</span></a></li>
+              <li><a class="app" href="#art" data-app="art"><img src="assets/svg/app-art.svg" alt="" width="32" height="24"><span>Art</span></a></li>
+              <li><a class="app" href="#tools" data-app="tools"><img src="assets/svg/app-tools.svg" alt="" width="32" height="24"><span>Tools</span></a></li>
+              <li><a class="app" href="#about" data-app="about"><img src="assets/svg/app-about.svg" alt="" width="32" height="24"><span>About</span></a></li>
+              <li><a class="app" href="#contact" data-app="contact"><img src="assets/svg/app-contact.svg" alt="" width="32" height="24"><span>Contact</span></a></li>
+            </ul>
+            <img class="desk__cursor" id="desk-cursor" src="assets/svg/cursor.svg" alt="" width="16" height="20">
+            <div class="desk__bar"><span class="desk__chip">Jusnie.OS</span><span class="desk__status" id="desk-status">Work</span><span class="desk__clock" id="desk-clock">--:--</span></div>
           </div>
         </div>
-        <figcaption>Key art, drawn at 384 × 216 and scaled up as pixels, not filters.</figcaption>
+        <div class="desk__stand" aria-hidden="true"></div>
+        <div class="desk__foot" aria-hidden="true"></div>
+        <div class="desk__keys" aria-hidden="true"></div>
+        </div>
+        <figcaption>A small computer on a hillside. Scroll and the pointer walks the folders.</figcaption>
       </figure>
     </div>
   </section>
