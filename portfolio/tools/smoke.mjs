@@ -1,6 +1,6 @@
 /* Headless smoke test: boots index.html in jsdom and checks what a browser
    would need, without one. Catches runtime errors, dead selectors and broken
-   asset paths — includes the srcset sources, not just the fallbacks.
+   asset paths in the scene, the desktop folders and the works grid.
 
    npm i jsdom && node tools/smoke.mjs */
 
@@ -16,23 +16,85 @@ const dom = new JSDOM(html, { url: 'http://localhost/', pretendToBeVisual: true,
 const { window } = dom;
 const doc = window.document;
 
-window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-window.IntersectionObserver = class {
-  constructor(cb) {
-    this.cb = cb;
-  }
-  observe(target) {
-    this.cb([{ isIntersecting: true, target }]);
-  }
+const problems = [];
+
+window.matchMedia = (query) => ({
+  matches: false,
+  media: query,
+  addEventListener() {},
+  removeEventListener() {},
+  addListener() {},
+  removeListener() {},
+});
+
+// jsdom has no layout, so give every SVG shape a box: enough for the pointer maths
+window.SVGElement.prototype.getBBox = function getBBox() {
+  const w = Number(this.getAttribute('width')) || 11;
+  const h = Number(this.getAttribute('height')) || 7;
+  return { x: 76, y: 56, width: w, height: h };
 };
-Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async () => {} } });
-/* the boot screen is a once-per-session animation, so the harness opts out of it
-   (it needs real image loading and rAF timing) and only checks the markup */
-if (!doc.getElementById('lift')) problems.push('missing the loading screen');
-window.sessionStorage.setItem('lift-seen', '1');
+window.Element.prototype.getBoundingClientRect = function getBoundingClientRect() {
+  return { x: 0, y: 0, top: 0, left: 0, width: 1280, height: 800, right: 1280, bottom: 800 };
+};
+
+/* ---------- markup ---------- */
+
+const need = [
+  ['#scene', 'the room'],
+  ['#cursor', 'the pointer'],
+  ['#clock-h', 'the hour'],
+  ['#clock-m', 'the minute'],
+  ['#hint', 'the enter hint'],
+  ['#hint-walk', 'the walk hint'],
+  ['#works', 'the works section'],
+  ['#about', 'the about section'],
+  ['#contact', 'the contact section'],
+];
+
+for (const [selector, label] of need) {
+  if (!doc.querySelector(selector)) problems.push(`missing ${label} (${selector})`);
+}
+
+const apps = [...doc.querySelectorAll('#scene .app')];
+if (apps.length !== 5) problems.push(`expected five desktop folders, found ${apps.length}`);
+apps.forEach((a) => {
+  if (!a.getAttribute('href')) problems.push(`folder ${a.dataset.app} is not a link`);
+  if (!a.querySelector('text')) problems.push(`folder ${a.dataset.app} has no label`);
+});
+
+const cards = doc.querySelectorAll('.card');
+if (cards.length < 4) problems.push(`expected four works cards, found ${cards.length}`);
+
+/* ---------- every local asset the page points at ---------- */
+
+const refs = new Set();
+const collect = (attr) => {
+  doc.querySelectorAll(`[${attr}]`).forEach((el) => {
+    const v = el.getAttribute(attr);
+    if (v && !/^(https?:|mailto:|#|data:)/.test(v)) refs.add(v);
+  });
+};
+collect('src');
+collect('href');
+
+for (const ref of refs) {
+  if (!existsSync(resolve(root, ref))) problems.push(`missing asset: ${ref}`);
+}
+if (refs.size < 4) problems.push(`only ${refs.size} local assets referenced, expected the scene set`);
+
+/* ---------- ids stay unique ---------- */
+
+const seen = new Set();
+doc.querySelectorAll('[id]').forEach((el) => {
+  if (seen.has(el.id)) problems.push(`duplicate id: ${el.id}`);
+  seen.add(el.id);
+});
+
+/* ---------- the script ---------- */
 
 const errors = [];
 window.addEventListener('error', (event) => errors.push(String(event.error || event.message)));
+window.addEventListener('unhandledrejection', (event) => errors.push(String(event.reason)));
 
 try {
   window.eval(readFileSync(`${root}/main.js`, 'utf8'));
@@ -40,88 +102,28 @@ try {
   errors.push(String(error));
 }
 
-const problems = [];
-const $ = (selector) => doc.querySelector(selector);
-
-/* every local asset referenced from markup exists */
-const refs = [...doc.querySelectorAll('img[src], link[href], source[srcset]')].map(
-  (el) => el.getAttribute('src') || el.getAttribute('href') || el.getAttribute('srcset')
-);
-for (const ref of refs) {
-  if (!ref || ref.startsWith('http') || ref.startsWith('#') || ref.startsWith('mailto:')) continue;
-  if (!existsSync(resolve(root, ref))) problems.push(`missing asset: ${ref}`);
-}
-
-/* the font the display type depends on */
-if (!existsSync(resolve(root, 'assets/fonts/paperboy.woff2'))) problems.push('missing display font');
-
-/* structure: one h1, then sections in reading order, no leftover game */
-if (doc.querySelectorAll('h1').length !== 1) problems.push('expected exactly one h1');
-if (doc.querySelector('canvas')) problems.push('canvas found: the cabinet was removed');
-if (!doc.getElementById('art')) problems.push('missing the art section');
-if (doc.querySelectorAll('.sprite-set li').length !== 7) problems.push('expected seven sprites');
-for (const image of doc.querySelectorAll('img')) {
-  if (!image.hasAttribute('alt')) problems.push(`img without alt: ${image.getAttribute('src')}`);
-}
-
-/* nav: every link points at a real section, and the spy marks the current one */
-const navLinks = [...doc.querySelectorAll('.nav__links a')];
-if (navLinks.length !== 5) problems.push(`expected five nav links, found ${navLinks.length}`);
-for (const link of navLinks) {
-  const target = doc.querySelector(link.getAttribute('href'));
-  if (!target) problems.push(`nav link points nowhere: ${link.getAttribute('href')}`);
-}
-const current = navLinks.filter((link) => link.getAttribute('aria-current') === 'true');
-if (current.length !== 1) problems.push(`expected one current nav link, found ${current.length}`);
-
-/* copy button writes the address it advertises, and says so out loud */
-const copy = $('[data-copy]');
-if (!copy) problems.push('missing copy button');
-const status = $('#copy-status');
-if (!status) problems.push('missing the copy status region');
-else if (status.getAttribute('role') !== 'status') problems.push('copy status is not a live region');
-
-/* wayfinding and machine-readable bits */
-if (!$('#nav-progress')) problems.push('missing the read-position bar');
-const ld = doc.querySelector('script[type="application/ld+json"]');
-if (!ld) problems.push('missing structured data');
-else {
-  try {
-    const data = JSON.parse(ld.textContent);
-    if (data['@type'] !== 'Person') problems.push('structured data is not a Person');
-  } catch {
-    problems.push('structured data is not valid JSON');
-  }
-}
-for (const link of doc.querySelectorAll('a[target="_blank"]')) {
-  const rel = link.getAttribute('rel') || '';
-  if (!rel.includes('noopener')) problems.push(`external link without noopener: ${link.textContent.trim()}`);
-}
-
-/* one h1, then sections in order, no skipped levels */
-const levels = [...doc.querySelectorAll('h1, h2, h3')].map((h) => Number(h.tagName[1]));
-for (let i = 1; i < levels.length; i += 1) {
-  if (levels[i] - levels[i - 1] > 1) problems.push(`heading jumps from h${levels[i - 1]} to h${levels[i]}`);
-}
-
-/* mobile menu opens, closes on Escape */
-const toggle = $('.nav__toggle');
-const menu = doc.getElementById('nav-menu');
-if (!toggle || !menu) problems.push('missing mobile menu');
-else {
-  toggle.click();
-  if (menu.hidden) problems.push('menu did not open');
-  doc.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-  if (!menu.hidden) problems.push('Escape did not close the menu');
+// a scroll and a resize should not throw after the first paint
+try {
+  window.dispatchEvent(new window.Event('scroll'));
+  window.dispatchEvent(new window.Event('resize'));
+  window.requestAnimationFrame(() => {});
+} catch (error) {
+  errors.push(String(error));
 }
 
 for (const error of errors) problems.push(`runtime: ${error}`);
 
-console.log(`assets checked: ${refs.length}`);
-console.log(`scripts: ${errors.length === 0 ? 'no runtime errors' : errors.length + ' errors'}`);
+/* ---------- report ---------- */
+
+console.log(`assets checked: ${refs.size}`);
+console.log(`folders: ${apps.length} · cards: ${cards.length}`);
+console.log(`scripts: ${errors.length ? 'errors' : 'no runtime errors'}`);
+console.log('');
+
 if (problems.length) {
-  console.log('\nFAIL');
-  for (const problem of problems) console.log(' -', problem);
+  for (const p of problems) console.log('FAIL', p);
   process.exit(1);
 }
-console.log('\nPASS');
+
+console.log('PASS');
+process.exit(0);

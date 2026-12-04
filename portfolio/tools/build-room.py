@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Builds the pixel room as a static SVG and splices it into index.html.
+
+This is the DeskHero scene from the Next.js version, ported to plain SVG: every
+coordinate, colour and outline rule is the original's, so the monitor, the desk
+and the wall clock sit exactly where they did. Two things changed on purpose:
+
+  * the monitor no longer shows falling code, it shows the home screen (a grass
+    wallpaper with folders), and the folders are real links;
+  * `#cursor` is the pointer that main.js walks from folder to folder.
+
+Run:  python3 tools/build-room.py
+"""
+import pathlib
+
+INK = '#2b1a10'
+WALL, WALL_D, WALL_DD = '#d9b48c', '#cfa67c', '#c49a70'
+FLOOR, FLOOR_D, FLOOR_L = '#8a5a3b', '#6b422a', '#9c6a47'
+WOOD, WOOD_D, WOOD_M, WOOD_L = '#7a4a2e', '#4a2f1e', '#5c3a24', '#a9744f'
+CREAM, CREAM_D, CREAM_DD = '#f6e3c5', '#e8c39e', '#e0ac78'
+TERRA, TERRA_D = '#a9503a', '#8a3a2a'
+OLIVE, OLIVE_L = '#6f7a45', '#8a9a55'
+GOLD, GOLD_L, GLOW = '#f0c070', '#fff1c9', '#fff8ea'
+SAND, SAND_D = '#f0d9b5', '#c8915f'
+FUR, STRIPE = '#c8915f', '#8a5a3b'
+
+SCENE = (6, 6, 208, 176)          # what the hero frames when it is zoomed out
+SCREEN = (74, 50, 72, 42)         # the monitor's picture, and where the zoom ends
+UI = 'font-family="VT323, Courier New, monospace" '
+
+out = []
+
+
+def R(x, y, w, h, f, cls='', style=''):
+    a = f' x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}"'
+    if cls:
+        a += f' class="{cls}"'
+    if style:
+        a += f' style="{style}"'
+    out.append(f'<rect{a}/>')
+
+
+def P(d, f, cls='', style=''):
+    a = f' d="{d}" fill="{f}"'
+    if cls:
+        a += f' class="{cls}"'
+    if style:
+        a += f' style="{style}"'
+    out.append(f'<path{a}/>')
+
+
+def sprite(parts, line=INK):
+    """Rectangles with the same 1px dark outline the Next.js Sprite drew."""
+    for p in parts:
+        R(p[0] - 1, p[1], p[2] + 2, p[3], line)
+        R(p[0], p[1] - 1, p[2], p[3] + 2, line)
+    for p in parts:
+        R(p[0], p[1], p[2], p[3], p[4])
+
+
+# ---------------------------------------------------------------- 5 x 7 font
+# Straight out of components/PixelText.js so the room's lettering is identical.
+G = {
+    'A': '01110 10001 10001 11111 10001 10001 10001', 'C': '01111 10000 10000 10000 10000 10000 01111',
+    'E': '11111 10000 10000 11110 10000 10000 11111', 'I': '11111 00100 00100 00100 00100 00100 11111',
+    'J': '00111 00010 00010 00010 00010 10010 01100', 'K': '10001 10010 10100 11000 10100 10010 10001',
+    'L': '10000 10000 10000 10000 10000 10000 11111', 'M': '10001 11011 10101 10101 10001 10001 10001',
+    'N': '10001 11001 11001 10101 10011 10011 10001', 'O': '01110 10001 10001 10001 10001 10001 01110',
+    'R': '11110 10001 10001 11110 10100 10010 10001', 'S': '01111 10000 10000 01110 00001 00001 11110',
+    'U': '10001 10001 10001 10001 10001 10001 01110', 'W': '10001 10001 10001 10101 10101 11011 10001',
+    'Y': '10001 10001 01010 00100 00100 00100 00100', 'D': '11110 10001 10001 10001 10001 10001 11110',
+    'H': '10001 10001 10001 11111 10001 10001 10001', 'T': '11111 00100 00100 00100 00100 00100 00100',
+    'B': '11110 10001 10001 11110 10001 10001 11110', 'F': '11111 10000 10000 11110 10000 10000 10000',
+    'G': '01111 10000 10000 10111 10001 10001 01111', 'P': '11110 10001 10001 11110 10000 10000 10000',
+    'V': '10001 10001 10001 10001 10001 01010 00100', 'X': '10001 10001 01010 00100 01010 10001 10001',
+    'Z': '11111 00001 00010 00100 01000 10000 11111', 'Q': '01110 10001 10001 10001 10101 10010 01101',
+    '0': '01110 10001 10011 10101 11001 10001 01110', '1': '00100 01100 00100 00100 00100 00100 01110',
+    '2': '01110 10001 00001 00010 00100 01000 11111', '3': '11110 00001 00001 01110 00001 00001 11110',
+    '4': '00010 00110 01010 10010 11111 00010 00010', '5': '11111 10000 11110 00001 00001 10001 01110',
+    '6': '00110 01000 10000 11110 10001 10001 01110', '7': '11111 00001 00010 00100 01000 01000 01000',
+    '8': '01110 10001 10001 01110 10001 10001 01110', '9': '01110 10001 10001 01111 00001 00010 01100',
+    ':': '00000 00100 00100 00000 00100 00100 00000',
+    ' ': '00000 00000 00000 00000 00000 00000 00000',
+    '.': '00000 00000 00000 00000 00000 00110 00110',
+}
+
+
+def px_path(text, x=0, y=0):
+    d = ''
+    for i, ch in enumerate(text.upper()):
+        for r, row in enumerate(G.get(ch, '').split(' ')):
+            for c, bit in enumerate(row):
+                if bit == '1':
+                    d += f'M{x + i * 6 + c} {y + r}h1v1h-1z'
+    return d
+
+
+def px(text, x, y, fill):
+    P(px_path(text, x, y), fill)
+
+
+def px_width(text):
+    return len(text) * 6 - 1
+
+
+# ---------------------------------------------------------------- the desk icons
+# Each icon is a character grid; one character is one unit, which is one screen
+# pixel once the hero is zoomed in (about 20px on a laptop).
+ICONS = {
+    'works': ('kkkkkk....', 'kllllk....', 'kllllkkkkk', 'kllllllllk', 'kmmmmmmmmk', 'kddddddddk', 'kkkkkkkkkk'),
+    'about': ('kkkkkk....', 'kllllk....', 'kllllkkkkk', 'kllllllllk', 'kmmmmmmmmk', 'kddddddddk', 'kkkkkkkkkk'),
+    'contact': ('kkkkkk....', 'kllllk....', 'kllllkkkkk', 'kllllllllk', 'kmmmmmmmmk', 'kddddddddk', 'kkkkkkkkkk'),
+    'github': ('kkkkkkkkkk', 'kllllllllk', 'kggggggggk', 'kgkggkgggk', 'kggggggggk', 'kgdgggggck', 'kkkkkkkkkk'),
+    'email': ('kkkkkkkkkk', 'kwwwwwwwwk', 'kwkwwwwkwk', 'kwwkwwkwwk', 'kwwwkkwwwk', 'kwwwwwwwwk', 'kkkkkkkkkk'),
+}
+
+RAMPS = {
+    'works': {'l': '#d8674a', 'm': '#b4441f', 'd': '#7a2a12'},
+    'about': {'l': '#e0ac78', 'm': '#c8915f', 'd': '#8a5a3b'},
+    'contact': {'l': '#8a9a55', 'm': '#6f7a45', 'd': '#48502c'},
+    'github': {'l': SAND_D, 'g': '#3b2416', 'd': CREAM_D, 'c': GOLD},
+    'email': {'w': CREAM},
+}
+
+APPS = [
+    ('works', 'WORKS', '#works', 'Folder'),
+    ('about', 'ABOUT', '#about', 'Folder'),
+    ('contact', 'CONTACT', '#contact', 'Folder'),
+    ('github', 'GITHUB', 'https://github.com/jusnie', 'App'),
+    ('email', 'EMAIL', 'mailto:hello@jusnie.dev', 'App'),
+]
+
+CURSOR = ('kk...', 'kwk..', 'kwwk.', 'kwwwk', 'kwwkk', 'kwk..', 'kk...')
+
+
+def grid(x, y, rows, colours, line=INK):
+    """Emit an icon grid as merged horizontal runs, one rect per run."""
+    for r, row in enumerate(rows):
+        start, ch = None, None
+        for c, cell in enumerate(row + '.'):
+            if cell != ch:
+                if ch is not None and ch != '.':
+                    R(x + start, y + r, c - start, 1, line if ch == 'k' else colours[ch])
+                start, ch = c, cell
+
+
+# ---------------------------------------------------------------- the room
+out.append(
+    '<style>'
+    '.ui{font-family:VT323,Courier New,monospace;letter-spacing:.02px;text-transform:uppercase;'
+    'user-select:none;pointer-events:none}'
+    '.app .sel{opacity:0}'
+    '.app .chip{fill:' + INK + '}'
+    '.win-night,.sky-night{display:none}'
+    '.is-night .win-night,.is-night .sky-night{display:inline}'
+    '.is-night .win-day,.is-night .sky-day{display:none}'
+    '#cursor{transition:transform .16s steps(3,end)}'
+    '.blink{animation:blink 1s steps(1) infinite}'
+    '.tail{animation:blink 1.6s steps(1) infinite}'
+    '.tail2{animation:blink 1.6s steps(1) -.8s infinite}'
+    '.breathe{animation:breathe 3s steps(1) infinite}'
+    '.zzz{animation:steam 3s steps(6) infinite both}'
+    '.twinkle{animation:blink 2.4s steps(1) infinite}'
+    '.steam{animation:steam 1.8s steps(5) infinite both}'
+    '.cloud{animation:drift 8s steps(16) infinite alternate}'
+    '@keyframes blink{50%{opacity:0}}'
+    '@keyframes steam{0%{transform:translateY(2px);opacity:0}40%{opacity:.9}'
+    '100%{transform:translateY(-6px);opacity:0}}'
+    '@keyframes breathe{50%{transform:translateY(1px)}}'
+    '@keyframes drift{to{transform:translateX(12px)}}'
+    '@media (prefers-reduced-motion:reduce){.blink,.tail,.tail2,.breathe,.zzz,.twinkle,.steam,'
+    '.cloud{animation:none}.tail2{opacity:0}}'
+    '</style>')
+
+out.append('<defs>')
+out.append('<pattern id="wall" width="16" height="16" patternUnits="userSpaceOnUse">'
+           f'<rect width="16" height="16" fill="{WALL}"/><rect width="2" height="16" fill="{WALL_D}"/>'
+           f'<path d="M9 3h1v1h1v1h-1v1H9V5H8V4h1zM9 11h1v1H9z" fill="{WALL_DD}"/></pattern>')
+out.append('<pattern id="floor" width="48" height="16" patternUnits="userSpaceOnUse" y="144">'
+           f'<rect width="48" height="16" fill="{FLOOR}"/>'
+           f'<path d="M0 0h48v1H0zM0 8h48v1H0zM12 1h1v7h-1zM36 9h1v7h-1z" fill="{FLOOR_D}"/>'
+           f'<path d="M18 3h8v1h-8zM2 12h6v1H2z" fill="{FLOOR_L}"/></pattern>')
+out.append(f'<clipPath id="screen-clip"><rect x="{SCREEN[0]}" y="{SCREEN[1]}" width="{SCREEN[2]}" height="{SCREEN[3]}"/></clipPath>')
+out.append('<g id="px-glyphs">')
+for ch, rows in G.items():
+    if ch == ' ':
+        continue
+    out.append(f'<g id="px-{ch}"><path d="{px_path(ch)}"/></g>')
+out.append('</g>')
+out.append('</defs>')
+
+# wall, floor, skirting
+R(-600, -600, 1400, 744, 'url(#wall)')
+R(-600, 144, 1400, 700, 'url(#floor)')
+R(-600, 140, 1400, 4, WOOD_L)
+R(-600, 144, 1400, 2, WOOD_D)
+
+# string lights: 24 bulbs, each one twinkling out of step with its neighbours
+for i in range(24):
+    x, y = -10 + i * 11, 6 + [0, 3, 4, 3][i % 4]
+    R(x, y, 11, 1, WOOD_M)
+    R(x + 4, y + 1, 3, 4, GOLD if i % 2 else GOLD_L, 'twinkle', f'animation-delay:{"%.1f" % (-(i % 3) * 0.8)}s')
+
+# window, with a Philippine day behind it or a night sky
+sprite([[12, 20, 46, 44, WOOD]])
+R(15, 23, 40, 38, '#3b2a3f', 'win-night')
+R(15, 23, 40, 38, CREAM, 'win-day')
+out.append('<g class="win-night">')
+P('M42 27h6v1h2v2h1v6h-1v2h-2v1h-6v-1h3v-2h2v-6h-2v-2h-3z', GOLD_L)
+for i, (x, y) in enumerate([(19, 27), (28, 34), (22, 44), (47, 45), (37, 25)]):
+    R(x, y, 1, 1, GLOW, 'twinkle', f'animation-delay:{"%.1f" % (-i * 0.5)}s')
+out.append('</g>')
+out.append('<g class="win-day">')
+R(44, 27, 7, 7, GOLD)
+out.append('<g class="cloud">')
+R(18, 32, 12, 3, GLOW)
+R(21, 29, 6, 3, GLOW)
+out.append('</g>')
+out.append('</g>')
+# skyline: buildings, dark by day and lit by night
+P('M15 61V50h6v4h4v-9h8v11h5v-6h7v3h4v-7h6v15z', '#b9906b', 'sky-day')
+P('M15 61V50h6v4h4v-9h8v11h5v-6h7v3h4v-7h6v15z', '#1d1220', 'sky-night')
+for x, y in [(27, 48), (30, 52), (41, 53), (51, 50), (17, 53)]:
+    R(x, y, 1, 2, GOLD, 'sky-night')
+R(34, 23, 2, 38, WOOD)
+R(15, 41, 40, 2, WOOD)
+sprite([[10, 65, 50, 3, WOOD_L]])
+# curtains, and their folds
+sprite([[8, 17, 8, 30, TERRA], [8, 47, 5, 18, TERRA], [54, 17, 8, 30, TERRA], [57, 47, 5, 18, TERRA], [6, 15, 58, 3, WOOD_D]])
+P('M10 20h1v26h-1zM13 20h1v26h-1zM57 20h1v26h-1zM60 20h1v26h-1z', TERRA_D)
+
+# framed picture: a little landscape, because every wall has one
+sprite([[86, 18, 30, 22, WOOD]])
+R(89, 21, 24, 16, SAND)
+P('M89 37v-4h3v-3h3v-3h1v1h2v-1h1v3h3v3h2v-5h1v-1h2v2h3v5h2v4z', FLOOR)
+R(92, 23, 4, 4, '#c8603f')
+
+# shelf: books, a record, a plant
+sprite([[146, 42, 56, 3, FLOOR]])
+sprite([[150, 28, 4, 13, TERRA], [155, 31, 4, 10, SAND_D], [160, 29, 5, 12, SAND], [166, 33, 3, 8, OLIVE], [170, 27, 4, 14, WOOD]])
+for x in (150, 155, 160, 170):
+    R(x, 34, 5 if x == 160 else 4, 1, WOOD_D)
+sprite([[187, 34, 10, 7, TERRA], [190, 26, 4, 7, OLIVE], [186, 28, 3, 4, OLIVE_L], [195, 24, 3, 6, OLIVE_L]])
+R(150, 45, 2, 5, WOOD_D)
+R(196, 45, 2, 5, WOOD_D)
+
+# rug
+R(44, 154, 96, 14, TERRA)
+R(48, 156, 88, 10, CREAM_D)
+R(52, 158, 80, 6, SAND_D)
+for i in range(10):
+    R(56 + i * 8, 160, 2, 2, CREAM)
+
+# desk
+sprite([[18, 116, 6, 46, WOOD], [196, 116, 6, 46, WOOD]])
+sprite([[14, 108, 192, 3, SAND_D], [16, 111, 188, 7, FLOOR]])
+P('M20 109h30v1H20zM90 109h46v1H90zM170 109h24v1h-24z', CREAM_DD)
+sprite([[28, 118, 34, 12, FLOOR]])
+R(41, 123, 8, 2, GOLD)
+
+# system unit on the floor, cast shadow included
+R(142, 162, 56, 3, WOOD_M)
+sprite([[146, 122, 48, 38, CREAM_D], [149, 160, 6, 2, WOOD_D], [185, 160, 6, 2, WOOD_D]])
+R(146, 122, 48, 2, CREAM)
+R(192, 124, 2, 36, SAND_D)
+px('JUANIE', 170 - px_width('JUANIE') // 2, 128, WOOD_D)
+px('CUENCA', 170 - px_width('CUENCA') // 2, 138, WOOD_D)
+for y in (149, 152, 155):
+    R(152, y, 24, 1, FLOOR)
+R(182, 150, 6, 6, WOOD_D)
+R(184, 152, 2, 2, GOLD, 'blink')
+for x, y in [(148, 125), (189, 125), (148, 157), (189, 157)]:
+    R(x, y, 1, 1, WOOD_D)
+P('M146 134h-6v-16h-2v18h8zM146 146h-12v-28h-2v30h14z', INK)
+
+# floor plant
+out.append('<g transform="translate(11 6)">')
+sprite([[-2, 148, 14, 14, TERRA], [-4, 145, 18, 3, '#c8603f'], [4, 124, 2, 20, OLIVE],
+        [-4, 128, 8, 5, OLIVE_L], [6, 120, 8, 5, OLIVE_L], [6, 134, 9, 5, OLIVE], [-3, 117, 7, 5, OLIVE]])
+out.append('</g>')
+
+# ---------------------------------------------------------------- monitor
+sprite([[70, 46, 80, 52, WOOD], [104, 98, 12, 6, WOOD_M], [92, 104, 36, 3, WOOD_M]])
+R(72, 48, 76, 46, WOOD_D)
+R(SCREEN[0], SCREEN[1], SCREEN[2], SCREEN[3], INK)
+R(70, 46, 80, 1, WOOD_L)
+
+# ---- inside the screen: the home screen
+out.append('<g clip-path="url(#screen-clip)">')
+out.append(f'<image x="{SCREEN[0]}" y="{SCREEN[1]}" width="{SCREEN[2]}" height="{SCREEN[3]}" '
+           f'preserveAspectRatio="none" href="assets/svg/desk-wallpaper.svg"/>')
+# taskbar
+R(SCREEN[0], SCREEN[1] + 37, SCREEN[2], 5, INK)
+R(SCREEN[0] + 1.5, SCREEN[1] + 38.2, 17, 2.6, TERRA)
+out.append(f'<text x="{SCREEN[0] + 3}" y="{SCREEN[1] + 40.2}" class="ui ui--chip" {UI}font-size="1.9" '
+           f'fill="{CREAM}">JUANIE.OS</text>')
+out.append(f'<text x="{SCREEN[0] + 22}" y="{SCREEN[1] + 40.4}" class="ui" id="desk-status" {UI}font-size="2.2" fill="{CREAM}">works</text>')
+out.append(f'<text x="{SCREEN[0] + 70.5}" y="{SCREEN[1] + 40.4}" class="ui ui--clock" id="bar-clock" '
+           f'text-anchor="end" {UI}font-size="2.2" fill="{GOLD}">--:--</text>')
+
+# the five icons, spread evenly across the desk
+STEP = 14.25
+FIRST = SCREEN[0] + 2.5
+TOP_I = SCREEN[1] + 6
+for i, (slug, label, href, kind) in enumerate(APPS):
+    x = FIRST + i * STEP
+    out.append(f'<a href="{href}" class="app" data-app="{slug}" aria-label="{label} {kind}">')
+    R(x - 0.9, TOP_I - 0.9, 11.8, 8.8, '#fff8ea', 'sel')
+    grid(x, TOP_I, ICONS[slug], RAMPS[slug])
+    chip_w = round(len(label) * 1.15 + 1.2, 1)
+    out.append(f'<rect class="chip" x="{round(x + 4 - chip_w / 2, 1)}" y="{TOP_I + 7.6}" width="{chip_w}" height="3.4"/>')
+    out.append(f'<text class="ui ui--label" x="{x + 4}" y="{TOP_I + 10.2}" text-anchor="middle" '
+               f'{UI}font-size="2.1" fill="{CREAM}">{label}</text>')
+    out.append('</a>')
+out.append('</g>')
+
+# the pointer, parked on the first icon; main.js moves it
+out.append('<g id="cursor" transform="translate(81.5 59)">')
+grid(0, 0, CURSOR, {'w': CREAM})
+out.append('</g>')
+
+R(142, 95, 3, 2, GOLD, 'blink')
+# webcam
+sprite([[136, 38, 12, 12, GOLD]])
+P('M139 41h1v1h-1zM143 41h1v1h-1zM139 44h1v1h5v-1h1v1h-1v1h-5v-1h-1z', WOOD_D)
+
+# wall clock, showing Philippine time
+sprite([[19, 84, 41, 22, WOOD], [23, 106, 5, 1, WOOD_D], [51, 106, 5, 1, WOOD_D], [34, 81, 11, 2, SAND_D]])
+R(22, 86, 35, 18, INK)
+out.append(f'<g id="clock-h" transform="translate(25 88)" fill="{GOLD}"><use href="#px-0"/><use href="#px-0" x="6"/></g>')
+out.append('<g class="blink"><rect x="38" y="90" width="2" height="1" fill="#f0c070"/><rect x="38" y="93" width="2" height="1" fill="#f0c070"/></g>')
+out.append(f'<g id="clock-m" transform="translate(43 88)" fill="{GOLD}"><use href="#px-0"/><use href="#px-0" x="6"/></g>')
+out.append('<g transform="translate(27 97) scale(.7)">')
+px('PH ', 0, 0, CREAM_D)
+out.append('<g id="ampm-am">' + f'<path d="{px_path("AM", 18, 0)}" fill="{CREAM_D}"/></g>')
+out.append('<g id="ampm-pm" style="display:none">' + f'<path d="{px_path("PM", 18, 0)}" fill="{CREAM_D}"/></g>')
+out.append('</g>')
+
+# coffee, still hot
+sprite([[65, 97, 9, 10, CREAM], [75, 99, 2, 5, CREAM]])
+R(65, 101, 9, 3, TERRA)
+for i, x in enumerate((66, 70)):
+    out.append(f'<g class="steam" style="animation-delay:{i * 0.9}s">')
+    R(x, 91, 2, 3, GLOW)
+    R(x + 1, 87, 2, 3, GLOW)
+    out.append('</g>')
+
+# keyboard and mouse
+sprite([[82, 101, 48, 6, SAND], [135, 103, 8, 4, SAND]])
+for y in (102, 104):
+    for i in range(15):
+        R(84 + i * 3, y, 2, 1, FLOOR)
+R(95, 106, 20, 1, FLOOR)
+R(139, 103, 1, 2, FLOOR)
+
+# the cat asleep beside the keyboard
+out.append('<g class="tail">')
+sprite([[194, 101, 8, 4, FUR], [200, 95, 4, 8, FUR], [200, 93, 4, 3, CREAM]])
+out.append('</g>')
+out.append('<g class="tail2">')
+sprite([[194, 101, 8, 4, FUR], [200, 103, 4, 10, FUR], [200, 113, 4, 3, CREAM]])
+out.append('</g>')
+out.append('<g class="breathe">')
+sprite([[170, 94, 22, 12, FUR], [167, 97, 29, 9, FUR]])
+P('M175 94h3v6h-3zM182 94h3v7h-3zM189 94h3v5h-3z', STRIPE)
+out.append('</g>')
+sprite([[154, 93, 18, 13, FUR], [155, 89, 5, 4, FUR], [166, 89, 5, 4, FUR], [156, 87, 2, 2, FUR], [168, 87, 2, 2, FUR]])
+P('M157 90h2v3h-2zM167 90h2v3h-2z', '#e89a8a')
+P('M161 93h1v4h-1zM164 93h1v4h-1z', STRIPE)
+R(158, 101, 10, 5, CREAM)
+P('M156 99h1v1h2v-1h1v1h-1v1h-2v-1h-1zM166 99h1v1h2v-1h1v1h-1v1h-2v-1h-1z', INK)
+R(162, 101, 2, 1, '#c8603f')
+P('M161 103h1v1h2v-1h1v1h-1v1h-2v-1h-1z', WOOD)
+P('M150 101h5v1h-5zM151 104h4v-1h4v1h-4zM171 101h5v1h-5zM171 104h4v1h-4z', GLOW)
+sprite([[171, 105, 8, 2, CREAM], [184, 105, 8, 2, CREAM]])
+for i, (x, y) in enumerate([(170, 80), (177, 73)]):
+    out.append(f'<g class="zzz" style="animation-delay:{i * 1.2}s">')
+    px('Z', x, y, WOOD)
+    out.append('</g>')
+
+# ---------------------------------------------------------------- ship it
+body = '\n'.join(out)
+scene = (f'<svg xmlns="http://www.w3.org/2000/svg" id="scene" width="{SCENE[2]}" height="{SCENE[3]}" viewBox="{" ".join(str(v) for v in SCENE)}" shape-rendering="crispEdges" '
+         f'role="img" aria-label="8-bit room: a desk with a computer showing a desktop of folders, '
+         f'a sleeping cat, a clock with the time in the Philippines, and a system unit labelled Juanie Cuenca">\n'
+         f'{body}\n</svg>')
+
+root = pathlib.Path(__file__).resolve().parent.parent
+(root / 'assets/svg/scene-room.svg').write_text(scene + '\n')
+
+# the section title, and the tab icon, from the same 5x7 font
+word = 'MY WORKS'
+(root / 'assets/svg/word-my-works.svg').write_text(
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px_width(word)} 7" '
+    f'shape-rendering="crispEdges" role="img" aria-label="My works">'
+    f'<path d="{px_path(word)}" fill="#e8c39e"/></svg>\n')
+
+icon = ICONS['works']
+tab = []
+for r, row in enumerate(icon):
+    for c, cell in enumerate(row):
+        if cell == '.':
+            continue
+        run = 1
+        while c + run < len(row) and row[c + run] == cell:
+            run += 1
+        if run > 0 and (c == 0 or row[c - 1] != cell):
+            tab.append(f'<rect x="{4 + c}" y="{5 + r}" width="{run}" height="1" '
+                       f'fill="{"#2b1a10" if cell == "k" else RAMPS["works"][cell]}"/>')
+(root / 'assets/svg/favicon.svg').write_text(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" '
+    'shape-rendering="crispEdges"><rect width="16" height="16" fill="#2b1a10"/>'
+    + ''.join(tab) + '</svg>\n')
+
+page = root / 'index.html'
+html = page.read_text()
+start = html.index('<!-- scene:start -->')
+end = html.index('<!-- scene:end -->')
+html = html[:start] + '<!-- scene:start -->\n' + scene + '\n' + html[end:]
+page.write_text(html)
+print('scene-room.svg:', len(body), 'elements;', len(html), 'bytes of index.html')
