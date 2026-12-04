@@ -62,6 +62,20 @@ apps.forEach((a) => {
   if (!a.querySelector('text')) problems.push(`folder ${a.dataset.app} has no label`);
 });
 
+/* the room has to be sized by the stylesheet, not by its own width/height attrs:
+   this is the bug that leaves a 208x176 drawing in the corner of a dark page */
+const scene = doc.querySelector('svg.scene');
+if (!scene) problems.push('the room is missing class="scene", so nothing sizes it');
+
+const css = readFileSync(`${root}/styles.css`, 'utf8');
+for (const selector of ['.scene', '.hero', '.sticky', '.works', '.card', '.thumb', '.panel', '.hint']) {
+  if (!css.includes(selector)) problems.push(`styles.css has no rule for ${selector}`);
+}
+const declared = new Set([...css.matchAll(/(--[a-z-]+)\s*:/g)].map((m) => m[1]));
+for (const [, name] of css.matchAll(/var\((--[a-z-]+)/g)) {
+  if (!declared.has(name)) problems.push(`styles.css uses ${name} but never defines it`);
+}
+
 const cards = doc.querySelectorAll('.card');
 if (cards.length < 4) problems.push(`expected four works cards, found ${cards.length}`);
 
@@ -78,7 +92,9 @@ collect('src');
 collect('href');
 
 for (const ref of refs) {
-  if (!existsSync(resolve(root, ref))) problems.push(`missing asset: ${ref}`);
+  // cache-busting query strings are not part of the file name
+  const clean = ref.split('?')[0];
+  if (!existsSync(resolve(root, clean))) problems.push(`missing asset: ${ref}`);
 }
 if (refs.size < 4) problems.push(`only ${refs.size} local assets referenced, expected the scene set`);
 

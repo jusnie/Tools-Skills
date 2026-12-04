@@ -380,7 +380,7 @@ for i, (x, y) in enumerate([(170, 80), (177, 73)]):
 
 # ---------------------------------------------------------------- ship it
 body = '\n'.join(out)
-scene = (f'<svg xmlns="http://www.w3.org/2000/svg" id="scene" width="{SCENE[2]}" height="{SCENE[3]}" viewBox="{" ".join(str(v) for v in SCENE)}" shape-rendering="crispEdges" '
+scene = (f'<svg xmlns="http://www.w3.org/2000/svg" id="scene" class="scene" width="{SCENE[2]}" height="{SCENE[3]}" viewBox="{" ".join(str(v) for v in SCENE)}" shape-rendering="crispEdges" '
          f'role="img" aria-label="8-bit room: a desk with a computer showing a desktop of folders, '
          f'a sleeping cat, a clock with the time in the Philippines, and a system unit labelled Juanie Cuenca">\n'
          f'{body}\n</svg>')

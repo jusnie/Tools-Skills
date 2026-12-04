@@ -86,10 +86,12 @@ a {
   background: var(--ink);
 }
 
-.scene {
+.scene,
+#scene {
   display: block;
   width: 100%;
   height: 100%;
+  max-height: 100svh;
 }
 
 /* ---------- the desktop inside the monitor ---------- */
