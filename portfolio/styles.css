@@ -1,7 +1,9 @@
 /* ============================================================
-   Juanie Cuenca — pixel portfolio
-   The palette, the type and the room come from the Next.js build;
-   this file is the plain-CSS half of that port.
+   Juanie Cuenca — cartoon portfolio
+   The art is cel-shaded: flat fills, one warm outline, hard steps.
+   The page chrome follows it — rounded panels, the same brown ink,
+   and shadows that sit under things rather than behind them. The
+   type stays pixel, because that is the site's voice.
    ============================================================ */
 
 :root {
@@ -16,8 +18,13 @@
   --terra: #a9503a;
   --gold: #f0c070;
   --olive: #6f7a45;
+  --line: #3a2418;
+  --line-soft: rgba(58, 36, 24, 0.42);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 12px 26px rgba(19, 11, 6, 0.38);
+  --shadow-lift: 0 18px 34px rgba(19, 11, 6, 0.44);
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
-  --pixel: 3px;
 }
 
 * {
@@ -52,7 +59,8 @@ a {
 
 :focus-visible {
   outline: 3px solid var(--gold);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .skip {
@@ -60,9 +68,11 @@ a {
   left: -9999px;
   top: 0;
   z-index: 50;
-  padding: 10px 16px;
+  padding: 10px 18px;
   background: var(--cream);
   color: var(--ink);
+  border: 3px solid var(--line);
+  border-radius: 999px;
 }
 
 .skip:focus {
@@ -136,11 +146,13 @@ a {
   width: max-content;
   max-width: 90%;
   background: var(--mud);
-  padding: 4px 14px;
+  padding: 7px 18px 6px;
   line-height: 1;
   font-weight: bold;
   text-align: center;
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(19, 11, 6, 0.4);
   pointer-events: none;
   transition: opacity 200ms steps(4, end);
 }
@@ -192,8 +204,9 @@ a {
   padding: 26px 24px 22px;
   background: var(--cream);
   color: #3b2416;
-  border: 4px solid var(--tan);
-  box-shadow: 10px 10px 0 var(--ink-deep);
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow-lift);
 }
 
 .mail__kicker {
@@ -223,24 +236,27 @@ a {
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 14px;
   align-items: center;
-  padding: 12px 14px;
-  background: var(--cream-dim);
-  border: 3px solid var(--tan);
+  padding: 12px 16px;
+  background: #f2e6cd;
+  border: 2.5px solid var(--line-soft);
+  border-radius: 16px;
   color: var(--ink);
   text-decoration: none;
-  transition: transform 120ms steps(2, end), background 120ms steps(2, end);
+  transition: transform 140ms var(--ease), background 140ms var(--ease),
+    box-shadow 140ms var(--ease);
 }
 
 .letter__seal {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   font-size: 18px;
   line-height: 1;
   color: var(--cream);
   background: var(--terra);
-  border: 3px solid var(--ink);
+  border: 2.5px solid var(--line);
+  border-radius: 50%;
 }
 
 .letter:nth-child(2) .letter__seal {
@@ -276,24 +292,29 @@ a {
 
 @media (hover: hover) {
   .letter:hover {
-    transform: translate(-3px, -3px);
+    transform: translate(-2px, -2px);
     background: var(--gold);
+    box-shadow: 0 10px 20px rgba(19, 11, 6, 0.28);
   }
 }
 
 .mail__close {
-  margin-top: 18px;
-  padding: 10px 16px;
+  margin-top: 20px;
+  padding: 11px 22px 10px;
   font: inherit;
   font-size: 18px;
   color: var(--cream);
   background: var(--ink);
-  border: 3px solid var(--ink);
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 6px 14px rgba(19, 11, 6, 0.3);
+  transition: background 140ms var(--ease), transform 140ms var(--ease);
 }
 
 .mail__close:hover {
   background: var(--terra);
+  transform: translateY(-1px);
 }
 
 body.is-mail {
@@ -306,7 +327,7 @@ body.is-mail {
   position: relative;
   background: var(--ink);
   padding: 72px 16px 32px;
-  box-shadow: 0 -8px 0 var(--ink-deep);
+  border-top: 3px solid #241708;
 }
 
 .wrap {
@@ -336,24 +357,25 @@ body.is-mail {
 .card {
   background: var(--cream-dim);
   color: #3b2416;
-  padding: 14px;
-  border: 4px solid var(--tan);
-  box-shadow: 8px 8px 0 var(--ink-deep);
+  padding: 14px 14px 16px;
+  border: 3px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform 150ms steps(3, end), box-shadow 150ms steps(3, end);
+  gap: 11px;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
 }
 
 .card:focus-within {
-  transform: translate(-4px, -4px);
-  box-shadow: 12px 12px 0 var(--ink-deep);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
 }
 
 @media (hover: hover) {
   .card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 12px 12px 0 var(--ink-deep);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
   }
 }
 
@@ -361,8 +383,8 @@ body.is-mail {
   position: relative;
   aspect-ratio: 3 / 2;
   background: var(--ink);
-  border: 2px solid #8a5a3b;
-  border-bottom-width: 3px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -371,20 +393,20 @@ body.is-mail {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  image-rendering: pixelated;
 }
 
 .num {
   position: absolute;
   top: 6px;
   left: 6px;
-  padding: 2px 5px;
+  padding: 3px 9px 2px;
   font-size: 15px;
   line-height: 1;
   letter-spacing: 0.08em;
   color: var(--cream);
-  background: rgba(22, 24, 31, 0.82);
-  border: 2px solid var(--cream-dim);
+  background: rgba(43, 26, 16, 0.78);
+  border: 2px solid rgba(246, 227, 197, 0.75);
+  border-radius: 999px;
 }
 
 .card h2 {
@@ -408,17 +430,21 @@ body.is-mail {
 }
 
 .tags span {
-  background: var(--mud);
-  color: var(--cream);
-  padding: 2px 8px;
+  background: #ecdbb9;
+  color: #4a2f1e;
+  padding: 3px 11px 2px;
   font-size: 16px;
   line-height: 1.3;
+  border: 2px solid var(--line-soft);
+  border-radius: 999px;
 }
 
 .card a {
   color: #3b2416;
   font-weight: bold;
   margin-top: auto;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 /* ---------- about + contact ---------- */
@@ -426,7 +452,7 @@ body.is-mail {
 .panel {
   background: var(--mud);
   padding: 64px 16px;
-  box-shadow: 0 -6px 0 var(--ink-deep);
+  border-top: 3px solid #241708;
 }
 
 .panel--contact {
@@ -489,7 +515,7 @@ body.is-mail {
   gap: 8px;
   justify-items: center;
   font-size: 18px;
-  border-top: 4px solid var(--mud);
+  border-top: 3px solid #2f1d11;
 }
 
 .foot a {
@@ -632,5 +658,21 @@ body.is-mail {
   .card {
     box-shadow: none;
     border-color: #999;
+  }
+}
+
+/* ---------- the rounded corners, kept honest at small sizes ---------- */
+
+@media (max-width: 420px) {
+  .card {
+    border-radius: 18px;
+  }
+
+  .mail__panel {
+    border-radius: 20px;
+  }
+
+  .thumb {
+    border-radius: 13px;
   }
 }

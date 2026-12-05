@@ -4,3 +4,4 @@ __pycache__/
 google_drive/
 *-preview.png
 portfolio/prev.svg
+portfolio/node_modules
