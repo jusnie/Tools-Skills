@@ -181,7 +181,7 @@
     if (hills) hills.style.transform = `translate(${-pan * HILLS_PARALLAX}px, 0)`;
 
     if (cursor) {
-      const atBox = walked > 0.86;
+      const atBox = walked > 0.96;
       if (atBox !== parked) {
         parked = atBox;
         cursor.style.transform = `translate(${(atBox ? CURSOR_BOX : CURSOR_ROAD).join('px, ')}px)`;
@@ -190,8 +190,8 @@
 
     // 2c. the three hints, one at a time
     if (hint) hint.style.opacity = String(clamp(1 - raw * 5));
-    if (hintWalk) hintWalk.style.opacity = String(raw > 0.92 && walked < 0.86 ? 1 : 0);
-    if (hintMail) hintMail.style.opacity = String(walked > 0.92 ? 1 : 0);
+    if (hintWalk) hintWalk.style.opacity = String(raw > 0.92 && walked < 0.96 ? 1 : 0);
+    if (hintMail) hintMail.style.opacity = String(walked > 0.96 ? 1 : 0);
   };
 
   const queue = () => {

@@ -119,6 +119,13 @@ a {
   pointer-events: none;
 }
 
+/* the pointer only moves twice: off the road, onto the mailbox */
+@media (prefers-reduced-motion: no-preference) {
+  #cursor {
+    transition: transform 260ms steps(4, end);
+  }
+}
+
 /* ---------- the two hints ---------- */
 
 .hint {
