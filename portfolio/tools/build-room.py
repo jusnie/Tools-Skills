@@ -461,30 +461,37 @@ out.append('<g id="ampm-pm" style="display:none">' + f'<path d="{px_path("PM", 1
 out.append('</g>')
 
 # --------------------------------------------------------------- the floor kit
-# the system unit
+# the system unit: a tower standing on the floor, front panel facing us
 soft(144, 158, 52, 6)
 rr(146, 122, 46, 38, 4, SAND)
-flat(148, 124, 42, 4, 2, '#fdf4e2')
-flat(148, 156, 42, 2, 1, SAND_SH)
-flat(147, 124, 5, 34, 2, '#e3cba6')
-flat(147, 124, 5, 6, 2, '#efdcbc')
-line(169, 126, 169, 156, SAND_SH, 1.6)
-# the front panel: a slot, a grille, a power button, two ports
-rr(150, 129, 15, 4.4, 2, '#e3cba6')
-flat(151.6, 130.4, 12, 1.4, 0.7, '#cbb08a')
-for i in range(5):
-    flat(150, 138 + i * 3, 15, 1.5, 0.75, '#cbb08a')
-rr(173, 133, 7.6, 7.6, 3.8, WOOD_D, OUT, 1.8)
-disc(176.8, 136.8, 2.6, GOLD, 'none', 0)
-curve('M175.6 135.2a1.8 1.8 0 0 1 2.2 2.1', 'none', GOLD_SH, 1.4)
-rr(174, 146, 9, 3, 1.2, WOOD_D)
-flat(175.2, 147, 3.2, 1, 0.5, DARK)
-flat(179.6, 147, 2, 1, 0.5, DARK)
-rr(174, 151.4, 9, 3, 1.2, WOOD_D)
-disc(176.4, 152.9, 0.8, GOLD, 'none', 0)
-disc(180.6, 152.9, 0.8, '#8fae8a', 'none', 0)
-for cx, cy in ((149.4, 125.4), (188.6, 125.4), (149.4, 156.6), (188.6, 156.6)):
-    disc(cx, cy, 0.9, '#b99268', 'none', 0)
+flat(148, 124, 42, 5, 2, '#fdf4e2')
+flat(148, 155, 42, 2.4, 1, SAND_SH)
+flat(147, 125, 4.5, 31, 2, '#e3cba6')
+flat(147, 125, 4.5, 7, 2, '#efdcbc')
+# a recessed vent grille, so the front panel is not a sheet of ruled paper
+rr(150.5, 126.8, 25.5, 8.4, 1.8, '#e3cba6', OUT, 1.4)
+for i in range(4):
+    flat(152.2, 128.2 + i * 1.9, 22, 1.0, 0.5, '#c6a97f')
+rr(179, 126.6, 11, 3.4, 1.2, '#e3cba6')
+flat(180.4, 127.6, 3.4, 1.4, 0.7, '#cbb08a')
+disc(188, 128.3, 0.8, GOLD, 'none', 0)
+# the power button, and two ports below it
+rr(179, 134, 10, 10, 4, '#e3cba6')
+disc(184, 139, 3.1, WOOD_D, OUT, 1.6)
+disc(184, 139, 1.7, GOLD, 'none', 0)
+curve('M182.9 137.6a2 2 0 0 1 2.2 2.2', 'none', GOLD_SH, 1.3)
+rr(151, 137, 11, 3.6, 1.2, WOOD_D)
+flat(152.4, 138.1, 3.6, 1.4, 0.6, DARK)
+flat(157.2, 138.1, 2.6, 1.4, 0.6, DARK)
+rr(151, 143.4, 11, 3.6, 1.2, WOOD_D)
+disc(153.4, 145.2, 0.85, GOLD, 'none', 0)
+disc(157.4, 145.2, 0.85, '#8fae8a', 'none', 0)
+# a badge, because every tower has one
+rr(152, 150.4, 13, 4, 1.2, '#e3cba6', OUT, 1.4)
+flat(154, 151.6, 4, 1.4, 0.7, '#cbb08a')
+flat(159, 151.6, 4, 1.4, 0.7, '#cbb08a')
+for cx, cy in ((149.4, 125.8), (188.6, 125.8), (149.4, 156), (188.6, 156)):
+    disc(cx, cy, 0.85, '#b99268', 'none', 0)
 
 # the box, the bin, the books, the slippers
 rr(70, 138, 28, 14, 2.4, SAND)
