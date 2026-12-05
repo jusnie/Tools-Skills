@@ -48,18 +48,12 @@ export default function Home() {
         </div>
 
         <section id="about" className="block">
-          <h2>
-            <span className="index">01</span>
-            About
-          </h2>
+          <h2>About</h2>
           <p className="big reveal">{profile.about}</p>
         </section>
 
         <section className="block">
-          <h2>
-            <span className="index">02</span>
-            What I do
-          </h2>
+          <h2>What I do</h2>
           <div className="services">
             {services.map((s, i) => (
               <div key={s.title} className="reveal" style={{ transitionDelay: `${i * 100}ms` }}>
@@ -75,10 +69,7 @@ export default function Home() {
 
         <section id="work" className="horizontal">
           <div className="sticky">
-            <h2>
-              <span className="index">03</span>
-              Selected work
-            </h2>
+            <h2>Selected work</h2>
             <div className="track">
               {projects.map((p, i) => (
                 <article key={p.title} className="card">
@@ -95,10 +86,7 @@ export default function Home() {
         </section>
 
         <section className="block">
-          <h2>
-            <span className="index">04</span>
-            Skills
-          </h2>
+          <h2>Skills</h2>
           <ul className="skills">
             {skills.map((s, i) => (
               <li key={s} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
@@ -109,10 +97,7 @@ export default function Home() {
         </section>
 
         <section className="block">
-          <h2>
-            <span className="index">05</span>
-            Journey
-          </h2>
+          <h2>Journey</h2>
           <ol className="timeline">
             {journey.map((j) => (
               <li key={j.title} className="reveal">

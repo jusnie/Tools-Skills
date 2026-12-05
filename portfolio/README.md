@@ -25,8 +25,24 @@ recoverable in git at commit `773604b`.
 | 05 Journey (self-drawing timeline) | `app/page.js` | `journey` |
 | 06 Get in touch + copy email | `components/CopyEmail.js` | `profile.email`, `profile.links` |
 
-Scroll motion, the progress bar, reveal animations and the timeline fill live in
-`components/ScrollEffects.js`, and `prefers-reduced-motion` turns them off.
+## Motion
+
+GSAP + ScrollTrigger (`components/ScrollEffects.js`). One authored moment, then
+quiet supporting states:
+
+| What | How |
+| --- | --- |
+| Hero hold | pinned for 85 % of a viewport while the badge leans, the straps go taut and the room pulls away |
+| The turn | a `badge:side` event flips the card to its back as the hold passes the midpoint, and back again on the way up |
+| Pointer parallax | `gsap.quickTo` on `.id-card__tilt`, ±12° horizontally, ±9° vertically, heavily damped |
+| The rig | while the card turns, the clip foreshortens (`scaleX` from 1 to 0.28) and the specular band sweeps across the silver, driven from the same frame loop as the swing |
+| Work track | scrubbed sideways with the section, pinned by the CSS sticky it already had |
+| Entrances | `ScrollTrigger.batch` — a capped 60 ms stagger when items arrive as a group, once |
+| Journey line | `scaleY` on the accent rule, scrubbed to the list |
+| Read-out bar | the 2 px accent line at the top, scrubbed to document progress |
+
+`prefers-reduced-motion` skips all of it: no pin, no parallax, no scrub, and the
+card changes sides instantly.
 
 ## Editing
 

@@ -1,7 +1,14 @@
 "use client";
 import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Drives all scroll motion by setting CSS variables and classes.
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+// Drives the page's motion. One authored moment — the hero pin where the badge
+// turns over and the camera pulls away — and quiet supporting states under it.
 export default function ScrollEffects() {
   useEffect(() => {
     const button = document.querySelector(".to-top");
@@ -11,63 +18,126 @@ export default function ScrollEffects() {
     button?.addEventListener("click", toTop);
     window.addEventListener("scroll", showTop, { passive: true });
     showTop();
-    const cleanTop = () => {
-      button?.removeEventListener("click", toTop);
-      window.removeEventListener("scroll", showTop);
-    };
 
-    if (calm) return cleanTop;
+    if (calm) {
+      return () => {
+        button?.removeEventListener("click", toTop);
+        window.removeEventListener("scroll", showTop);
+      };
+    }
+
     const root = document.documentElement;
     root.classList.add("motion");
+    const turn = (side) => window.dispatchEvent(new CustomEvent("badge:side", { detail: side }));
 
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.target.classList.toggle("visible", e.isIntersecting)),
-      { threshold: 0.15 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    const ctx = gsap.context(() => {
+      // Read-out bar.
+      gsap.to(".progress", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
+      });
 
-    const track = document.querySelector(".track");
-    const section = document.querySelector(".horizontal");
-    let frame = 0;
+      // Quiet entrances: a sibling stagger when things arrive as a group, never
+      // one identical fly-in for every section.
+      gsap.set(".reveal", { opacity: 0, y: 18 });
+      ScrollTrigger.batch(".reveal", {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: "power3.out",
+            stagger: 0.06,
+            overwrite: true,
+          }),
+      });
 
-    const update = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--y", y);
-      root.style.setProperty("--progress", max > 0 ? y / max : 0);
+      // The journey line draws itself as the list comes into view.
+      gsap.to(".timeline", {
+        "--fill": 1,
+        ease: "none",
+        scrollTrigger: { trigger: ".timeline", start: "top 78%", end: "bottom 55%", scrub: true },
+      });
 
-      // The journey line draws itself as you scroll.
-      const line = document.querySelector(".timeline");
-      if (line) {
-        const r = line.getBoundingClientRect();
-        const fill = (window.innerHeight * 0.75 - r.top) / r.height;
-        line.style.setProperty("--fill", Math.min(Math.max(fill, 0), 1));
+      // Work slides sideways while the section is held.
+      const track = document.querySelector(".track");
+      const work = document.querySelector(".horizontal");
+      if (track && work) {
+        gsap.to(track, {
+          x: () => -(track.scrollWidth - window.innerWidth),
+          ease: "none",
+          scrollTrigger: {
+            trigger: work,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
+        });
       }
 
-      // Projects slide sideways while you scroll down.
-      if (track && section) {
-        const rect = section.getBoundingClientRect();
-        const distance = rect.height - window.innerHeight;
-        const p = Math.min(Math.max(-rect.top / distance, 0), 1);
-        const travel = Math.max(track.scrollWidth - window.innerWidth, 0);
-        track.style.transform = `translate3d(${-p * travel}px, 0, 0)`;
-      }
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
+      // The focal moment: the hero holds, the badge leans and turns over, then
+      // the camera pulls the room away to hand over to the first section.
+      const hero = document.querySelector(".hero");
+      const lean = document.querySelector(".id-card__lean");
+      if (hero) {
+        const heroTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "+=85%",
+            scrub: 0.7,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+          },
+        });
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+        heroTl
+          .to(".hero__meta, .hero__cue", { opacity: 0, y: 10, duration: 0.25, ease: "power1.out" }, 0)
+          .to(".stage", { y: -24, duration: 0.6, ease: "power2.inOut" }, 0)
+          .to(".stage", { y: -170, opacity: 0, duration: 0.45, ease: "power2.in" }, 0.55);
+
+        if (lean) {
+          heroTl.to(lean, { rotationY: -14, rotationX: 8, duration: 0.6, ease: "power2.inOut" }, 0);
+        }
+
+        // The side changes at the midpoint of the hold, in both directions.
+        ScrollTrigger.create({
+          trigger: hero,
+          start: "top top-=40",
+          end: "bottom top-=40",
+          onEnter: () => turn("back"),
+          onLeaveBack: () => turn("front"),
+        });
+      }
+
+      // Pointer parallax on the card: a few degrees, heavily damped.
+      const tiltEl = document.querySelector(".id-card__tilt");
+      if (tiltEl) {
+        const rx = gsap.quickTo(tiltEl, "rotationX", { duration: 0.7, ease: "power3" });
+        const ry = gsap.quickTo(tiltEl, "rotationY", { duration: 0.7, ease: "power3" });
+        const move = (e) => {
+          ry((e.clientX / window.innerWidth - 0.5) * 12);
+          rx((e.clientY / window.innerHeight - 0.5) * -9);
+        };
+        window.addEventListener("pointermove", move, { passive: true });
+        ctx.add(() => window.removeEventListener("pointermove", move));
+      }
+    });
+
+    // Fonts change the measurements the triggers were built on.
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+
     return () => {
-      cleanTop();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-      observer.disconnect();
+      button?.removeEventListener("click", toTop);
+      window.removeEventListener("scroll", showTop);
+      ctx.revert();
       root.classList.remove("motion");
     };
   }, []);

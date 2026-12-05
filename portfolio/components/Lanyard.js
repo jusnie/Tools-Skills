@@ -1,9 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 
 // A hanging ID card you can grab, pull and let bounce.
 export default function Lanyard({ name, role, photo, email }) {
   const [flipped, setFlipped] = useState(false);
+  // 0 = front, 1 = back. GSAP tweens this so the rig can react to the turn.
+  const turn = useRef({ t: 0 });
+  const drawNow = useRef(() => {});
+  const metal = useRef(null);
   const stage = useRef(null);
   const card = useRef(null);
   const left = useRef(null);
@@ -36,7 +41,14 @@ export default function Lanyard({ name, role, photo, email }) {
         ref.current.setAttribute("d", `M ${sx} -20 C ${(sx + tx) / 2 + side * (4 + slack * 0.6)} ${ty / 3 + slack * 0.5} ${tx + Math.sin(angle) * bend} ${ty - Math.cos(angle) * bend} ${tx} ${ty}`);
       });
       const deg = (angle * 180) / Math.PI;
-      hook.current.setAttribute("transform", `translate(${x} ${y}) rotate(${deg})`);
+      // As the card turns, its hardware turns with it: the clip narrows and the
+      // specular band crosses the metal instead of sitting still.
+      const squash = 1 - 0.72 * Math.sin(Math.PI * turn.current.t);
+      hook.current.setAttribute("transform", `translate(${x} ${y}) rotate(${deg}) scale(${squash} 1)`);
+      if (metal.current) {
+        const sweep = Math.sin(angle) * 7 + turn.current.t * 46;
+        metal.current.setAttribute("gradientTransform", `translate(${sweep} 0)`);
+      }
       badge.style.transform = `translate3d(${x - half}px, ${y}px, 0) rotate(${deg}deg)`;
     };
 
@@ -78,6 +90,10 @@ export default function Lanyard({ name, role, photo, email }) {
         last = performance.now();
         frame = requestAnimationFrame(tick);
       }
+    };
+    drawNow.current = () => {
+      draw();
+      wake();
     };
 
     const resize = () => {
@@ -175,6 +191,25 @@ export default function Lanyard({ name, role, photo, email }) {
     };
   }, []);
 
+  // The card's side can also be driven from outside (the hero scroll sequence).
+  useEffect(() => {
+    const onSide = (e) => setFlipped(e.detail === "back");
+    window.addEventListener("badge:side", onSide);
+    return () => window.removeEventListener("badge:side", onSide);
+  }, []);
+
+  useEffect(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tween = gsap.to(turn.current, {
+      t: flipped ? 1 : 0,
+      duration: calm ? 0 : 0.52,
+      ease: "power2.inOut",
+      onUpdate: () => drawNow.current(),
+      overwrite: true,
+    });
+    return () => tween.kill();
+  }, [flipped]);
+
   const strap = (ref, id) => (
     <>
       <defs>
@@ -208,6 +243,8 @@ export default function Lanyard({ name, role, photo, email }) {
           }
         }}
       >
+        <div className="id-card__lean">
+        <div className="id-card__tilt">
         <div className={`id-card__flip${flipped ? " is-flipped" : ""}`}>
           <div className="face face--front" aria-hidden={flipped}>
             <div className="slot" />
@@ -252,13 +289,15 @@ export default function Lanyard({ name, role, photo, email }) {
             <p className="back-serial">0001 · YASUDA.DEV</p>
           </div>
         </div>
+        </div>
+        </div>
 
       </div>
 
       <svg className="rig" aria-hidden="true">
         <defs>
           {/* Polished silver: sharp light and dark bands, like a real reflection. */}
-          <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="-21" x2="21" y1="0" y2="0">
+          <linearGradient id="metal" ref={metal} gradientUnits="userSpaceOnUse" x1="-21" x2="21" y1="0" y2="0">
             <stop offset="0" stopColor="#4a4d55" />
             <stop offset=".18" stopColor="#c9ccd3" />
             <stop offset=".32" stopColor="#ffffff" />
