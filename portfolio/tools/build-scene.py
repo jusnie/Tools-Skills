@@ -3,180 +3,450 @@
 
 They are separate files because they move at different speeds once the hero has
 zoomed in: the sky is painted on the screen, the hills drift slowly behind, and
-the field carries the road (and the mailbox, which is drawn in build-room.py so
+the ground carries the road (and the mailbox, which is drawn in build-room.py so
 it can be clicked).
 
-Everything is authored at two pixels per screen unit — the monitor's picture is
+Everything is authored at two pixels per screen unit -- the monitor's picture is
 72 x 42 units, so the field is 576 x 84 pixels and stays sharp when the zoom
-lands. Run from the portfolio folder:
+lands. Draw calls are in units; one unit is one 2x2 block. Run from the
+portfolio folder:
 
     python3 tools/build-scene.py
 """
+import math
 import pathlib
 
-INK = '#16181f'
 PAPER_HI = '#fbf7ec'
-GOLD = '#c99a2e'; SUN = '#e2b54a'; SUN_C = '#f0c070'
-SKY_1 = '#f7eeda'; SKY_2 = '#f4e6c8'; SKY_3 = '#f0dcb2'; SKY_4 = '#ecd3a4'
-HILL_B = '#7c9771'; HILL_B_D = '#6d8a6a'
-HILL_M = '#557759'; HILL_M_D = '#476a4e'
-HILL_F = '#456349'
-MOSS = '#356049'; MOSS_L = '#4d7856'; MOSS_M = '#2d5340'; MOSS_D = '#24422f'
-BARK = '#4a3a2c'; LEAF = '#2c4a38'; LEAF_L = '#466f52'
-PATH = '#c9b083'; PATH_D = '#a8925f'; PATH_L = '#dcc59a'
-FENCE = '#3c4450'; FENCE_L = '#586170'
+GOLD = '#c99a2e'
+SUN = '#e2b54a'; SUN_C = '#f2c96a'; SUN_HI = '#f7dfa4'
+SKY_1 = '#f9f2e2'; SKY_2 = '#f6ecda'; SKY_3 = '#f1e4ca'; SKY_4 = '#ecd9bb'
+CLOUD = '#f7f0e0'; CLOUD_HI = '#fffdf6'; CLOUD_SH = '#e2d0ae'
+HILL_FAR = '#8aa37c'; HILL_FAR_D = '#7b9571'; HILL_FAR_L = '#9db48a'
+CROP_A = '#b9bc80'; CROP_B = '#cabd84'; CROP_C = '#9fae72'
+HILL_MID = '#5c7f62'; HILL_MID_D = '#4d7054'; HILL_MID_L = '#6f9173'; HILL_MID_HI = '#84a487'
+MOSS = '#356049'; MOSS_L = '#43704f'; MOSS_M = '#2d5340'; MOSS_D = '#24422f'; MOSS_INK = '#1b3325'
+BARK = '#4a3a2c'; BARK_L = '#5f4934'; BARK_D = '#33261b'
+LEAF = '#2c4a38'; LEAF_L = '#436c50'; LEAF_HI = '#5b8862'; LEAF_D = '#20372a'
+PATH = '#c9b083'; PATH_D = '#a8925f'; PATH_L = '#dcc59a'; PATH_DD = '#93805a'
+FENCE = '#3c4450'; FENCE_L = '#586170'; FENCE_D = '#2b323c'
+FLOWER_W = '#fbf7ec'; FLOWER_G = '#e8c069'; FLOWER_T = '#c8603f'
+FLOWER_B = '#8aa8c0'; FLOWER_P = '#d99aa0'
+TERRA = '#a9503a'; TERRA_L = '#c8603f'; ROOF_D = '#8a3f2e'
+WALL = '#d0a271'; WALL_L = '#e6bc8b'; WOODD = '#8a5a3b'
 
 PX = 2          # pixels per screen unit
 H = 42 * PX     # every layer is the height of the screen
 
 
 class Layer:
-    def __init__(self, w):
-        self.w = w
-        self.runs = []
+    """A pixel canvas addressed in screen units, emitted as one SVG."""
 
-    def rect(self, x, y, w, h, f):
+    def __init__(self, w):
+        self.w_units = w
+        self.w = w * PX
+        self.runs = []          # [(fill, path)]
+
+    # ---- pixel coordinates
+    def p(self, x, y, w, h, f):
         if w <= 0 or h <= 0:
             return
-        self.runs.append(f'<path d="M{x} {y}h{w}v{h}h-{w}z" fill="{f}"/>')
+        self.runs.append((f, f'M{x} {y}h{w}v{h}h-{w}z'))
 
-    def disc(self, cx, cy, r, f):
-        for dy in range(-r, r + 1):
-            half = int((r * r - dy * dy) ** 0.5)
-            self.rect(cx - half, cy + dy, half * 2 + 1, 1, f)
+    # ---- unit coordinates
+    def r(self, x, y, w, h, f):
+        self.p(int(round(x * PX)), int(round(y * PX)), int(round(w * PX)), int(round(h * PX)), f)
 
-    def hill(self, cx, base, rx, ry, f, rim=None):
-        for dx in range(-rx, rx + 1):
-            k = 1 - (dx * dx) / float(rx * rx)
-            if k <= 0:
-                continue
-            top = base - int(round(ry * (k ** 0.5)))
-            self.rect(cx + dx, top, 1, base - top + 2, f)
-            if rim:
-                self.rect(cx + dx, top, 1, 1, rim)
+    def dot(self, x, y, f, s=1):
+        self.r(x, y, s, s, f)
+
+    def disc(self, cx, cy, rad, f):
+        R = int(round(rad * PX))
+        C = int(round(cx * PX)); D = int(round(cy * PX))
+        for dy in range(-R, R + 1):
+            half = int((R * R - dy * dy) ** 0.5)
+            self.p(C - half, D + dy, half * 2 + 1, 1, f)
 
     def svg(self):
+        out = []
+        fill = None
+        buf = []
+        for f, d in self.runs:
+            if f != fill:
+                if buf:
+                    out.append(f'<path d="{"".join(buf)}" fill="{fill}"/>')
+                fill, buf = f, [d]
+            else:
+                buf.append(d)
+        if buf:
+            out.append(f'<path d="{"".join(buf)}" fill="{fill}"/>')
         return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
                 'shape-rendering="crispEdges" role="presentation">%s</svg>\n'
-                % (self.w, H, self.w, H, ''.join(self.runs)))
+                % (self.w, H, self.w, H, ''.join(out)))
 
 
-# ------------------------------------------------------------------ sky
-# Painted on the screen: it never moves, because it is the furthest thing there.
-sky = Layer(72 * PX)
-sky.rect(0, 0, sky.w, H, SKY_4)
-sky.rect(0, 0, sky.w, 12 * PX, SKY_1)
-sky.rect(0, 12 * PX, sky.w, 8 * PX, SKY_2)
-sky.rect(0, 20 * PX, sky.w, 6 * PX, SKY_3)
+# ------------------------------------------------------------------- skylines
+def mound_top(mounds, x):
+    """The crest of a run of mounds at column x (units); 0 where there is none."""
+    best = 0
+    for cx, base, rx, ry in mounds:
+        dx = x - cx
+        if abs(dx) < rx:
+            k = 1 - (dx * dx) / float(rx * rx)
+            best = max(best, base - ry * (k ** 0.5))
+    return best
 
-sky.disc(58 * PX, 10 * PX, 8, SUN)
-sky.disc(58 * PX, 10 * PX, 5, SUN_C)
-sky.rect(57 * PX - 2, 9 * PX - 2, 4, 3, PAPER_HI)
-for x, y, w, h in ((58, 2, 2, 5), (58, 18, 2, 5), (47, 9, 5, 2), (68, 9, 5, 2),
-                   (50, 4, 3, 3), (65, 4, 3, 3), (50, 15, 3, 3), (65, 15, 3, 3)):
-    sky.rect(x * PX, y * PX, w, h, GOLD)
 
-for cx, cy, cw in ((6, 8, 26), (30, 4, 18), (20, 15, 14), (46, 12, 12), (64, 5, 14)):
-    x, y = cx * PX, cy * PX
-    sky.rect(x + 4, y - 4, cw - 8, 4, PAPER_HI)
-    sky.rect(x + 2, y, cw - 4, 4, PAPER_HI)
-    sky.rect(x, y + 2, cw, 3, PAPER_HI)
-    sky.rect(x + 3, y + 5, cw - 6, 2, SKY_3)
+def mound(layer, cx, base, rx, ry, fill, rim=None):
+    """One rounded hill, drawn as a column of runs with a lit crest."""
+    for x in range(int(cx - rx), int(cx + rx) + 1):
+        dx = x - cx
+        if abs(dx) >= rx:
+            continue
+        k = 1 - (dx * dx) / float(rx * rx)
+        top = int(round(base - ry * (k ** 0.5)))
+        layer.r(x, top, 1, base - top + 2, fill)
+        if rim:
+            layer.p(x * PX, top * PX, PX, PX, rim)
 
-# ------------------------------------------------------------------ hills
-# The middle distance: a long ridge, a few trees and one very small house.
-hills = Layer(176 * PX)
-# no sky fill here: the layer has to stay transparent above the ridge so the
-# painted sky (and its sun) shows through
-hills.rect(0, 18 * PX, hills.w, H, HILL_B)
-for cx, base, rx, ry in ((6, 26, 22, 7), (42, 26, 26, 9), (78, 26, 24, 6),
-                         (112, 26, 28, 10), (150, 26, 26, 8)):
-    hills.hill(cx * PX, base * PX, rx * 2, ry * 2, HILL_B, rim=HILL_B_D)
-for cx, base, rx, ry in ((20, 28, 24, 8), (60, 28, 26, 7), (96, 28, 22, 9),
-                         (132, 28, 26, 8), (166, 28, 22, 7)):
-    hills.hill(cx * PX, base * PX, rx * 2, ry * 2, HILL_M, rim=HILL_M_D)
 
-# trees on the ridge line
-for tx, ty, s in ((14, 22, 1), (34, 20, 1), (56, 22, 1), (88, 21, 1), (104, 23, 1),
-                  (126, 20, 1), (146, 22, 1), (168, 21, 1)):
-    x, y = tx * PX, ty * PX
-    hills.rect(x + 3, y + 10, 2, 8, BARK)
-    hills.rect(x - 2, y + 4, 12, 7, LEAF)
-    hills.rect(x, y, 8, 5, LEAF)
-    hills.rect(x - 2, y + 4, 5, 2, LEAF_L)
+def crops(layer, x0, w, y0, h, colour, step=2):
+    """A worked strip: alternating rows of crop, only where the ground is."""
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            if (x + y) % step == 0:
+                layer.r(x, y, 1, 1, colour)
 
-# a house with a chimney, far off
-hx, hy = 84 * PX, 20 * PX
-hills.rect(hx, hy, 26, 14, '#c8915f')
-hills.rect(hx, hy, 26, 2, '#e0ac78')
-hills.rect(hx - 3, hy - 7, 32, 7, '#a9503a')
-hills.rect(hx - 3, hy - 7, 32, 2, '#c8603f')
-hills.rect(hx + 19, hy - 12, 4, 6, '#8a5a3b')
-hills.rect(hx + 4, hy + 5, 5, 9, '#2b1a10')
-hills.rect(hx + 15, hy + 4, 6, 5, GOLD)
 
-# keep the bottom filled so the field can slide over it without a seam
-hills.rect(0, 28 * PX, hills.w, H - 28 * PX, HILL_F)
+# ----------------------------------------------------------------------- props
+_seed = 20251115
 
-# ------------------------------------------------------------------ field
-# The near ground: fence, road, tufts, trees. This is the layer you walk on.
-field = Layer(288 * PX)
-field.rect(0, 24 * PX, field.w, H - 24 * PX, MOSS)
-field.rect(0, 24 * PX, field.w, 8, MOSS_L)
-field.rect(0, 26 * PX + 4, field.w, 6, MOSS_M)
-field.rect(0, 32 * PX, field.w, H - 32 * PX, MOSS_M)
-field.rect(0, 36 * PX, field.w, H - 36 * PX, MOSS_D)
 
-# fence along the horizon, two rails, posts every 18 units
-for x in range(4, field.w, 18 * PX):
-    field.rect(x, 24 * PX - 2, 3, 26, FENCE)
-    field.rect(x, 24 * PX - 2, 2, 26, FENCE_L)
-field.rect(0, 24 * PX + 2, field.w, 2, FENCE)
-field.rect(0, 24 * PX + 16, field.w, 2, FENCE)
+def rnd():
+    """A tiny deterministic generator, so the grass is scattered the same way
+    every build and the SVG stays diffable."""
+    global _seed
+    _seed = (_seed * 1103515245 + 12345) & 0x7FFFFFFF
+    return _seed / float(0x7FFFFFFF)
 
-# the road: dirt, two wheel ruts, a lighter crown
-field.rect(0, 29 * PX, field.w, 6 * PX, PATH)
-field.rect(0, 29 * PX, field.w, 2, PATH_D)
-field.rect(0, 35 * PX - 2, field.w, 2, PATH_D)
-field.rect(0, 30 * PX, field.w, 2, PATH_L)
-for i, x in enumerate(range(6, field.w, 26)):
-    field.rect(x + (i % 3) * 5, 31 * PX + (i % 2) * 5, 5, 2, PATH_D)
-    field.rect(x + 12, 33 * PX + (i % 2) * 3, 3, 2, PATH_D)
-for i, x in enumerate(range(16, field.w, 34)):
-    field.rect(x, 30 * PX + (i % 3) * 3, 3, 2, '#dcc59a')
 
-# tufts and stones, so the grass is not a flat wash
-for i, x in enumerate(range(5, field.w, 23)):
-    y = 25 * PX + (i % 4) * 7 + 8
-    field.rect(x, y, 1, 6, MOSS_D)
-    field.rect(x + 2, y + 3, 1, 5, MOSS_D)
-    field.rect(x + 4, y, 1, 6, MOSS_D)
-for i, x in enumerate(range(12, field.w, 31)):
-    y = 37 * PX + (i % 3) * 6
-    field.rect(x, y, 3, 3, MOSS_D)
-    field.rect(x, y, 2, 1, MOSS_M)
-for i, x in enumerate(range(9, field.w, 47)):
-    field.rect(x, 38 * PX + (i % 2) * 4, 6, 2, MOSS_D)
+def cloud(x, y, w, h):
+    """A cloud built from discs, then lit from the top and shaded underneath."""
+    cells = set()
+    lobes = ((0.22, 0.62, 0.62), (0.45, 0.42, 0.85), (0.68, 0.55, 0.7), (0.86, 0.7, 0.45))
+    for fx, fy, fr in lobes:
+        cx, cy, rad = x + w * fx, y + h * fy, h * fr
+        for dy in range(-int(round(rad)) - 1, int(round(rad)) + 2):
+            for dx in range(-int(round(rad)) - 1, int(round(rad)) + 2):
+                if dx * dx + dy * dy <= rad * rad:
+                    cells.add((int(round(cx + dx)), int(round(cy + dy))))
+    if not cells:
+        return
+    ys = [c[1] for c in cells]
+    lo, hi = min(ys), max(ys)
+    rows = {}
+    for (cx, cy) in cells:
+        rows.setdefault(cy, []).append(cx)
+    for cy in sorted(rows):
+        xs = sorted(rows[cy])
+        k = (cy - lo) / max(1, hi - lo)
+        f = CLOUD_HI if k < 0.34 else (CLOUD if k < 0.85 else CLOUD_SH)
+        start = prev = xs[0]
+        for cx in xs[1:] + [None]:
+            if cx is not None and cx == prev + 1:
+                prev = cx
+                continue
+            sky.r(start, cy, prev - start + 1, 1, f)
+            if cx is not None:
+                start = prev = cx
 
-# trees standing in the grass, on the far side of the road
-for tx, base, s in ((46, 27, 1), (150, 26, 1), (232, 27, 1), (268, 26, 1)):
-    x, y = tx * PX, base * PX
-    field.rect(x + 4, y - 4, 3, 14, BARK)
-    field.rect(x - 4, y - 14, 20, 8, LEAF)
-    field.rect(x - 2, y - 20, 16, 7, LEAF)
-    field.rect(x + 2, y - 24, 8, 5, LEAF)
-    field.rect(x - 4, y - 14, 6, 3, LEAF_L)
-    field.rect(x + 8, y - 19, 4, 3, LEAF_L)
-    field.rect(x + 2, y - 24, 4, 2, LEAF_L)
 
-# a few flowers by the roadside
-for i, x in enumerate(range(24, field.w, 38)):
-    y = 36 * PX + (i % 3) * 5
-    field.rect(x, y, 2, 2, '#f6e3c5')
-    field.rect(x + 1, y + 2, 1, 3, MOSS_D)
+def pine(layer, x, base, h=9):
+    """A conifer: three tiers of needles over a trunk, read at a glance."""
+    layer.r(x, base - 3, 1, 3, BARK_D)
+    tiers = ((6, 3), (4, 3), (2, 3))
+    top = base - 3
+    for half, tall in tiers:
+        layer.r(x - half // 1, top - tall, half * 2 + 1, tall, LEAF)
+        layer.r(x - half, top - tall, half + 1, 1, LEAF_L)
+        top -= tall - 1
+    layer.r(x, top, 1, 1, LEAF_D)
+
+
+def tree(layer, x, base, w=13, h=11, shadow=True):
+    """A broadleaf: an ellipse of leaves, lit top left, dark underneath."""
+    layer.r(x - 1, base - 4, 2, 4, BARK)
+    layer.r(x - 1, base - 4, 1, 4, BARK_L)
+    layer.dot(x, base - 2, BARK_D)
+    mid = (h - 1) / 2.0
+    for i in range(h):
+        dy = (i - mid) / max(0.5, mid)
+        tw = int(round(w * max(0.0, 1 - dy * dy) ** 0.5))
+        if tw < 2:
+            continue
+        y = base - 4 - h + i
+        layer.r(x - tw // 2, y, tw, 1, LEAF)
+        if dy > 0.3:
+            layer.r(x - tw // 2, y, max(1, int(tw * 0.45)), 1, LEAF_D)
+        if dy < -0.35:
+            layer.r(x - tw // 2 + 1, y, max(1, tw - 4), 1, LEAF_L)
+    layer.r(x - w // 4, base - 4 - h + 3, 2, 1, LEAF_HI)
+    if shadow:
+        layer.r(x - w // 2 + 2, base - 1, w - 4, 1, MOSS_INK)
+
+
+def bush(layer, x, y, w=7):
+    layer.r(x, y, w, 2, LEAF)
+    layer.r(x + 1, y - 1, w - 2, 1, LEAF)
+    layer.r(x + 1, y - 2, w - 4, 1, LEAF_L)
+    layer.r(x, y + 2, w, 1, MOSS_INK)
+    layer.dot(x + 2, y - 1, FLOWER_W)
+    layer.dot(x + w - 2, y, FLOWER_P)
+
+
+def hay(layer, x, y):
+    layer.r(x, y, 9, 6, '#c9a55c')
+    layer.r(x, y, 9, 1, '#dcbc72')
+    layer.r(x, y + 5, 9, 1, '#a8863f')
+    layer.r(x + 2, y + 1, 1, 5, '#dcbc72')
+    layer.r(x + 6, y + 1, 1, 5, '#a8863f')
+    layer.r(x, y + 6, 9, 1, MOSS_INK)
+
+
+def tuft(layer, x, y, tall=3, f=MOSS_D, g=MOSS_M):
+    layer.r(x, y, 1, tall, f)
+    layer.r(x + 2, y + 1, 1, tall - 1, g)
+    layer.r(x + 4, y, 1, tall, f)
+
+
+def flower(layer, x, y, petal):
+    layer.r(x, y + 1, 1, 2, MOSS_D)
+    layer.r(x, y, 2, 1, petal)
+    layer.dot(x, y + 1, FLOWER_G if petal != FLOWER_G else FLOWER_W)
+
+
+def butterfly(layer, x, y, f=FLOWER_G):
+    layer.dot(x, y, f)
+    layer.dot(x + 1, y - 1, f)
+    layer.dot(x + 2, y, f)
+    layer.dot(x + 1, y + 1, f)
+
+
+# ------------------------------------------------------------------------- sky
+sky = Layer(72)
+sky.r(0, 0, 72, 42, SKY_4)
+sky.r(0, 0, 72, 10, SKY_1)
+sky.r(0, 10, 72, 6, SKY_2)
+sky.r(0, 16, 72, 6, SKY_3)
+
+# the sun: a core, a cooler rim, and a ring of light thrown off it
+sky.disc(57, 10, 4.6, SUN)
+sky.disc(57, 10, 3.4, SUN_C)
+sky.disc(56.2, 9.2, 1.8, SUN_HI)
+for dx, dy, w, h in ((0, -7, 1, 2), (0, 7, 1, 2), (-8, 0, 2, 1), (7, 0, 2, 1),
+                     (-6, -6, 1, 1), (5, -6, 1, 1), (-6, 6, 1, 1), (5, 6, 1, 1)):
+    sky.r(57 + dx, 10 + dy, w, h, SUN_HI)
+for dx, dy in ((-3, -9), (3, -9), (-10, -3), (9, -3), (-4, 8), (4, 8)):
+    sky.dot(57 + dx, 10 + dy, SUN_HI)
+
+cloud(2, 7, 16, 5)
+cloud(22, 4, 13, 5)
+cloud(8, 13, 10, 3)
+cloud(30, 10, 9, 3)
+cloud(41, 6, 10, 4)
+cloud(61, 5, 13, 5)
+cloud(50, 15, 9, 3)
+cloud(13, 18, 7, 2)
+
+# two birds, and nothing else up here
+for bx, by in ((36, 9), (40, 6)):
+    sky.dot(bx, by, '#a2947c')
+    sky.dot(bx + 1, by - 1, '#a2947c')
+    sky.dot(bx + 2, by, '#a2947c')
+
+# ----------------------------------------------------------------------- hills
+hills = Layer(176)
+# the far ridge: soft, pale, and mostly hidden behind the next one
+for cx, base, rx, ry in ((4, 24, 26, 10), (44, 24, 30, 12), (86, 24, 26, 9),
+                         (126, 24, 32, 13), (166, 24, 26, 11), (196, 24, 22, 10)):
+    mound(hills, cx, base, rx, ry, HILL_FAR, HILL_FAR_L)
+for cx, base, rx, ry in ((24, 24, 14, 5), (104, 24, 16, 6), (150, 24, 12, 5)):
+    mound(hills, cx, base, rx, ry, HILL_FAR_D, HILL_FAR_L)
+
+# worked fields on the far slope, kept inside the hill
+crops(hills, 16, 20, 19, 5, CROP_A, 2)
+crops(hills, 54, 24, 18, 5, CROP_B, 2)
+crops(hills, 120, 22, 18, 6, CROP_C, 3)
+
+# the middle ridge, darker, with hedgerows on its shoulder
+for cx, base, rx, ry in ((-6, 28, 26, 10), (30, 28, 30, 11), (70, 28, 26, 9),
+                         (108, 28, 32, 12), (146, 28, 26, 10), (180, 28, 24, 11)):
+    mound(hills, cx, base, rx, ry, HILL_MID, HILL_MID_L)
+for x in range(4, 176, 11):
+    top = int(round(mound_top([(-6, 28, 26, 9), (30, 28, 30, 10), (70, 28, 26, 8),
+                               (108, 28, 32, 11), (146, 28, 26, 9), (180, 28, 24, 10)], x)))
+    if 15 < top < 26:
+        hills.r(x, top - 1, 5, 2, HILL_MID_D)
+        hills.r(x + 1, top - 2, 3, 1, HILL_MID)
+
+# conifers along the ridge line
+for tx, ty, h in ((12, 19, 9), (36, 18, 11), (60, 20, 8), (88, 18, 10), (112, 20, 8),
+                  (140, 18, 11), (164, 20, 9)):
+    pine(hills, tx, ty, h)
+
+# a farmhouse with smoke, and a windmill on the next hill
+hx, hy = 76, 19
+hills.r(hx - 1, hy, 19, 8, WALL)
+hills.r(hx - 1, hy, 19, 1, WALL_L)
+hills.r(hx - 3, hy - 4, 23, 4, ROOF_D)
+hills.r(hx - 3, hy - 4, 23, 1, TERRA_L)
+hills.r(hx + 13, hy - 8, 3, 5, WOODD)
+hills.r(hx + 13, hy - 8, 3, 1, '#a9744f')
+hills.r(hx + 2, hy + 3, 4, 5, '#3b2416')
+hills.r(hx + 8, hy + 2, 3, 3, GOLD)
+hills.r(hx + 8, hy + 2, 3, 1, FLOWER_G)
+hills.r(hx + 12, hy + 2, 3, 3, GOLD)
+hills.r(hx + 12, hy + 2, 3, 1, FLOWER_G)
+for sx, sy, sw in ((14, -11, 3), (16, -13, 2), (13, -15, 2)):
+    hills.r(hx + sx, hy + sy, sw, 2, '#e0d5c0')
+
+wx, wy = 132, 19
+hills.r(wx - 3, wy, 7, 10, '#d8c7a6')
+hills.r(wx - 3, wy, 2, 10, '#eee0c4')
+hills.r(wx + 2, wy, 2, 10, '#bfae8d')
+hills.r(wx - 5, wy - 2, 11, 2, WOODD)
+hills.r(wx - 5, wy - 2, 11, 1, '#a9744f')
+hills.r(wx - 1, wy + 3, 3, 2, '#5b4a35')
+hills.r(wx - 1, wy + 7, 3, 2, '#5b4a35')
+for i in range(1, 7):
+    for sx, sy in ((i, -i), (i, i), (-i, -i), (-i, i)):
+        hills.r(wx + sx, wy - 2 + sy, 1, 1, '#6b5236')
+hills.disc(wx, wy - 2, 1, '#5b4a35')
+
+# the shoulder the field slides over
+hills.r(0, 24, 176, 18, HILL_MID_D)
+
+# ----------------------------------------------------------------------- field
+field = Layer(288)
+field.r(0, 21, 288, 21, MOSS)
+field.r(0, 21, 288, 2, MOSS_L)
+field.r(0, 24, 288, 3, MOSS)
+
+# grass on the far bank, in front of the fence
+for x in range(2, 288, 4):
+    field.r(x, 21 + (x % 3), 1, 2, MOSS_D)
+    field.r(x + 2, 21 + (x % 2), 1, 1, MOSS_L)
+
+# ---- the fence: posts with caps and shadows, two rails between them
+for x in range(0, 288, 16):
+    field.r(x, 20, 2, 8, BARK)
+    field.r(x, 20, 1, 8, BARK_L)
+    field.r(x - 0.5, 19, 3, 1, '#6b5236')
+    field.r(x - 1, 27, 4, 1, MOSS_INK)
+    span = min(14, 288 - x - 2)
+    field.r(x + 2, 21, span, 1, '#8a5a3b')
+    field.r(x + 2, 21, span, 1, '#a9744f')
+    field.r(x + 2, 25, span, 1, '#6b5236')
+    field.r(x + 2, 25, span, 1, '#8a5a3b')
+
+# ---- the road
+field.r(0, 28, 288, 6, PATH)
+field.r(0, 28, 288, 1, PATH)
+field.r(0, 33, 288, 1, PATH_D)
+field.r(0, 34, 288, 1, PATH)
+# two dark wheel tracks with a strip of grass still growing between them
+field.r(0, 30, 288, 1, PATH_D)
+field.r(0, 32, 288, 1, PATH_D)
+field.r(0, 31, 288, 1, PATH)
+for x in range(0, 288, 12):
+    field.r(x, 31, 5, 1, PATH_L)
+for x in range(0, 288, 16):
+    field.r(x, 31, 2, 1, MOSS_M)
+    field.r(x + 1, 30, 1, 1, MOSS_D)
+for x in range(0, 288, 5):
+    if (x // 5) % 3 == 0:
+        field.r(x, 30, 2, 1, PATH_DD)
+for i in range(26):
+    x = int(2 + rnd() * 284)
+    y = 28 + int(rnd() * 4)
+    field.r(x, y, 1, 1, PATH_DD if i % 2 else PATH_L)
+# one puddle, catching the sky
+field.r(61, 31, 6, 2, '#93a597')
+field.r(62, 31, 4, 1, '#c2cfc2')
+field.r(63, 32, 2, 1, '#cfdacc')
+
+# ---- the near grass
+field.r(0, 34, 288, 2, MOSS_M)
+field.r(0, 36, 288, 6, MOSS_D)
+for x in range(0, 288, 2):
+    if rnd() > 0.55:
+        field.r(x, 34, 1, 2, MOSS_D)
+# the near verge pokes up unevenly, so the front of the frame is not a ruler
+for x in range(0, 288, 3):
+    if rnd() > 0.62:
+        field.r(x, 33, 1, 1, MOSS_M)
+    if rnd() > 0.86:
+        field.r(x, 32, 1, 1, MOSS_M)
+
+# a track forks off the road and runs to where the mailbox stands
+for i, x in enumerate(range(248, 288)):
+    field.r(x, 34, 1, 1 + (i // 5), PATH)
+    field.r(x, 34 + (i // 5), 1, 1, PATH_D)
+
+# weeds spilling over both road edges
+for x in range(0, 288, 7):
+    if (x // 7) % 2:
+        field.r(x, 26, 1, 1, MOSS_M)
+        field.r(x + 2, 26, 1, 2, MOSS_D)
+    else:
+        field.r(x + 1, 32, 1, 1, MOSS_M)
+        field.r(x + 3, 32, 1, 2, MOSS_D)
+
+# ---- the trees, standing behind the road
+for tx, base, w, h in ((38, 27, 13, 11), (150, 27, 14, 12), (268, 27, 13, 11)):
+    tree(field, tx, base, w, h)
+for tx in (96, 208):
+    pine(field, tx, 27, 12)
+
+# ---- bushes, stones, hay
+for bx, by in ((20, 24), (78, 25), (132, 24), (206, 25), (250, 24)):
+    bush(field, bx, by, 7)
+for i in range(7):
+    rx = int(4 + rnd() * 278)
+    ry = 34 + int(rnd() * 5)
+    field.r(rx, ry, 2, 1, '#7a7264')
+    field.dot(rx, ry, '#918a7a')
+    field.dot(rx + 2, ry + 1, '#585349')
+hay(field, 84, 33)
+hay(field, 93, 34)
+hay(field, 260, 34)
+for mx, my in ((150, 39), (153, 40), (147, 41)):
+    field.r(mx, my, 2, 2, '#e6d9c0')
+    field.r(mx, my, 2, 1, TERRA)
+
+# ---- tufts and flowers, kept off the road
+for i in range(34):
+    x = int(rnd() * 286)
+    if rnd() > 0.45:
+        tuft(field, x, 21 + int(rnd() * 5), 2 + int(rnd() * 2), MOSS_M, MOSS_L)
+    else:
+        tuft(field, x, 34 + int(rnd() * 6), 3 + int(rnd() * 3), MOSS_INK, MOSS_D)
+palette = (FLOWER_W, FLOWER_G, FLOWER_T, FLOWER_B, FLOWER_P)
+for i in range(16):
+    x = int(rnd() * 284)
+    if rnd() > 0.4:
+        flower(field, x, 21 + int(rnd() * 4), palette[int(rnd() * 5)])
+    else:
+        flower(field, x, 34 + int(rnd() * 6), palette[int(rnd() * 5)])
+
+# ---- two butterflies, and a bee
+butterfly(field, 56, 38, FLOWER_G)
+butterfly(field, 172, 39, FLOWER_B)
+field.r(224, 25, 1, 1, '#3b2f22')
+field.dot(225, 24, '#e8d9b0')
+field.r(226, 25, 1, 1, '#3b2f22')
 
 root = pathlib.Path(__file__).resolve().parent.parent
 for name, layer in (('desk-sky', sky), ('desk-hills', hills), ('desk-field', field)):
     out = root / 'assets/svg' / f'{name}.svg'
     out.write_text(layer.svg())
-    print(f'{name}.svg  {layer.w}x{H}  {len(layer.runs)} runs')
+    print(f'{name}.svg  {layer.w}x{H}  {len(layer.runs)} runs  {len(out.read_text()) // 1024}kb')

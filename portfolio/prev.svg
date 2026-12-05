@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 72 42">
+<image x="0" y="0" width="72" height="42" href="assets/svg/desk-sky.svg"/>
+<g><image x="0" y="0" width="176" height="42" href="assets/svg/desk-hills.svg"/></g>
+<g transform="translate(-0.0 0)"><image x="0" y="0" width="176" height="42" href="assets/svg/desk-hills.svg"/></g>
+<g transform="translate(-0.0 0)"><image x="0" y="0" width="288" height="42" href="assets/svg/desk-field.svg"/></g>
+</svg>

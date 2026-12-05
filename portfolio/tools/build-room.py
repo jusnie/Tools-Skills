@@ -295,6 +295,13 @@ sprite([[14, 108, 192, 3, SAND_D], [16, 111, 188, 7, FLOOR]])
 P('M20 109h30v1H20zM90 109h46v1H90zM170 109h24v1h-24z', CREAM_DD)
 sprite([[28, 118, 34, 12, FLOOR]])
 R(41, 123, 8, 2, GOLD)
+# the boards: long grain, one knot, and the shadow the top throws on the apron
+for x, w in ((22, 34), (60, 22), (86, 40), (134, 18), (156, 34), (192, 8)):
+    R(x, 112 + (x % 3), w, 1, SAND_D)
+R(104, 114, 5, 2, SAND_D)
+R(105, 114, 2, 1, WOOD_M)
+R(150, 116, 18, 1, SAND_D)
+R(16, 118, 188, 1, WOOD_M)
 
 # the floor under the desk: a box, a power strip, the bin
 sprite([[70, 140, 26, 12, SAND_D]])
@@ -311,6 +318,14 @@ R(118, 132, 14, 1, OLIVE_L)
 R(121, 128, 4, 3, CREAM)
 R(120, 140, 10, 1, '#48502c')
 R(150, 118, 2, 5, INK)
+
+# knots and scuffs in the floorboards
+for x, y in ((30, 152), (86, 158), (168, 150), (58, 172), (120, 168)):
+    R(x, y, 3, 1, WOOD_D)
+    R(x + 1, y + 1, 2, 1, WOOD_D)
+    R(x + 1, y, 1, 1, WOOD_M)
+R(146, 154, 10, 1, WOOD_M)
+R(64, 148, 8, 1, WOOD_M)
 
 # slippers left by the rug
 sprite([[54, 168, 6, 3, TERRA], [62, 170, 6, 3, TERRA]])
@@ -367,8 +382,8 @@ out.append('<g id="w-field"><image x="0" y="0" width="288" height="42" '
            'preserveAspectRatio="none" href="assets/svg/desk-field.svg"/>')
 
 # ---- the mailbox, standing at the end of the road, in world units ---------
-# world 258..273 of 288, so the camera stops with it just right of centre.
-MB, BW, BTOP = 258, 16, 22
+# world 260..276 of 288, so the camera stops with it just right of centre.
+MB, BW, BTOP = 260, 16, 24
 
 
 def box_row(width, fill='r'):
@@ -378,27 +393,27 @@ def box_row(width, fill='r'):
     return '.' * left + body + '.' * (BW - left - width)
 
 
-rows = [box_row(5), box_row(9), box_row(13)] + [box_row(15) for _ in range(7)]
+rows = [box_row(5), box_row(9), box_row(13)] + [box_row(15) for _ in range(6)]
 rows.append(box_row(15, 'd'))
 rows.append(box_row(15))
 rows[-1] = 'k' * 15 + '.'
 assert all(len(r) == BW for r in rows), [len(r) for r in rows]
 
 # the slot, the door on the near end, the latch
-rows[5] = rows[5][:4] + 'w' * 7 + rows[5][11:]
-for i in range(4, 11):
+rows[4] = rows[4][:4] + 'w' * 7 + rows[4][11:]
+for i in range(3, 9):
     rows[i] = rows[i][:3] + 'd' + rows[i][4:]
-rows[8] = rows[8][:2] + 'g' + rows[8][3:]
+rows[6] = rows[6][:2] + 'g' + rows[6][3:]
 
 out.append('<g id="mailbox" class="mailbox" role="button" tabindex="0" aria-haspopup="dialog" '
            'aria-expanded="false" aria-label="Open the mailbox">')
 # what it throws on the grass, then the post and its foot
-R(MB + 4, 41, 10, 1, '#2d5340')
+R(MB + 4, 41, 9, 1, '#2d5340')
 R(MB + 6, 35, 3, 6, WOOD_D)
 R(MB + 7, 35, 1, 6, WOOD_M)
 R(MB + 5, 40, 5, 1, INK)
 # the flag, up: the mail is waiting
-R(MB + 15, 18, 1, 7, INK)
+R(MB + 15, 18, 1, 8, INK)
 R(MB + 16, 18, 3, 2, GOLD, 'flag')
 R(MB + 16, 18, 1, 2, GOLD_L, 'flag')
 # the box
@@ -476,8 +491,7 @@ for i, (x, y) in enumerate([(194, 82), (200, 74)]):
 # ---------------------------------------------------------------- ship it
 body = '\n'.join(out)
 scene = (f'<svg xmlns="http://www.w3.org/2000/svg" id="scene" class="scene" width="{SCENE[2]}" height="{SCENE[3]}" viewBox="{" ".join(str(v) for v in SCENE)}" shape-rendering="crispEdges" '
-         f'role="img" aria-label="8-bit room: a desk with a computer showing a desktop of folders, '
-         f'a sleeping cat, a clock with the time in the Philippines, and a system unit labelled Juanie Cuenca">\n'
+         f'role="img" aria-label="8-bit room: a desk with a computer whose screen shows a country road ending at a mailbox, a sleeping cat, and a clock showing the time in the Philippines">\n'
          f'{body}\n</svg>')
 
 root = pathlib.Path(__file__).resolve().parent.parent

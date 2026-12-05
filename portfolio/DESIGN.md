@@ -59,6 +59,31 @@ through, and the only thing you can click out there is the mailbox.
   contact as letters with wax seals. Anything that is not one of those three
   categories does not get a letter, so the list stays honest.
 
+## Drawn detail
+
+Two generators carry the illustration. Neither imports a picture: everything is
+drawn as runs in a small Python canvas and written to SVG.
+
+- **`tools/build-scene.py`** draws the three walk layers. Sky: five bands, nine
+  clouds built from discs then lit from the top and shaded underneath, a sun
+  with a lit core, a rim and a ring of thrown light, two birds. Hills: a far
+  ridge with worked crop strips, a darker middle ridge with hedgerows, seven
+  conifers, a farmhouse with a chimney and smoke, and a windmill with four
+  sails. Ground: a wooden fence with caps and shadows, a road with two wheel
+  ruts, grass down the middle, stones, one puddle, a fork in the track, three
+  broadleaf trees, two conifers, five bushes, hay bales, mushrooms, wildflowers
+  in five colours, and two butterflies. All of it is deterministic: a seeded
+  generator scatters the grass, so every build is identical.
+- **`tools/build-thumbs.py`** draws the four project thumbnails at 96 x 64: a
+  night farm with a lit window and fireflies, a lighthouse with a beam and a
+  radio mast, a nine-slice menu kit with a focused row, and an open notebook
+  with a sprite study and a palette. They sit in the cards at their own aspect
+  ratio, so nothing is cropped and every edge stays on a pixel.
+
+The room keeps its grain too: the desk has boards and a knot, the floor has
+knots and scuffs, the system unit has vents and a badge, and the monitor has a
+webcam instead of a brand.
+
 ## Dressing the room
 
 The room is a single composition, so everything had to be added without moving

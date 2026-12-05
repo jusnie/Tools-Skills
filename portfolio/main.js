@@ -139,7 +139,7 @@
 
   // where the pointer stands: on the road while walking, on the box at the end
   const CURSOR_ROAD = [30, 32];
-  const CURSOR_BOX = [266, 28];
+  const CURSOR_BOX = [268, 30];
 
   let framed = false;
   let parked = false;
