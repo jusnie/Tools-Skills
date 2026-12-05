@@ -110,13 +110,18 @@ a {
 /* the painting is a 9:16 portrait, so the stage is one too: it keeps its
    proportions on a phone (full width) and on a desktop (a portrait screen
    standing on the dark wall, with air either side). */
-.scene,
-#scene {
-  display: block;
-  width: auto;
+.stage {
+  position: relative;
   height: min(100dvh, calc(100vw * 16 / 9));
   aspect-ratio: 9 / 16;
   max-width: 100%;
+}
+
+.scene,
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
 }
 
@@ -688,5 +693,370 @@ body.is-mail {
 
   .thumb {
     border-radius: 13px;
+  }
+}
+
+
+/* ============================================================
+   the game layer: attract screen, HUD, journey bar, menus
+   Everything here is chrome over the painting — square corners,
+   2px borders, hard shadows, and type that sits on a pixel grid.
+   ============================================================ */
+
+/* ---------- the attract screen ---------- */
+
+.titlecard {
+  position: absolute;
+  /* the lower third: over the floor and the rug, which is the least precious
+     part of the painting — the monitor, the cat and the desk stay visible */
+  inset: auto 0 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 12px 6% 42px;
+  /* a lower-third band, not a fade: hard edges, no gradient, and short enough
+     to leave the monitor, the desk and the cat alone above it */
+  background: rgba(7, 9, 14, 0.62);
+  border-top: 2px solid rgba(226, 216, 192, 0.14);
+  border-bottom: 2px solid rgba(226, 216, 192, 0.14);
+  text-align: center;
+  pointer-events: none;
+  /* fades out as soon as the scroll starts (main.js drives the opacity) */
+  transition: opacity 160ms steps(3, end);
+}
+
+.titlecard__top,
+.titlecard__foot {
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 230px;
+  letter-spacing: 0.18em;
+  color: var(--sand);
+  text-shadow: 0 2px 0 rgba(4, 6, 10, 0.85);
+}
+
+.titlecard__name {
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: clamp(26px, 5.2vh, 40px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow:
+    0 3px 0 #0a0d13,
+    0 6px 0 rgba(4, 6, 10, 0.55);
+}
+
+.titlecard__sub {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(4, 6, 10, 0.85);
+}
+
+.titlecard__start {
+  margin-top: 3px;
+  padding: 5px 12px;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(4, 6, 10, 0.6);
+}
+
+.titlecard__arrow {
+  display: inline-block;
+  margin-right: 6px;
+  animation: nudge 1.2s steps(2, end) infinite;
+}
+
+@keyframes nudge {
+  50% { transform: translateX(3px); }
+}
+
+/* ---------- the HUD ---------- */
+
+.hud {
+  position: absolute;
+  inset: 10px 10px auto 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud__chip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 9px 3px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--cream);
+  background: rgba(8, 10, 15, 0.78);
+  border: 2px solid var(--edge);
+}
+
+.hud__chip--right {
+  flex-direction: row-reverse;
+}
+
+.hud__key {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--sand);
+}
+
+.hud__val {
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+/* ---------- the journey bar ---------- */
+
+.journey {
+  position: absolute;
+  transition: opacity 160ms steps(3, end);
+  inset: auto 10px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.journey__label {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--sand);
+  text-shadow: 0 2px 0 rgba(4, 6, 10, 0.8);
+}
+
+.journey__track {
+  flex: 1;
+  height: 10px;
+  background: rgba(8, 10, 15, 0.8);
+  border: 2px solid var(--edge);
+  padding: 1px;
+}
+
+.journey__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--gold);
+}
+
+/* the hints sit above the journey bar */
+.hint {
+  bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 26px);
+}
+
+.hint--walk,
+.hint--mail {
+  bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 70px);
+}
+
+/* ---------- the quest log ---------- */
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.kicker span[aria-hidden='true'] {
+  font-size: 12px;
+}
+
+.kicker__meta {
+  margin-left: auto;
+  color: var(--sand);
+  letter-spacing: 0.16em;
+}
+
+/* a card is an item slot: an outer frame, an inset lip, and a select marker */
+.card {
+  position: relative;
+  padding: 12px 12px 14px;
+  border: 2px solid var(--edge);
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 13, 19, 0.55),
+    0 4px 0 rgba(4, 6, 10, 0.55);
+  background: var(--panel);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(226, 216, 192, 0.14);
+  pointer-events: none;
+}
+
+.card h2 {
+  color: var(--cream);
+}
+
+.card p {
+  color: var(--sand);
+}
+
+.card .tags span {
+  background: var(--mud);
+  border-color: var(--edge);
+  color: var(--cream);
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.card a::before {
+  content: '\25B6';
+  font-size: 11px;
+  transform: translateY(-1px);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--gold);
+    background: var(--slate);
+  }
+
+  .card:hover a::before {
+    color: var(--cream);
+  }
+}
+
+.card:focus-within {
+  border-color: var(--gold);
+}
+
+.thumb {
+  border-color: var(--edge);
+}
+
+.num {
+  background: var(--ink);
+  border: 2px solid var(--edge);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- the mailbox, as a menu ---------- */
+
+.mail__panel {
+  border: 3px solid var(--cream);
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 8px 0 rgba(4, 6, 10, 0.7);
+  padding: 20px 20px 18px;
+}
+
+.mail__kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.mail__flag {
+  font-size: 15px;
+}
+
+.mail__hint {
+  margin-top: 2px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--sand);
+}
+
+.letter {
+  grid-template-columns: 44px minmax(0, 1fr) 16px;
+  border: 2px solid var(--edge);
+  background: var(--panel);
+  color: var(--cream);
+  padding: 12px 14px;
+  min-height: 44px;
+}
+
+.letter__seal {
+  border: 2px solid var(--gold);
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.letter__copy strong {
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.letter__copy span {
+  color: var(--sand);
+}
+
+.letter::after {
+  content: '\25B6';
+  font-size: 11px;
+  color: var(--sand);
+  justify-self: end;
+}
+
+.letter:hover,
+.letter:focus-visible {
+  border-color: var(--gold);
+  background: var(--slate);
+}
+
+.letter:hover::after,
+.letter:focus-visible::after {
+  color: var(--gold);
+}
+
+.mail__cursor {
+  text-align: center;
+  color: var(--gold);
+  font-size: 14px;
+  animation: nudge-down 1.2s steps(2, end) infinite;
+}
+
+@keyframes nudge-down {
+  50% { transform: translateY(2px); }
+}
+
+.mail__close {
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  min-height: 44px;
+}
+
+.mail__close:hover {
+  background: var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titlecard__arrow,
+  .mail__cursor {
+    animation: none;
   }
 }

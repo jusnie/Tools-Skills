@@ -31,6 +31,7 @@
 
   const hourGroup = document.getElementById('clock-h');
   const minuteGroup = document.getElementById('clock-m');
+  const hudClock = document.getElementById('hud-clock');
 
   const tick = () => {
     let hour = 0;
@@ -52,6 +53,7 @@
     }
 
     const two = (n) => String(n).padStart(2, '0');
+    if (hudClock) hudClock.textContent = `${two(hour)}:${two(minute)}`;
     setDigits(hourGroup, two(hour));
     setDigits(minuteGroup, two(minute));
 
@@ -126,6 +128,10 @@
   const hills = document.getElementById('w-hills');
   const field = document.getElementById('w-field');
   const cursor = document.getElementById('cursor');
+  const titleCard = document.getElementById('titlecard');
+  const hudStage = document.getElementById('hud-stage');
+  const journeyFill = document.getElementById('journey-fill');
+  const journey = document.querySelector('.journey');
   const hint = document.getElementById('hint');
   const hintWalk = document.getElementById('hint-walk');
   const hintMail = document.getElementById('hint-mail');
@@ -189,8 +195,24 @@
       }
     }
 
-    // 2c. the three hints, one at a time
-    if (hint) hint.style.opacity = String(clamp(1 - raw * 5));
+    // 2c. the game layer: the attract screen leaves, the stage label follows,
+    // and the journey bar fills as the camera goes in and the road goes past
+    if (titleCard) titleCard.style.opacity = String(clamp(1 - raw * 2.6));
+    if (journeyFill) {
+      journeyFill.style.width = `${Math.round((raw * 0.45 + walked * 0.55) * 100)}%`;
+    }
+    // the journey bar belongs to the game, not the attract screen
+    if (journey) journey.style.opacity = String(clamp(raw * 6));
+    if (hudStage) {
+      const stage = walked > 0.96 ? '04 MAILBOX' : walked > 0 ? '03 LANE' : p > 0.55 ? '02 DESK' : '01 ROOM';
+      if (hudStage.textContent !== stage) hudStage.textContent = stage;
+    }
+
+    // 2d. the three hints, one at a time
+    // the attract screen carries the first prompt; this one takes over mid-zoom
+    if (hint) {
+      hint.style.opacity = String(clamp((raw - 0.22) * 5) * clamp((0.9 - raw) * 6));
+    }
     if (hintWalk) hintWalk.style.opacity = String(raw > 0.92 && walked < 0.96 ? 1 : 0);
     if (hintMail) hintMail.style.opacity = String(walked > 0.96 ? 1 : 0);
   };

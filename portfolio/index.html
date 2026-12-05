@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <a class="skip" href="#works">Skip to the work</a>
@@ -19,6 +19,7 @@
     <!-- ============ the room, and the desktop inside its monitor ============ -->
     <section class="hero" id="top">
       <div class="sticky">
+        <div class="stage">
 <!-- scene:start -->
 <svg xmlns="http://www.w3.org/2000/svg" id="scene" class="scene" width="180" height="320" viewBox="0 0 180 320" role="img" aria-label="A pixel-art room at dusk: a window with the city in it, a shelf of books, a map, a computer whose screen shows a country lane ending at a mailbox, a cat asleep in the window light and a clock showing the time in the Philippines">
 <style>.ui{user-select:none;pointer-events:none}.mailbox{cursor:pointer}.mailbox .flag{transform-box:fill-box;transform-origin:left bottom}#cursor{transition:transform .3s cubic-bezier(.3,1.4,.6,1)}.blink{animation:blink 1s steps(1) infinite}.mailbox:hover{filter:brightness(1.12)}.mailbox:focus-visible{filter:brightness(1.2)}.flag-lift{animation:lift .5s steps(1) forwards}@keyframes blink{50%{opacity:0}}@keyframes lift{to{transform:rotate(-18deg)}}@media (prefers-reduced-motion:reduce){.blink{animation:none}}</style>
@@ -243,42 +244,66 @@
 <g id="ampm-pm" style="display:none"><path d="M161 125h1v1h-1zM162 125h1v1h-1zM163 125h1v1h-1zM164 125h1v1h-1zM161 126h1v1h-1zM165 126h1v1h-1zM161 127h1v1h-1zM165 127h1v1h-1zM161 128h1v1h-1zM162 128h1v1h-1zM163 128h1v1h-1zM164 128h1v1h-1zM161 129h1v1h-1zM161 130h1v1h-1zM161 131h1v1h-1zM167 125h1v1h-1zM171 125h1v1h-1zM167 126h1v1h-1zM168 126h1v1h-1zM170 126h1v1h-1zM171 126h1v1h-1zM167 127h1v1h-1zM169 127h1v1h-1zM171 127h1v1h-1zM167 128h1v1h-1zM169 128h1v1h-1zM171 128h1v1h-1zM167 129h1v1h-1zM171 129h1v1h-1zM167 130h1v1h-1zM171 130h1v1h-1zM167 131h1v1h-1zM171 131h1v1h-1z" fill="#e8b95f"/></g>
 </svg>
 <!-- scene:end -->
-        <p class="hint" id="hint">Scroll to enter my computer<span aria-hidden="true">▼</span></p>
-        <p class="hint hint--walk" id="hint-walk">Keep scrolling — follow the road<span aria-hidden="true">▼</span></p>
-        <p class="hint hint--mail" id="hint-mail">The mailbox is waiting &mdash; open it<span aria-hidden="true">▼</span></p>
+
+          <!-- the attract screen: a title card over the painting, gone once you start -->
+          <div class="titlecard" id="titlecard">
+            <p class="titlecard__top"><span>1 PLAYER</span><span>QUEZON CITY</span></p>
+            <p class="titlecard__name">Juanie Cuenca</p>
+            <p class="titlecard__sub">game developer &amp; pixel artist</p>
+            <p class="titlecard__start"><span class="titlecard__arrow" aria-hidden="true">&#9654;</span> scroll to start</p>
+          </div>
+
+          <!-- the HUD: which stage of the room you are in, and the clock on the wall -->
+          <div class="hud">
+            <p class="hud__chip"><span class="hud__key">STAGE</span><span class="hud__val" id="hud-stage">01 ROOM</span></p>
+            <p class="hud__chip hud__chip--right"><span class="hud__key">MANILA</span><span class="hud__val" id="hud-clock">--:--</span></p>
+          </div>
+
+          <!-- the journey bar: the zoom, then the walk -->
+          <div class="journey">
+            <span class="journey__label">ROOM</span>
+            <span class="journey__track"><span class="journey__fill" id="journey-fill"></span></span>
+            <span class="journey__label">MAILBOX</span>
+          </div>
+
+          <p class="hint" id="hint">Scroll to enter my computer<span aria-hidden="true">▼</span></p>
+          <p class="hint hint--walk" id="hint-walk">Keep scrolling — follow the road<span aria-hidden="true">▼</span></p>
+          <p class="hint hint--mail" id="hint-mail">The mailbox is waiting &mdash; open it<span aria-hidden="true">▼</span></p>
+        </div>
       </div>
     </section>
 
     <!-- ============ works ============ -->
     <section class="works" id="works">
       <div class="wrap">
+        <p class="kicker"><span aria-hidden="true">&#9660;</span> QUEST LOG <span class="kicker__meta">4 SAVED</span></p>
         <h1 class="title"><img src="assets/svg/word-my-works.svg" alt="My works" width="385" height="35"></h1>
         <p class="lead">Hi, I&rsquo;m Juanie Cuenca. Here are some things I have made.</p>
 
         <ul class="grid" role="list">
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-meadowlight.svg?v=4" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">01</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-meadowlight.svg?v=5" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">01</span></div>
             <h2>Meadowlight</h2>
             <p>A small farming game about a valley that only grows at night. Godot 4, hand-placed tiles, and a lighting pass that took longer than the crops did.</p>
             <p class="tags"><span>Godot 4</span><span>GDScript</span><span>Pixel art</span></p>
             <a href="mailto:hello@jusnie.dev?subject=Meadowlight%20case%20study">Ask for the case study</a>
           </li>
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-signal.svg?v=4" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">02</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-signal.svg?v=5" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">02</span></div>
             <h2>Signal Deep</h2>
             <p>A 72-hour jam build: you are a lighthouse keeper answering a radio that should not be working. Won the audio category and lost the sleep category.</p>
             <p class="tags"><span>Game jam</span><span>Audio</span><span>Narrative</span></p>
             <a href="mailto:hello@jusnie.dev?subject=Signal%20Deep%20case%20study">Ask for the case study</a>
           </li>
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-lantern.svg?v=4" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">03</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-lantern.svg?v=5" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">03</span></div>
             <h2>Lantern UI</h2>
             <p>An open-source component kit for game menus: focus rings that read from a couch, and a nine-slice frame that stays crisp at every integer scale.</p>
             <p class="tags"><span>TypeScript</span><span>Design system</span><span>MIT</span></p>
             <a href="mailto:hello@jusnie.dev?subject=Lantern%20UI%20case%20study">Ask for the case study</a>
           </li>
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-notes.svg?v=4" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">04</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-notes.svg?v=5" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">04</span></div>
             <h2>Field Notes</h2>
             <p>A weekly notebook about drawing small things: palettes, silhouette studies, and the pixel measuring I keep doing before I start.</p>
             <p class="tags"><span>Writing</span><span>Sprites</span><span>Process</span></p>
@@ -294,7 +319,7 @@
         <h2 class="panel__title">About</h2>
         <div>
           <p>I&rsquo;m an independent game developer and pixel artist in Quezon City. I make small games in Godot and draw every sprite that goes in them, usually one teapot at a time.</p>
-          <p>The measuring is the fun part: a 32&times;32 portrait, a 5&times;7 font, a room drawn on a 208&times;176 grid so the monitor can be zoomed into without ever going soft.</p>
+          <p>The measuring is the fun part: a 32&times;32 portrait, a 5&times;7 font, a room drawn on a 180&times;320 grid so the monitor can be zoomed into without ever going soft.</p>
           <p class="panel__meta">Toolset &middot; Godot 4, TypeScript, Aseprite<br>Booking &middot; freelance from March 2027</p>
         </div>
       </div>
@@ -316,15 +341,16 @@
     </section>
 
     <footer class="foot">
-      <p>&copy; Juanie Cuenca &middot; drawn on a 208&times;176 grid</p>
+      <p>&copy; Juanie Cuenca &middot; drawn on a 180&times;320 grid</p>
       <p><a href="#top">Back to the room</a></p>
     </footer>
   </main>
 
   <div class="mail" id="mail" hidden>
     <div class="mail__panel" role="dialog" aria-modal="true" aria-labelledby="mail-title">
-      <p class="mail__kicker">The flag was up</p>
+      <p class="mail__kicker"><span class="mail__flag" aria-hidden="true">&#9873;</span> the flag was up</p>
       <h2 class="mail__title" id="mail-title">Three letters</h2>
+      <p class="mail__hint" aria-hidden="true">choose one</p>
       <ul class="letters" role="list">
         <li>
           <a class="letter" href="#works">
@@ -354,10 +380,11 @@
           </a>
         </li>
       </ul>
+      <p class="mail__cursor" aria-hidden="true"><span>&#9660;</span></p>
       <button class="mail__close" id="mail-close" type="button">Put the letters back</button>
     </div>
   </div>
 
-  <script src="main.js?v=8"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>
