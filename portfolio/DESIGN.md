@@ -39,6 +39,32 @@ the two that were made on purpose.
   label is a chip that turns terracotta when the folder is active, which is also
   the only hover state the icons need.
 
+## Dressing the room
+
+The room is a single composition, so everything had to be added without moving
+what was already there. The additions are all in the gaps the original left:
+a pot on the window sill, a hanging plant on a chain, a speaker on the shelf,
+a framed landscape on the right wall, a note taped between the window and the
+clock, a box, a power strip and a bin under the desk, slippers by the rug, and a
+rug motif with fringe. The system unit's front panel is plain now — a drive
+slot, vents and a badge — instead of the name.
+
+Everything is drawn with the same two rules as the original: one unit is one
+pixel, and every solid gets a 1-unit ink outline behind it.
+
+## Every platform
+
+- The pinned screen is `100dvh` (with `svh`/`vh` fallbacks) and the hero is
+  `300dvh`, so a phone's collapsing URL bar cannot leave a gap under the room.
+- `main.js` measures the pinned element itself for the scroll maths rather than
+  assuming a viewport height, so the zoom and the pointer walk stay in step
+  whether the browser reports svh, dvh or px.
+- The zoom's end frame is a contain-fit of the monitor's picture at any aspect,
+  portrait or ultrawide, so all five folders stay on screen.
+- Hints sit above the home bar (`env(safe-area-inset-bottom)`), cards use
+  `minmax(min(260px, 100%), 1fr)` so a 320px phone never scrolls sideways, hover
+  effects are behind `@media (hover: hover)`, and long words wrap.
+
 ## Accessibility
 
 - Each folder is an `<a>` with an `aria-label` ("Works folder", "GitHub app").

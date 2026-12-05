@@ -110,6 +110,7 @@
   /* ---------------- 3. the zoom, and the walk ---------- */
 
   const hero = document.querySelector('.hero');
+  const sticky = hero ? hero.querySelector('.sticky') : null;
   const SCENE = { x: 6, y: 6, w: 208, h: 176 };
   const SCREEN = { x: 74, y: 50, w: 72, h: 42 };
   const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
@@ -121,7 +122,9 @@
     framed = false;
     if (!hero) return;
 
-    const vh = window.innerHeight || 1;
+    // the unit is the pinned screen itself, whatever unit the CSS used for it
+    // (svh/dvh/px) — so the zoom and the walk stay in step on every platform
+    const vh = (sticky ? sticky.offsetHeight : window.innerHeight) || 1;
     const { width, height } = svg.getBoundingClientRect();
     if (!width || !height) return;
 

@@ -20,6 +20,9 @@ WOOD, WOOD_D, WOOD_M, WOOD_L = '#7a4a2e', '#4a2f1e', '#5c3a24', '#a9744f'
 CREAM, CREAM_D, CREAM_DD = '#f6e3c5', '#e8c39e', '#e0ac78'
 TERRA, TERRA_D = '#a9503a', '#8a3a2a'
 OLIVE, OLIVE_L = '#6f7a45', '#8a9a55'
+MOSS, MOSS_D = '#557759', '#456349'
+BARK = '#4a3a2c'
+LEAF = '#2c4a38'
 GOLD, GOLD_L, GLOW = '#f0c070', '#fff1c9', '#fff8ea'
 SAND, SAND_D = '#f0d9b5', '#c8915f'
 FUR, STRIPE = '#c8915f', '#8a5a3b'
@@ -47,6 +50,12 @@ def P(d, f, cls='', style=''):
     if style:
         a += f' style="{style}"'
     out.append(f'<path{a}/>')
+
+
+def disc(cx, cy, r, f):
+    for dy in range(-r, r + 1):
+        half = int((r * r - dy * dy) ** 0.5)
+        R(cx - half, cy + dy, half * 2 + 1, 1, f)
 
 
 def sprite(parts, line=INK):
@@ -225,6 +234,11 @@ for x, y in [(27, 48), (30, 52), (41, 53), (51, 50), (17, 53)]:
 R(34, 23, 2, 38, WOOD)
 R(15, 41, 40, 2, WOOD)
 sprite([[10, 65, 50, 3, WOOD_L]])
+
+# a small pot on the sill, in front of the pane
+sprite([[46, 58, 8, 7, TERRA]])
+R(45, 57, 10, 2, '#c8603f')
+sprite([[43, 50, 4, 7, OLIVE], [50, 48, 4, 9, OLIVE_L], [47, 45, 4, 7, OLIVE]])
 # curtains, and their folds
 sprite([[8, 17, 8, 30, TERRA], [8, 47, 5, 18, TERRA], [54, 17, 8, 30, TERRA], [57, 47, 5, 18, TERRA], [6, 15, 58, 3, WOOD_D]])
 P('M10 20h1v26h-1zM13 20h1v26h-1zM57 20h1v26h-1zM60 20h1v26h-1z', TERRA_D)
@@ -244,12 +258,57 @@ sprite([[187, 34, 10, 7, TERRA], [190, 26, 4, 7, OLIVE], [186, 28, 3, 4, OLIVE_L
 R(150, 45, 2, 5, WOOD_D)
 R(196, 45, 2, 5, WOOD_D)
 
+# a speaker sitting on the shelf, between the books and the plant
+sprite([[176, 33, 10, 10, WOOD_M]])
+R(178, 35, 6, 3, INK)
+R(178, 39, 6, 3, INK)
+R(180, 36, 2, 1, SAND_D)
+R(179, 40, 4, 1, SAND_D)
+
+# hanging plant, dropped from the ceiling on a chain
+R(129, 8, 2, 4, WOOD_D)
+R(130, 12, 1, 6, WOOD_M)
+sprite([[124, 18, 12, 8, TERRA]])
+R(123, 18, 14, 2, '#c8603f')
+for x, y, h in ((125, 26, 11), (129, 26, 15), (134, 26, 9)):
+    R(x, y, 1, h, OLIVE)
+for x, y in ((123, 29), (126, 33), (128, 31), (131, 36), (132, 30), (135, 33), (130, 27), (124, 25)):
+    R(x, y, 2, 2, OLIVE_L)
+
+# a framed print on the right-hand wall: a tiny landscape in the landscape
+sprite([[161, 52, 30, 26, WOOD]])
+R(161, 52, 30, 1, WOOD_L)
+R(164, 55, 24, 20, SAND)
+disc(181, 61, 3, GOLD)
+R(164, 68, 7, 4, MOSS)
+R(170, 65, 6, 7, MOSS)
+R(175, 69, 4, 3, MOSS)
+R(178, 66, 6, 6, MOSS)
+R(164, 72, 24, 3, MOSS_D)
+R(169, 59, 8, 2, LEAF)
+R(168, 61, 10, 3, LEAF)
+R(172, 64, 2, 5, BARK)
+
+# a note taped to the wall between the window and the clock
+R(62, 69, 16, 10, CREAM)
+R(64, 72, 12, 1, SAND_D)
+R(64, 74, 9, 1, SAND_D)
+R(64, 76, 11, 1, SAND_D)
+R(66, 67, 6, 2, TERRA)
+
 # rug
 R(44, 154, 96, 14, TERRA)
 R(48, 156, 88, 10, CREAM_D)
 R(52, 158, 80, 6, SAND_D)
 for i in range(10):
     R(56 + i * 8, 160, 2, 2, CREAM)
+for i in range(6):
+    x = 58 + i * 13
+    R(x, 157, 2, 2, TERRA)
+    R(x + 3, 161, 1, 3, TERRA)
+for y in range(155, 169, 3):
+    R(44, y, 2, 1, '#c8603f')
+    R(140, y, 2, 1, '#c8603f')
 
 # desk
 sprite([[18, 116, 6, 46, WOOD], [196, 116, 6, 46, WOOD]])
@@ -258,15 +317,38 @@ P('M20 109h30v1H20zM90 109h46v1H90zM170 109h24v1h-24z', CREAM_DD)
 sprite([[28, 118, 34, 12, FLOOR]])
 R(41, 123, 8, 2, GOLD)
 
+# the floor under the desk: a box, a power strip, the bin
+sprite([[70, 140, 26, 12, SAND_D]])
+R(70, 140, 26, 2, CREAM_DD)
+R(81, 140, 3, 12, WOOD_L)
+R(70, 146, 26, 1, WOOD_L)
+R(98, 148, 16, 4, CREAM_D)
+R(98, 148, 16, 1, CREAM)
+for x in (100, 105, 110):
+    R(x, 150, 2, 2, WOOD_D)
+sprite([[118, 134, 14, 16, OLIVE]])
+R(117, 132, 16, 2, OLIVE)
+R(118, 132, 14, 1, OLIVE_L)
+R(121, 128, 4, 3, CREAM)
+R(120, 140, 10, 1, '#48502c')
+R(150, 118, 2, 5, INK)
+
+# slippers left by the rug
+sprite([[54, 168, 6, 3, TERRA], [62, 170, 6, 3, TERRA]])
+
 # system unit on the floor, cast shadow included
 R(142, 162, 56, 3, WOOD_M)
 sprite([[146, 122, 48, 38, CREAM_D], [149, 160, 6, 2, WOOD_D], [185, 160, 6, 2, WOOD_D]])
 R(146, 122, 48, 2, CREAM)
 R(192, 124, 2, 36, SAND_D)
-px('JUANIE', 170 - px_width('JUANIE') // 2, 128, WOOD_D)
-px('CUENCA', 170 - px_width('CUENCA') // 2, 138, WOOD_D)
-for y in (149, 152, 155):
+# blank front panel: a drive slot, vents and a badge instead of a name
+R(152, 128, 36, 3, WOOD_L)
+R(152, 128, 36, 1, SAND_D)
+R(152, 130, 36, 1, FLOOR)
+for y in (136, 139, 142):
     R(152, y, 24, 1, FLOOR)
+R(180, 136, 8, 3, WOOD_D)
+R(182, 137, 4, 1, GOLD)
 R(182, 150, 6, 6, WOOD_D)
 R(184, 152, 2, 2, GOLD, 'blink')
 for x, y in [(148, 125), (189, 125), (148, 157), (189, 157)]:
@@ -320,6 +402,8 @@ grid(0, 0, CURSOR, {'w': CREAM})
 out.append('</g>')
 
 R(142, 95, 3, 2, GOLD, 'blink')
+for x, y, w, h, f in ((73, 94, 4, 4, GOLD_L), (78, 95, 3, 3, '#c8603f'), (83, 94, 5, 4, OLIVE_L)):
+    R(x, y, w, h, f)
 # webcam
 sprite([[136, 38, 12, 12, GOLD]])
 P('M139 41h1v1h-1zM143 41h1v1h-1zM139 44h1v1h5v-1h1v1h-1v1h-5v-1h-1z', WOOD_D)
@@ -373,7 +457,7 @@ R(162, 101, 2, 1, '#c8603f')
 P('M161 103h1v1h2v-1h1v1h-1v1h-2v-1h-1z', WOOD)
 P('M150 101h5v1h-5zM151 104h4v-1h4v1h-4zM171 101h5v1h-5zM171 104h4v1h-4z', GLOW)
 sprite([[171, 105, 8, 2, CREAM], [184, 105, 8, 2, CREAM]])
-for i, (x, y) in enumerate([(170, 80), (177, 73)]):
+for i, (x, y) in enumerate([(194, 82), (200, 74)]):
     out.append(f'<g class="zzz" style="animation-delay:{i * 1.2}s">')
     px('Z', x, y, WOOD)
     out.append('</g>')
