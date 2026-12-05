@@ -130,8 +130,9 @@
   const hintWalk = document.getElementById('hint-walk');
   const hintMail = document.getElementById('hint-mail');
 
-  const SCENE = { x: 6, y: 6, w: 208, h: 176 };
-  const SCREEN = { x: 74, y: 50, w: 72, h: 42 };
+  // the stage is 9:16 (see .scene in styles.css), and the room is drawn 1:1 in it
+  const SCENE = { x: 0, y: 0, w: 180, h: 320 };
+  const SCREEN = { x: 54, y: 122, w: 72, h: 42 };
 
   const FIELD_W = 288;              // world width of the ground layer, in units
   const TRAVEL = FIELD_W - SCREEN.w; // 216 units of road to walk
@@ -139,7 +140,7 @@
 
   // where the pointer stands: on the road while walking, on the box at the end
   const CURSOR_ROAD = [30, 32];
-  const CURSOR_BOX = [268, 30];
+  const CURSOR_BOX = [277, 30];
 
   let framed = false;
   let parked = false;

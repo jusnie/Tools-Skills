@@ -4,9 +4,48 @@ This is the Juanie Cuenca portfolio from the Next.js build, standing as plain
 HTML/CSS/JS. The design decisions below are the ones that survived the port, and
 the two that were made on purpose.
 
-The art is cel-shaded cartoon. It has been through three passes — a port, a
-pixel-fidelity pass, and then the cartoon pass that replaced the pixels. The
-sections are in that order, so the oldest thinking is at the bottom.
+The art is 64-bit pixel, portrait, and painted rather than plotted. It has been
+through four passes — a port, a pixel-fidelity pass, a cartoon pass, and now the
+return to pixels at a much higher standard (see "The 9:16 pixel pass" at the top
+of the sections below). The sections are newest-first.
+
+The working rule for the current art: every painting is drawn with
+`skills/pixel-art-studio` (Pillow) in a build script, critiqued by looking at it,
+and then emitted as SVG by `tools/pixelsvg.py`. The SVG is not hand-written
+vector art — it is the pixel grid, losslessly merged into rectangles, so the
+hero can zoom from a 180 x 320 painting into a 72 x 42 CRT without going soft.
+
+## The 9:16 pixel pass
+
+The brief was "pixelated 64-bit, more professional, more detailed, 9:16", with a
+dusk desk photo as the mood. That is a different painting, not a restyle, so the
+room was re-composed for a portrait stage instead of being cropped.
+
+- **The stage is 9:16 for real.** The painting is 180 x 320 art pixels (exactly
+  9:16), and `.scene` keeps that ratio at every width: full-bleed on a phone, a
+  portrait screen standing on a dark wall on a desktop. The hero zooms into the
+  monitor and the walk happens inside it; the picture never letterboxes.
+- **Light, not palette.** Two sources: a cool key off the window (upper left)
+  and a warm practical from the desk lamp (lower right). Every lit surface is
+  the local colour pulled toward its source with `mix()`, so the wood goes cyan
+  on the left and amber on the right without a second palette. Dither is kept
+  for seams and falloff rims only — earlier drafts filled whole surfaces with
+  checkerboard and read as screen-door texture.
+- **Ramps, not darkening.** Each material is a 4–5 step hue-shifted ramp from
+  `ramp()`: shadows shift cool, highlights warm, saturation peaks in the middle.
+- **Drawn in a library, shipped as vectors.** `tools/room_art.py` paints the
+  room; `tools/pixelsvg.py` merges the pixels into one `<path>` per colour
+  (57,600 pixels ≈ 8,900 rectangles); `tools/build-room.py` assembles the scene
+  around it. The lane inside the CRT is painted the same way by
+  `tools/build-scene.py`, and the four card covers by `tools/build-thumbs.py`.
+- **The page chrome follows.** Square corners, 2px ink borders, shadows that are
+  solid offsets instead of blurs, and the room's dusk palette in `:root`. The
+  type stays pixel, because that is the site's voice.
+
+Two bugs worth remembering: `pixelstudio.Sprite.circle()` defaults to an
+*outline*, not a disc (the cat's head was a hollow ring for three drafts), and a
+prop drawn later silently covers one drawn earlier — the "floor" book stack was
+sitting on the cat.
 
 ## What stayed
 
