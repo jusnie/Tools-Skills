@@ -6,9 +6,9 @@ import dynamic from "next/dynamic";
 // imported after hydration instead of shipping with the first paint.
 const Lanyard3D = dynamic(() => import("./Lanyard3D"), { ssr: false });
 
-// finish="holographic" turns on the component's foil shader: an iridescent
-// grating that drifts across the whole face as the card moves, the way a
-// laminated badge or a photo card catches the light.
+// finish="holographicSubtle" is the component's foil shader at 18% strength:
+// the laminate catches a little colour as the card turns, without turning the
+// card into a rainbow.
 export default function HeroCard() {
   const [narrow, setNarrow] = useState(false);
 
@@ -25,7 +25,7 @@ export default function HeroCard() {
       frontImage="/card/front.webp"
       backImage="/card/back.webp"
       cardColor="#f7f5ef"
-      finish="holographic"
+      finish="holographicSubtle"
       metal="silver"
       orientation="portrait"
       anchor="center"

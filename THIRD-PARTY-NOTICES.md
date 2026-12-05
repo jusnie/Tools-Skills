@@ -56,7 +56,7 @@ and this file, with any copy.
 - **Author:** David Haz ([@DavidHDev](https://github.com/DavidHDev))
 - **Source:** https://github.com/DavidHDev/react-bits (`src/content/Components/Lanyard/`)
 - **License:** MIT + Commons Clause License Condition v1.0, Copyright (c) 2026 David Haz
-- **Changes:** vendored unchanged apart from the stylesheet import path and a header comment. The card textures in `portfolio/public/card/` are ours, drawn by `portfolio/tools/card-art.py`.
+- **Changes:** stylesheet import path and a header comment; one finish entry added to `FINISHES` (`holographicSubtle`, the stock foil at 18% strength). The card textures in `portfolio/public/card/` are ours, drawn by `portfolio/tools/card-art.py`.
 
 The Commons Clause means the component may ship inside this site but may not be
 sold, sublicensed or redistributed as a component (alone, bundled, or ported).

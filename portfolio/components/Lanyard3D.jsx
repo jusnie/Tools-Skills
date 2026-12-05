@@ -1,7 +1,8 @@
 /**
  * Lanyard — from React Bits (https://github.com/DavidHDev/react-bits)
  * Copyright (c) 2026 David Haz — MIT + Commons Clause v1.0.
- * Vendored unchanged except for the stylesheet import path.
+ * Changes for this site: the stylesheet import path, and one added finish
+ * entry (`holographicSubtle`) so the foil can be dialled down.
  * See THIRD-PARTY-NOTICES.md in the repository root.
  */
 'use client';
@@ -35,7 +36,10 @@ const FINISHES = {
   glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
   matte: { roughness: 0.85, metalness: 0, clearcoat: 0, clearcoatRoughness: 0.6, foil: 0, anisotropy: 0 },
   holographic: { roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, foil: 1, anisotropy: 0 },
-  metallic: { roughness: 0.36, metalness: 0.75, clearcoat: 0.5, clearcoatRoughness: 0.18, foil: 0, anisotropy: 0.7 }
+  metallic: { roughness: 0.36, metalness: 0.75, clearcoat: 0.5, clearcoatRoughness: 0.18, foil: 0, anisotropy: 0.7 },
+  // Added for this site. The same foil at a fifth of its strength: a sheen
+  // crossing the laminate rather than a rainbow sitting on the card.
+  holographicSubtle: { roughness: 0.5, metalness: 0, clearcoat: 0.85, clearcoatRoughness: 0.12, foil: 0.18, anisotropy: 0 }
 };
 
 const BAND_COLUMNS = [0, 0.07, 0.93, 1];
