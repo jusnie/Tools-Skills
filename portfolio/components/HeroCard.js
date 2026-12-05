@@ -8,8 +8,8 @@ const Lanyard3D = dynamic(() => import("./Lanyard3D"), { ssr: false });
 export default function HeroCard() {
   return (
     <Lanyard3D
-      frontImage="/card/front.png"
-      backImage="/card/back.png"
+      frontImage="/card/front.webp"
+      backImage="/card/back.webp"
       cardColor="#f7f5ef"
       finish="matte"
       metal="silver"

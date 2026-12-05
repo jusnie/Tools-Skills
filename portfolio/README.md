@@ -16,7 +16,7 @@ recoverable in git at commit `773604b`.
 
 | Section | Component | Driven by |
 | --- | --- | --- |
-| Hero lanyard ID card (3D, drag + click to turn) | `components/Lanyard3D.jsx` (React Bits) + `components/HeroCard.js` | `public/card/front.png`, `public/card/back.png` |
+| Hero lanyard ID card (3D, drag + click to turn) | `components/Lanyard3D.jsx` (React Bits) + `components/HeroCard.js` | `public/card/front.webp`, `public/card/back.webp` |
 | Skills ticker line | `app/page.js` | `skills` |
 | 01 About | `app/page.js` | `profile.about` |
 | 02 What I do (spotlight cards) | `components/Spotlight.js` | `services` |
@@ -46,7 +46,7 @@ card changes sides instantly.
 
 - **Card faces:** the two textures in `public/card/` are drawn by
   `tools/card-art.py` (`/tmp/pixvenv/bin/python tools/card-art.py`, needs Pillow).
-  Edit that script, not the PNGs, so the art stays reproducible.
+  Edit that script, not the images, so the art stays reproducible.
 - **Content:** `app/data.js` — the only file you normally touch. `profile.tagline`
   and each project's `color` are no longer rendered (the cards are neutral
   surfaces); either fill them in or ignore them.
