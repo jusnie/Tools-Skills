@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="scene" class="scene" width="208" height="176" viewBox="6 6 208 176" shape-rendering="crispEdges" role="img" aria-label="8-bit room: a desk with a computer showing a desktop of folders, a sleeping cat, a clock with the time in the Philippines, and a system unit labelled Juanie Cuenca">
-<style>.ui{font-family:VT323,Courier New,monospace;letter-spacing:.02px;text-transform:uppercase;user-select:none;pointer-events:none}.app .sel{opacity:0}.app .chip{fill:#2b1a10}.win-night,.sky-night{display:none}.is-night .win-night,.is-night .sky-night{display:inline}.is-night .win-day,.is-night .sky-day{display:none}#cursor{transition:transform .16s steps(3,end)}.blink{animation:blink 1s steps(1) infinite}.tail{animation:blink 1.6s steps(1) infinite}.tail2{animation:blink 1.6s steps(1) -.8s infinite}.breathe{animation:breathe 3s steps(1) infinite}.zzz{animation:steam 3s steps(6) infinite both}.twinkle{animation:blink 2.4s steps(1) infinite}.steam{animation:steam 1.8s steps(5) infinite both}.cloud{animation:drift 8s steps(16) infinite alternate}@keyframes blink{50%{opacity:0}}@keyframes steam{0%{transform:translateY(2px);opacity:0}40%{opacity:.9}100%{transform:translateY(-6px);opacity:0}}@keyframes breathe{50%{transform:translateY(1px)}}@keyframes drift{to{transform:translateX(12px)}}@media (prefers-reduced-motion:reduce){.blink,.tail,.tail2,.breathe,.zzz,.twinkle,.steam,.cloud{animation:none}.tail2{opacity:0}}</style>
+<style>.ui{font-family:VT323,Courier New,monospace;letter-spacing:.02px;text-transform:uppercase;user-select:none;pointer-events:none}.mailbox{cursor:pointer}.mailbox .flag{transform-box:fill-box;transform-origin:left bottom}.flag{animation:wave 2.4s steps(2,end) infinite}@keyframes wave{50%{transform:rotate(-8deg)}}.mailbox:hover .body,.mailbox:focus-visible .body{filter:brightness(1.08)}.win-night,.sky-night{display:none}.is-night .win-night,.is-night .sky-night{display:inline}.is-night .win-day,.is-night .sky-day{display:none}#cursor{transition:transform .16s steps(3,end)}.blink{animation:blink 1s steps(1) infinite}.tail{animation:blink 1.6s steps(1) infinite}.tail2{animation:blink 1.6s steps(1) -.8s infinite}.breathe{animation:breathe 3s steps(1) infinite}.zzz{animation:steam 3s steps(6) infinite both}.twinkle{animation:blink 2.4s steps(1) infinite}.steam{animation:steam 1.8s steps(5) infinite both}.cloud{animation:drift 8s steps(16) infinite alternate}@keyframes blink{50%{opacity:0}}@keyframes steam{0%{transform:translateY(2px);opacity:0}40%{opacity:.9}100%{transform:translateY(-6px);opacity:0}}@keyframes breathe{50%{transform:translateY(1px)}}@keyframes drift{to{transform:translateX(12px)}}@media (prefers-reduced-motion:reduce){.blink,.tail,.tail2,.breathe,.zzz,.twinkle,.steam,.cloud{animation:none}.tail2{opacity:0}}</style>
 <defs>
 <pattern id="wall" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#d9b48c"/><rect width="2" height="16" fill="#cfa67c"/><path d="M9 3h1v1h1v1h-1v1H9V5H8V4h1zM9 11h1v1H9z" fill="#c49a70"/></pattern>
 <pattern id="floor" width="48" height="16" patternUnits="userSpaceOnUse" y="144"><rect width="48" height="16" fill="#8a5a3b"/><path d="M0 0h48v1H0zM0 8h48v1H0zM12 1h1v7h-1zM36 9h1v7h-1z" fill="#6b422a"/><path d="M18 3h8v1h-8zM2 12h6v1H2z" fill="#9c6a47"/></pattern>
@@ -388,142 +388,73 @@
 <rect x="72" y="48" width="76" height="46" fill="#4a2f1e"/>
 <rect x="74" y="50" width="72" height="42" fill="#2b1a10"/>
 <rect x="70" y="46" width="80" height="1" fill="#a9744f"/>
+<rect x="135" y="38" width="14" height="12" fill="#2b1a10"/>
+<rect x="136" y="37" width="12" height="14" fill="#2b1a10"/>
+<rect x="136" y="38" width="12" height="12" fill="#f0c070"/>
+<path d="M139 41h1v1h-1zM143 41h1v1h-1zM139 44h1v1h5v-1h1v1h-1v1h-5v-1h-1z" fill="#4a2f1e"/>
 <g clip-path="url(#screen-clip)">
-<image x="74" y="50" width="72" height="42" preserveAspectRatio="none" href="assets/svg/desk-wallpaper.svg"/>
-<rect x="74" y="87" width="72" height="5" fill="#2b1a10"/>
-<rect x="75.5" y="88.2" width="17" height="2.6" fill="#a9503a"/>
-<text x="77" y="90.2" class="ui ui--chip" font-family="VT323, Courier New, monospace" font-size="1.9" fill="#f6e3c5">JUANIE.OS</text>
-<text x="96" y="90.4" class="ui" id="desk-status" font-family="VT323, Courier New, monospace" font-size="2.2" fill="#f6e3c5">works</text>
-<text x="144.5" y="90.4" class="ui ui--clock" id="bar-clock" text-anchor="end" font-family="VT323, Courier New, monospace" font-size="2.2" fill="#f0c070">--:--</text>
-<a href="#works" class="app" data-app="works" aria-label="WORKS Folder">
-<rect x="75.6" y="55.1" width="11.8" height="8.8" fill="#fff8ea" class="sel"/>
-<rect x="76.5" y="56" width="6" height="1" fill="#2b1a10"/>
-<rect x="76.5" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="77.5" y="57" width="4" height="1" fill="#d8674a"/>
-<rect x="81.5" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="76.5" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="77.5" y="58" width="4" height="1" fill="#d8674a"/>
-<rect x="81.5" y="58" width="5" height="1" fill="#2b1a10"/>
-<rect x="76.5" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="77.5" y="59" width="8" height="1" fill="#d8674a"/>
-<rect x="85.5" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="76.5" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="77.5" y="60" width="8" height="1" fill="#b4441f"/>
-<rect x="85.5" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="76.5" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="77.5" y="61" width="8" height="1" fill="#7a2a12"/>
-<rect x="85.5" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="76.5" y="62" width="10" height="1" fill="#2b1a10"/>
-<rect class="chip" x="77.0" y="63.6" width="7.0" height="3.4"/>
-<text class="ui ui--label" x="80.5" y="66.2" text-anchor="middle" font-family="VT323, Courier New, monospace" font-size="2.1" fill="#f6e3c5">WORKS</text>
-</a>
-<a href="#about" class="app" data-app="about" aria-label="ABOUT Folder">
-<rect x="89.85" y="55.1" width="11.8" height="8.8" fill="#fff8ea" class="sel"/>
-<rect x="90.75" y="56" width="6" height="1" fill="#2b1a10"/>
-<rect x="90.75" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="91.75" y="57" width="4" height="1" fill="#e0ac78"/>
-<rect x="95.75" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="90.75" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="91.75" y="58" width="4" height="1" fill="#e0ac78"/>
-<rect x="95.75" y="58" width="5" height="1" fill="#2b1a10"/>
-<rect x="90.75" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="91.75" y="59" width="8" height="1" fill="#e0ac78"/>
-<rect x="99.75" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="90.75" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="91.75" y="60" width="8" height="1" fill="#c8915f"/>
-<rect x="99.75" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="90.75" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="91.75" y="61" width="8" height="1" fill="#8a5a3b"/>
-<rect x="99.75" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="90.75" y="62" width="10" height="1" fill="#2b1a10"/>
-<rect class="chip" x="91.2" y="63.6" width="7.0" height="3.4"/>
-<text class="ui ui--label" x="94.75" y="66.2" text-anchor="middle" font-family="VT323, Courier New, monospace" font-size="2.1" fill="#f6e3c5">ABOUT</text>
-</a>
-<a href="#contact" class="app" data-app="contact" aria-label="CONTACT Folder">
-<rect x="104.1" y="55.1" width="11.8" height="8.8" fill="#fff8ea" class="sel"/>
-<rect x="105.0" y="56" width="6" height="1" fill="#2b1a10"/>
-<rect x="105.0" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="106.0" y="57" width="4" height="1" fill="#8a9a55"/>
-<rect x="110.0" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="105.0" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="106.0" y="58" width="4" height="1" fill="#8a9a55"/>
-<rect x="110.0" y="58" width="5" height="1" fill="#2b1a10"/>
-<rect x="105.0" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="106.0" y="59" width="8" height="1" fill="#8a9a55"/>
-<rect x="114.0" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="105.0" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="106.0" y="60" width="8" height="1" fill="#6f7a45"/>
-<rect x="114.0" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="105.0" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="106.0" y="61" width="8" height="1" fill="#48502c"/>
-<rect x="114.0" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="105.0" y="62" width="10" height="1" fill="#2b1a10"/>
-<rect class="chip" x="104.4" y="63.6" width="9.2" height="3.4"/>
-<text class="ui ui--label" x="109.0" y="66.2" text-anchor="middle" font-family="VT323, Courier New, monospace" font-size="2.1" fill="#f6e3c5">CONTACT</text>
-</a>
-<a href="https://github.com/jusnie" class="app" data-app="github" aria-label="GITHUB App">
-<rect x="118.35" y="55.1" width="11.8" height="8.8" fill="#fff8ea" class="sel"/>
-<rect x="119.25" y="56" width="10" height="1" fill="#2b1a10"/>
-<rect x="119.25" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="120.25" y="57" width="8" height="1" fill="#c8915f"/>
-<rect x="128.25" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="119.25" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="120.25" y="58" width="8" height="1" fill="#3b2416"/>
-<rect x="128.25" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="119.25" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="120.25" y="59" width="1" height="1" fill="#3b2416"/>
-<rect x="121.25" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="122.25" y="59" width="2" height="1" fill="#3b2416"/>
-<rect x="124.25" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="125.25" y="59" width="3" height="1" fill="#3b2416"/>
-<rect x="128.25" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="119.25" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="120.25" y="60" width="8" height="1" fill="#3b2416"/>
-<rect x="128.25" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="119.25" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="120.25" y="61" width="1" height="1" fill="#3b2416"/>
-<rect x="121.25" y="61" width="1" height="1" fill="#e8c39e"/>
-<rect x="122.25" y="61" width="5" height="1" fill="#3b2416"/>
-<rect x="127.25" y="61" width="1" height="1" fill="#f0c070"/>
-<rect x="128.25" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="119.25" y="62" width="10" height="1" fill="#2b1a10"/>
-<rect class="chip" x="119.2" y="63.6" width="8.1" height="3.4"/>
-<text class="ui ui--label" x="123.25" y="66.2" text-anchor="middle" font-family="VT323, Courier New, monospace" font-size="2.1" fill="#f6e3c5">GITHUB</text>
-</a>
-<a href="mailto:hello@jusnie.dev" class="app" data-app="email" aria-label="EMAIL App">
-<rect x="132.6" y="55.1" width="11.8" height="8.8" fill="#fff8ea" class="sel"/>
-<rect x="133.5" y="56" width="10" height="1" fill="#2b1a10"/>
-<rect x="133.5" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="134.5" y="57" width="8" height="1" fill="#f6e3c5"/>
-<rect x="142.5" y="57" width="1" height="1" fill="#2b1a10"/>
-<rect x="133.5" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="134.5" y="58" width="1" height="1" fill="#f6e3c5"/>
-<rect x="135.5" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="136.5" y="58" width="4" height="1" fill="#f6e3c5"/>
-<rect x="140.5" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="141.5" y="58" width="1" height="1" fill="#f6e3c5"/>
-<rect x="142.5" y="58" width="1" height="1" fill="#2b1a10"/>
-<rect x="133.5" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="134.5" y="59" width="2" height="1" fill="#f6e3c5"/>
-<rect x="136.5" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="137.5" y="59" width="2" height="1" fill="#f6e3c5"/>
-<rect x="139.5" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="140.5" y="59" width="2" height="1" fill="#f6e3c5"/>
-<rect x="142.5" y="59" width="1" height="1" fill="#2b1a10"/>
-<rect x="133.5" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="134.5" y="60" width="3" height="1" fill="#f6e3c5"/>
-<rect x="137.5" y="60" width="2" height="1" fill="#2b1a10"/>
-<rect x="139.5" y="60" width="3" height="1" fill="#f6e3c5"/>
-<rect x="142.5" y="60" width="1" height="1" fill="#2b1a10"/>
-<rect x="133.5" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="134.5" y="61" width="8" height="1" fill="#f6e3c5"/>
-<rect x="142.5" y="61" width="1" height="1" fill="#2b1a10"/>
-<rect x="133.5" y="62" width="10" height="1" fill="#2b1a10"/>
-<rect class="chip" x="134.0" y="63.6" width="7.0" height="3.4"/>
-<text class="ui ui--label" x="137.5" y="66.2" text-anchor="middle" font-family="VT323, Courier New, monospace" font-size="2.1" fill="#f6e3c5">EMAIL</text>
-</a>
+<image id="w-sky" x="73.5" y="49.5" width="73" height="43" preserveAspectRatio="none" href="assets/svg/desk-sky.svg"/>
+<g transform="translate(74 50)">
+<g id="w-hills"><image x="0" y="0" width="176" height="42" preserveAspectRatio="none" href="assets/svg/desk-hills.svg"/></g>
+<g id="w-field"><image x="0" y="0" width="288" height="42" preserveAspectRatio="none" href="assets/svg/desk-field.svg"/>
+<g id="mailbox" class="mailbox" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open the mailbox">
+<rect x="262" y="41" width="10" height="1" fill="#2d5340"/>
+<rect x="264" y="35" width="3" height="6" fill="#4a2f1e"/>
+<rect x="265" y="35" width="1" height="6" fill="#5c3a24"/>
+<rect x="263" y="40" width="5" height="1" fill="#2b1a10"/>
+<rect x="273" y="18" width="1" height="7" fill="#2b1a10"/>
+<rect x="274" y="18" width="3" height="2" fill="#f0c070" class="flag"/>
+<rect x="274" y="18" width="1" height="2" fill="#fff1c9" class="flag"/>
+<rect x="263" y="22" width="1" height="1" fill="#2b1a10"/>
+<rect x="264" y="22" width="3" height="1" fill="#a9503a"/>
+<rect x="267" y="22" width="1" height="1" fill="#2b1a10"/>
+<rect x="261" y="23" width="1" height="1" fill="#2b1a10"/>
+<rect x="262" y="23" width="7" height="1" fill="#a9503a"/>
+<rect x="269" y="23" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="24" width="1" height="1" fill="#2b1a10"/>
+<rect x="260" y="24" width="11" height="1" fill="#a9503a"/>
+<rect x="271" y="24" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="25" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="25" width="13" height="1" fill="#a9503a"/>
+<rect x="272" y="25" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="26" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="26" width="2" height="1" fill="#a9503a"/>
+<rect x="261" y="26" width="1" height="1" fill="#8a3a2a"/>
+<rect x="262" y="26" width="10" height="1" fill="#a9503a"/>
+<rect x="272" y="26" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="27" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="27" width="2" height="1" fill="#a9503a"/>
+<rect x="261" y="27" width="1" height="1" fill="#8a3a2a"/>
+<rect x="262" y="27" width="7" height="1" fill="#3d2415"/>
+<rect x="269" y="27" width="3" height="1" fill="#a9503a"/>
+<rect x="272" y="27" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="28" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="28" width="2" height="1" fill="#a9503a"/>
+<rect x="261" y="28" width="1" height="1" fill="#8a3a2a"/>
+<rect x="262" y="28" width="10" height="1" fill="#a9503a"/>
+<rect x="272" y="28" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="29" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="29" width="2" height="1" fill="#a9503a"/>
+<rect x="261" y="29" width="1" height="1" fill="#8a3a2a"/>
+<rect x="262" y="29" width="10" height="1" fill="#a9503a"/>
+<rect x="272" y="29" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="30" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="30" width="1" height="1" fill="#a9503a"/>
+<rect x="260" y="30" width="1" height="1" fill="#f0c070"/>
+<rect x="261" y="30" width="1" height="1" fill="#8a3a2a"/>
+<rect x="262" y="30" width="10" height="1" fill="#a9503a"/>
+<rect x="272" y="30" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="31" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="31" width="2" height="1" fill="#a9503a"/>
+<rect x="261" y="31" width="1" height="1" fill="#8a3a2a"/>
+<rect x="262" y="31" width="10" height="1" fill="#a9503a"/>
+<rect x="272" y="31" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="32" width="1" height="1" fill="#2b1a10"/>
+<rect x="259" y="32" width="13" height="1" fill="#8a3a2a"/>
+<rect x="272" y="32" width="1" height="1" fill="#2b1a10"/>
+<rect x="258" y="33" width="15" height="1" fill="#2b1a10"/>
 </g>
-<g id="cursor" transform="translate(81.5 59)">
+<g id="cursor" transform="translate(30 32)">
 <rect x="0" y="0" width="2" height="1" fill="#2b1a10"/>
 <rect x="0" y="1" width="1" height="1" fill="#2b1a10"/>
 <rect x="1" y="1" width="1" height="1" fill="#f6e3c5"/>
@@ -542,14 +473,13 @@
 <rect x="2" y="5" width="1" height="1" fill="#2b1a10"/>
 <rect x="0" y="6" width="2" height="1" fill="#2b1a10"/>
 </g>
+</g>
+</g>
+</g>
 <rect x="142" y="95" width="3" height="2" fill="#f0c070" class="blink"/>
 <rect x="73" y="94" width="4" height="4" fill="#fff1c9"/>
 <rect x="78" y="95" width="3" height="3" fill="#c8603f"/>
 <rect x="83" y="94" width="5" height="4" fill="#8a9a55"/>
-<rect x="135" y="38" width="14" height="12" fill="#2b1a10"/>
-<rect x="136" y="37" width="12" height="14" fill="#2b1a10"/>
-<rect x="136" y="38" width="12" height="12" fill="#f0c070"/>
-<path d="M139 41h1v1h-1zM143 41h1v1h-1zM139 44h1v1h5v-1h1v1h-1v1h-5v-1h-1z" fill="#4a2f1e"/>
 <rect x="18" y="84" width="43" height="22" fill="#2b1a10"/>
 <rect x="19" y="83" width="41" height="24" fill="#2b1a10"/>
 <rect x="22" y="106" width="7" height="1" fill="#2b1a10"/>

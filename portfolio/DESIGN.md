@@ -39,6 +39,26 @@ the two that were made on purpose.
   label is a chip that turns terracotta when the folder is active, which is also
   the only hover state the icons need.
 
+## The walk inside the monitor
+
+The screen is not a desktop with icons any more. It is a landscape you walk
+through, and the only thing you can click out there is the mailbox.
+
+- **Three layers, one scroll.** `tools/build-scene.py` writes the sky (painted on
+  the glass, it never moves), the hills (176 units of ridge, drifting at 0.45)
+  and the ground (288 units of road, fence and verge, moving at 1.0). All three
+  are authored at two pixels per screen unit, so nothing is ever resampled.
+- **The zoom hands over to the walk.** The first screen of scroll zooms the room
+  into the monitor; the next 0.9 walks the world from 0 to 216 units, which
+  stops the ground layer exactly at the right edge of the glass. `main.js` only
+  ever moves two `translate` values and the pointer.
+- **The mailbox is the only door.** It stands at world x 258, arrives just right
+  of centre, and the flag is up. It is a real `role="button"` with a label and
+  `aria-expanded`; the pointer walks along with the ground and lands on it.
+- **Three letters, not a menu.** Opening it shows projects, about me and
+  contact as letters with wax seals. Anything that is not one of those three
+  categories does not get a letter, so the list stays honest.
+
 ## Dressing the room
 
 The room is a single composition, so everything had to be added without moving

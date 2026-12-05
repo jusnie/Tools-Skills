@@ -96,50 +96,23 @@ a {
   max-height: 100svh;
 }
 
-/* ---------- the desktop inside the monitor ---------- */
-/* the scene ships its own <style> (fonts, day/night, animations), so this file
-   only adds what a visitor can change: hover, focus, and the active folder. */
+/* ---------- the walk inside the monitor ---------- */
+/* the scene ships its own <style> (fonts, animation, the flag); this file only
+   adds what a visitor does: point at the mailbox, focus it, open it. */
 
-#scene .app {
+#scene .mailbox {
   cursor: pointer;
-  opacity: 0.82;
-  transition: opacity 120ms steps(2, end);
-}
-
-#scene .app .sel {
-  opacity: 0;
-  transition: opacity 120ms steps(2, end);
-}
-
-#scene .app .chip {
-  fill: var(--ink);
-  transition: fill 120ms steps(2, end);
-}
-
-#scene .app.is-active,
-#scene .app:hover,
-#scene .app:focus-visible {
-  opacity: 1;
-}
-
-#scene .app.is-active .sel,
-#scene .app:hover .sel {
-  opacity: 0.22;
-}
-
-#scene .app.is-active .chip,
-#scene .app:hover .chip {
-  fill: var(--terra);
-}
-
-#scene .app:focus-visible {
   outline: none;
 }
 
-#scene .app:focus-visible .sel {
-  opacity: 0.35;
-  stroke: var(--gold);
-  stroke-width: 0.4;
+#scene .mailbox:hover,
+#scene .mailbox:focus-visible {
+  filter: brightness(1.12);
+}
+
+#scene .mailbox:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 #cursor {
@@ -174,6 +147,150 @@ a {
   background: var(--terra);
   bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 46px);
   opacity: 0;
+}
+
+.hint--mail {
+  background: var(--gold);
+  color: var(--ink);
+  bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 46px);
+  opacity: 0;
+}
+
+.hint--mail span {
+  display: inline;
+  margin-left: 6px;
+}
+
+/* ---------- the mailbox, opened ---------- */
+
+.mail {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(19, 11, 6, 0.82);
+}
+
+.mail[hidden] {
+  display: none;
+}
+
+.mail__panel {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: min(100%, 640px);
+  overflow: auto;
+  padding: 26px 24px 22px;
+  background: var(--cream);
+  color: #3b2416;
+  border: 4px solid var(--tan);
+  box-shadow: 10px 10px 0 var(--ink-deep);
+}
+
+.mail__kicker {
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a5a3b;
+}
+
+.mail__title {
+  margin: 2px 0 18px;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.letters {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.letter {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--cream-dim);
+  border: 3px solid var(--tan);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 120ms steps(2, end), background 120ms steps(2, end);
+}
+
+.letter__seal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--cream);
+  background: var(--terra);
+  border: 3px solid var(--ink);
+}
+
+.letter:nth-child(2) .letter__seal {
+  background: var(--olive);
+}
+
+.letter:nth-child(3) .letter__seal {
+  background: var(--mud);
+}
+
+.letter__copy {
+  display: grid;
+  gap: 2px;
+}
+
+.letter__copy strong {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.letter__copy span {
+  font-size: 17px;
+  line-height: 1.35;
+  color: #6b422a;
+}
+
+.letter:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .letter:hover {
+    transform: translate(-3px, -3px);
+    background: var(--gold);
+  }
+}
+
+.mail__close {
+  margin-top: 18px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 18px;
+  color: var(--cream);
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  cursor: pointer;
+}
+
+.mail__close:hover {
+  background: var(--terra);
+}
+
+body.is-mail {
+  overflow: hidden;
 }
 
 /* ---------- works ---------- */

@@ -46,6 +46,12 @@ const need = [
   ['#clock-m', 'the minute'],
   ['#hint', 'the enter hint'],
   ['#hint-walk', 'the walk hint'],
+  ['#hint-mail', 'the mailbox hint'],
+  ['#w-hills', 'the hills layer'],
+  ['#w-field', 'the ground layer'],
+  ['#mailbox', 'the mailbox'],
+  ['#mail', 'the letters panel'],
+  ['#mail-close', 'the close button'],
   ['#works', 'the works section'],
   ['#about', 'the about section'],
   ['#contact', 'the contact section'],
@@ -55,11 +61,16 @@ for (const [selector, label] of need) {
   if (!doc.querySelector(selector)) problems.push(`missing ${label} (${selector})`);
 }
 
-const apps = [...doc.querySelectorAll('#scene .app')];
-if (apps.length !== 5) problems.push(`expected five desktop folders, found ${apps.length}`);
-apps.forEach((a) => {
-  if (!a.getAttribute('href')) problems.push(`folder ${a.dataset.app} is not a link`);
-  if (!a.querySelector('text')) problems.push(`folder ${a.dataset.app} has no label`);
+const box = doc.getElementById('mailbox');
+if (box && box.getAttribute('role') !== 'button') problems.push('the mailbox is not a button');
+if (box && !box.getAttribute('aria-label')) problems.push('the mailbox has no label');
+
+const letters = [...doc.querySelectorAll('.letter')];
+if (letters.length < 3) problems.push(`expected three letters, found ${letters.length}`);
+letters.forEach((a) => {
+  const target = (a.getAttribute('href') || '').replace('#', '');
+  if (!target) problems.push('a letter has no destination');
+  else if (!doc.getElementById(target)) problems.push(`letter points at #${target}, which does not exist`);
 });
 
 /* the room has to be sized by the stylesheet, not by its own width/height attrs:
@@ -132,7 +143,7 @@ for (const error of errors) problems.push(`runtime: ${error}`);
 /* ---------- report ---------- */
 
 console.log(`assets checked: ${refs.size}`);
-console.log(`folders: ${apps.length} · cards: ${cards.length}`);
+console.log(`letters: ${letters.length} · cards: ${cards.length}`);
 console.log(`scripts: ${errors.length ? 'errors' : 'no runtime errors'}`);
 console.log('');
 

@@ -2,7 +2,8 @@
    Juanie Cuenca — portfolio scripts
    1. the wall clock and the day/night window (Asia/Manila)
    2. the hero: scroll zooms the room into the monitor
-   3. once inside, every scroll step walks the pointer folder to folder
+   3. then the same scroll walks the road, one layer at its own speed
+   4. the mailbox at the end of the road opens the three letters
    ============================================================ */
 
 (() => {
@@ -12,10 +13,12 @@
   if (!svg) return;
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+  const smooth = (t) => t * t * (3 - 2 * t);
 
   /* ---------------- 1. Philippine time, wherever you are reading this ---------- */
 
-  const digits = (group, value) => {
+  const setDigits = (group, value) => {
     if (!group) return;
     while (group.firstChild) group.removeChild(group.firstChild);
     [...value].forEach((ch, i) => {
@@ -28,7 +31,6 @@
 
   const hourGroup = document.getElementById('clock-h');
   const minuteGroup = document.getElementById('clock-m');
-  const barClock = document.getElementById('bar-clock');
 
   const tick = () => {
     let hour = 0;
@@ -50,9 +52,8 @@
     }
 
     const two = (n) => String(n).padStart(2, '0');
-    digits(hourGroup, two(hour));
-    digits(minuteGroup, two(minute));
-    if (barClock) barClock.textContent = `${two(hour)}:${two(minute)}`;
+    setDigits(hourGroup, two(hour));
+    setDigits(minuteGroup, two(minute));
 
     // 6pm to 6am in Quezon City is night, so the window changes with the hour
     svg.classList.toggle('is-night', hour >= 18 || hour < 6);
@@ -67,76 +68,99 @@
   tick();
   window.setInterval(tick, 15000);
 
-  /* ---------------- 2. the folders and the pointer ---------- */
+  /* ---------------- 2. the mailbox ---------------- */
 
-  const apps = [...svg.querySelectorAll('.app')];
-  const cursor = document.getElementById('cursor');
-  const status = document.getElementById('desk-status');
-  const hint = document.getElementById('hint');
-  const hintWalk = document.getElementById('hint-walk');
+  const mailbox = document.getElementById('mailbox');
+  const mail = document.getElementById('mail');
+  const mailClose = document.getElementById('mail-close');
+  const firstLetter = mail ? mail.querySelector('.letter') : null;
 
-  let still = 0;            // set when the pointer was moved by hand, not by scroll
-
-  // where the tip of the arrow sits for a given folder
-  const slot = (el) => {
-    const box = el.getBBox();
-    return [box.x + box.width / 2 - 0.4, box.y + box.height * 0.58];
+  const openMail = () => {
+    if (!mail) return;
+    mail.hidden = false;
+    document.body.classList.add('is-mail');
+    if (mailbox) mailbox.setAttribute('aria-expanded', 'true');
+    if (firstLetter) firstLetter.focus();
   };
 
-  let current = -1;
-
-  const park = (index, quiet) => {
-    if (!apps.length || !cursor) return;
-    const next = Math.max(0, Math.min(apps.length - 1, index));
-    if (next === current) return;
-    current = next;
-
-    const [x, y] = slot(apps[next]);
-    cursor.style.transform = `translate(${x}px, ${y}px)`;
-    apps.forEach((el, i) => el.classList.toggle('is-active', i === next));
-    if (status) status.textContent = apps[next].dataset.app || '';
-
-    if (!quiet) {
-      // a hover or a tab press should not be overruled by the next scroll event
-      still = performance.now() + 1400;
+  const closeMail = () => {
+    if (!mail || mail.hidden) return;
+    mail.hidden = true;
+    document.body.classList.remove('is-mail');
+    if (mailbox) {
+      mailbox.setAttribute('aria-expanded', 'false');
+      mailbox.focus();
     }
   };
 
-  apps.forEach((el, i) => {
-    el.addEventListener('mouseenter', () => park(i));
-    el.addEventListener('focus', () => park(i));
+  if (mailbox) {
+    mailbox.addEventListener('click', openMail);
+    mailbox.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+        event.preventDefault();
+        openMail();
+      }
+    });
+  }
+
+  if (mailClose) mailClose.addEventListener('click', closeMail);
+  if (mail) {
+    // a click on the paper stays, a click on the dark closes
+    mail.addEventListener('click', (event) => {
+      if (event.target === mail) closeMail();
+    });
+    // picking a letter takes you there and shuts the box
+    mail.addEventListener('click', (event) => {
+      if (event.target.closest('.letter')) closeMail();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMail();
   });
 
-  /* ---------------- 3. the zoom, and the walk ---------- */
+  /* ---------------- 3. the zoom, then the walk ---------------- */
 
   const hero = document.querySelector('.hero');
   const sticky = hero ? hero.querySelector('.sticky') : null;
+  const hills = document.getElementById('w-hills');
+  const field = document.getElementById('w-field');
+  const cursor = document.getElementById('cursor');
+  const hint = document.getElementById('hint');
+  const hintWalk = document.getElementById('hint-walk');
+  const hintMail = document.getElementById('hint-mail');
+
   const SCENE = { x: 6, y: 6, w: 208, h: 176 };
   const SCREEN = { x: 74, y: 50, w: 72, h: 42 };
-  const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
-  const smooth = (t) => t * t * (3 - 2 * t);
+
+  const FIELD_W = 288;              // world width of the ground layer, in units
+  const TRAVEL = FIELD_W - SCREEN.w; // 216 units of road to walk
+  const HILLS_PARALLAX = 0.45;
+
+  // where the pointer stands: on the road while walking, on the box at the end
+  const CURSOR_ROAD = [30, 32];
+  const CURSOR_BOX = [266, 28];
 
   let framed = false;
+  let parked = false;
 
   const draw = () => {
     framed = false;
     if (!hero) return;
 
-    // the unit is the pinned screen itself, whatever unit the CSS used for it
-    // (svh/dvh/px) — so the zoom and the walk stay in step on every platform
-    const vh = (sticky ? sticky.offsetHeight : window.innerHeight) || 1;
+    // the pinned screen is the unit, whatever the CSS measured it with
+    const unit = (sticky ? sticky.offsetHeight : window.innerHeight) || 1;
     const { width, height } = svg.getBoundingClientRect();
     if (!width || !height) return;
 
     const aspect = width / height;
     const top = -hero.getBoundingClientRect().top;
-    const raw = reduce.matches ? 1 : clamp(top / vh);
+
+    // 2a. zoom: one screen of scroll, room -> monitor
+    const raw = reduce.matches ? 1 : clamp(top / unit);
     const p = smooth(raw);
 
-    // exponential width between the whole room and the monitor's picture, so the
-    // zoom decelerates instead of crawling and then snapping
     const startW = Math.max(SCENE.w, SCENE.h * aspect);
-    // contain-fit, so the whole screen lands in frame with the folders on it
     const endW = Math.max(SCREEN.w, SCREEN.h * aspect);
     const w = startW * Math.pow(endW / startW, p);
     const k = startW === endW ? 1 : (startW - w) / (startW - endW);
@@ -147,17 +171,27 @@
     const h = w / aspect;
     svg.setAttribute('viewBox', `${cx - w / 2} ${cy - h / 2} ${w} ${h}`);
 
-    // one folder per tenth of a screen of extra scroll
-    const walked = reduce.matches ? clamp(top / (vh * 0.9)) : clamp((top - vh) / (vh * 0.9));
-    if (performance.now() > still) {
-      park(Math.min(apps.length - 1, Math.floor(walked * apps.length)), true);
+    // 2b. the walk: the next 0.9 of a screen of scroll carries you down the road
+    const walked = reduce.matches
+      ? clamp(top / (unit * 0.9))
+      : clamp((top - unit) / (unit * 0.9));
+    const pan = walked * TRAVEL;
+
+    if (field) field.style.transform = `translate(${-pan}px, 0)`;
+    if (hills) hills.style.transform = `translate(${-pan * HILLS_PARALLAX}px, 0)`;
+
+    if (cursor) {
+      const atBox = walked > 0.86;
+      if (atBox !== parked) {
+        parked = atBox;
+        cursor.style.transform = `translate(${(atBox ? CURSOR_BOX : CURSOR_ROAD).join('px, ')}px)`;
+      }
     }
 
+    // 2c. the three hints, one at a time
     if (hint) hint.style.opacity = String(clamp(1 - raw * 5));
-    if (hintWalk) {
-      const show = raw > 0.92 && walked < 0.82 ? 1 : 0;
-      hintWalk.style.opacity = String(show);
-    }
+    if (hintWalk) hintWalk.style.opacity = String(raw > 0.92 && walked < 0.86 ? 1 : 0);
+    if (hintMail) hintMail.style.opacity = String(walked > 0.92 ? 1 : 0);
   };
 
   const queue = () => {
@@ -165,6 +199,9 @@
     framed = true;
     requestAnimationFrame(draw);
   };
+
+  // park the pointer on the road before the first frame
+  if (cursor) cursor.style.transform = `translate(${CURSOR_ROAD.join('px, ')}px)`;
 
   draw();
   window.addEventListener('scroll', queue, { passive: true });

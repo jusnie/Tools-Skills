@@ -115,30 +115,6 @@ def px_width(text):
 # ---------------------------------------------------------------- the desk icons
 # Each icon is a character grid; one character is one unit, which is one screen
 # pixel once the hero is zoomed in (about 20px on a laptop).
-ICONS = {
-    'works': ('kkkkkk....', 'kllllk....', 'kllllkkkkk', 'kllllllllk', 'kmmmmmmmmk', 'kddddddddk', 'kkkkkkkkkk'),
-    'about': ('kkkkkk....', 'kllllk....', 'kllllkkkkk', 'kllllllllk', 'kmmmmmmmmk', 'kddddddddk', 'kkkkkkkkkk'),
-    'contact': ('kkkkkk....', 'kllllk....', 'kllllkkkkk', 'kllllllllk', 'kmmmmmmmmk', 'kddddddddk', 'kkkkkkkkkk'),
-    'github': ('kkkkkkkkkk', 'kllllllllk', 'kggggggggk', 'kgkggkgggk', 'kggggggggk', 'kgdgggggck', 'kkkkkkkkkk'),
-    'email': ('kkkkkkkkkk', 'kwwwwwwwwk', 'kwkwwwwkwk', 'kwwkwwkwwk', 'kwwwkkwwwk', 'kwwwwwwwwk', 'kkkkkkkkkk'),
-}
-
-RAMPS = {
-    'works': {'l': '#d8674a', 'm': '#b4441f', 'd': '#7a2a12'},
-    'about': {'l': '#e0ac78', 'm': '#c8915f', 'd': '#8a5a3b'},
-    'contact': {'l': '#8a9a55', 'm': '#6f7a45', 'd': '#48502c'},
-    'github': {'l': SAND_D, 'g': '#3b2416', 'd': CREAM_D, 'c': GOLD},
-    'email': {'w': CREAM},
-}
-
-APPS = [
-    ('works', 'WORKS', '#works', 'Folder'),
-    ('about', 'ABOUT', '#about', 'Folder'),
-    ('contact', 'CONTACT', '#contact', 'Folder'),
-    ('github', 'GITHUB', 'https://github.com/jusnie', 'App'),
-    ('email', 'EMAIL', 'mailto:hello@jusnie.dev', 'App'),
-]
-
 CURSOR = ('kk...', 'kwk..', 'kwwk.', 'kwwwk', 'kwwkk', 'kwk..', 'kk...')
 
 
@@ -158,8 +134,11 @@ out.append(
     '<style>'
     '.ui{font-family:VT323,Courier New,monospace;letter-spacing:.02px;text-transform:uppercase;'
     'user-select:none;pointer-events:none}'
-    '.app .sel{opacity:0}'
-    '.app .chip{fill:' + INK + '}'
+    '.mailbox{cursor:pointer}'
+    '.mailbox .flag{transform-box:fill-box;transform-origin:left bottom}'
+    '.flag{animation:wave 2.4s steps(2,end) infinite}'
+    '@keyframes wave{50%{transform:rotate(-8deg)}}'
+    '.mailbox:hover .body,.mailbox:focus-visible .body{filter:brightness(1.08)}'
     '.win-night,.sky-night{display:none}'
     '.is-night .win-night,.is-night .sky-night{display:inline}'
     '.is-night .win-day,.is-night .sky-day{display:none}'
@@ -367,46 +346,78 @@ R(72, 48, 76, 46, WOOD_D)
 R(SCREEN[0], SCREEN[1], SCREEN[2], SCREEN[3], INK)
 R(70, 46, 80, 1, WOOD_L)
 
-# ---- inside the screen: the home screen
-out.append('<g clip-path="url(#screen-clip)">')
-out.append(f'<image x="{SCREEN[0]}" y="{SCREEN[1]}" width="{SCREEN[2]}" height="{SCREEN[3]}" '
-           f'preserveAspectRatio="none" href="assets/svg/desk-wallpaper.svg"/>')
-# taskbar
-R(SCREEN[0], SCREEN[1] + 37, SCREEN[2], 5, INK)
-R(SCREEN[0] + 1.5, SCREEN[1] + 38.2, 17, 2.6, TERRA)
-out.append(f'<text x="{SCREEN[0] + 3}" y="{SCREEN[1] + 40.2}" class="ui ui--chip" {UI}font-size="1.9" '
-           f'fill="{CREAM}">JUANIE.OS</text>')
-out.append(f'<text x="{SCREEN[0] + 22}" y="{SCREEN[1] + 40.4}" class="ui" id="desk-status" {UI}font-size="2.2" fill="{CREAM}">works</text>')
-out.append(f'<text x="{SCREEN[0] + 70.5}" y="{SCREEN[1] + 40.4}" class="ui ui--clock" id="bar-clock" '
-           f'text-anchor="end" {UI}font-size="2.2" fill="{GOLD}">--:--</text>')
+# ---- inside the screen: the walk -----------------------------------------
+# Three layers, each moving at its own speed once main.js starts panning:
+# the sky is painted on the glass and never moves, the hills drift at 0.45,
+# the ground carries the road (and the mailbox) at 1.0. One screen unit is
+# 2 pixels in every layer file, so nothing ever resamples.
+# the webcam clips the bezel from the front; the glass hides its lower outline
+sprite([[136, 38, 12, 12, GOLD]])
+P('M139 41h1v1h-1zM143 41h1v1h-1zM139 44h1v1h5v-1h1v1h-1v1h-5v-1h-1z', WOOD_D)
 
-# the five icons, spread evenly across the desk
-STEP = 14.25
-FIRST = SCREEN[0] + 2.5
-TOP_I = SCREEN[1] + 6
-for i, (slug, label, href, kind) in enumerate(APPS):
-    x = FIRST + i * STEP
-    out.append(f'<a href="{href}" class="app" data-app="{slug}" aria-label="{label} {kind}">')
-    R(x - 0.9, TOP_I - 0.9, 11.8, 8.8, '#fff8ea', 'sel')
-    grid(x, TOP_I, ICONS[slug], RAMPS[slug])
-    chip_w = round(len(label) * 1.15 + 1.2, 1)
-    out.append(f'<rect class="chip" x="{round(x + 4 - chip_w / 2, 1)}" y="{TOP_I + 7.6}" width="{chip_w}" height="3.4"/>')
-    out.append(f'<text class="ui ui--label" x="{x + 4}" y="{TOP_I + 10.2}" text-anchor="middle" '
-               f'{UI}font-size="2.1" fill="{CREAM}">{label}</text>')
-    out.append('</a>')
+out.append('<g clip-path="url(#screen-clip)">')
+# the sky overscans the glass by half a unit so no resampler can show a seam
+out.append(f'<image id="w-sky" x="{SCREEN[0] - 0.5}" y="{SCREEN[1] - 0.5}" '
+           f'width="{SCREEN[2] + 1}" height="{SCREEN[3] + 1}" '
+           f'preserveAspectRatio="none" href="assets/svg/desk-sky.svg"/>')
+out.append(f'<g transform="translate({SCREEN[0]} {SCREEN[1]})">')
+out.append('<g id="w-hills"><image x="0" y="0" width="176" height="42" '
+           'preserveAspectRatio="none" href="assets/svg/desk-hills.svg"/></g>')
+out.append('<g id="w-field"><image x="0" y="0" width="288" height="42" '
+           'preserveAspectRatio="none" href="assets/svg/desk-field.svg"/>')
+
+# ---- the mailbox, standing at the end of the road, in world units ---------
+# world 258..273 of 288, so the camera stops with it just right of centre.
+MB, BW, BTOP = 258, 16, 22
+
+
+def box_row(width, fill='r'):
+    """One row of the barrel top: ink edges, `fill` inside, dotted background."""
+    left = (BW - width) // 2
+    body = ('k' + fill * (width - 2) + 'k') if width > 2 else 'k' * width
+    return '.' * left + body + '.' * (BW - left - width)
+
+
+rows = [box_row(5), box_row(9), box_row(13)] + [box_row(15) for _ in range(7)]
+rows.append(box_row(15, 'd'))
+rows.append(box_row(15))
+rows[-1] = 'k' * 15 + '.'
+assert all(len(r) == BW for r in rows), [len(r) for r in rows]
+
+# the slot, the door on the near end, the latch
+rows[5] = rows[5][:4] + 'w' * 7 + rows[5][11:]
+for i in range(4, 11):
+    rows[i] = rows[i][:3] + 'd' + rows[i][4:]
+rows[8] = rows[8][:2] + 'g' + rows[8][3:]
+
+out.append('<g id="mailbox" class="mailbox" role="button" tabindex="0" aria-haspopup="dialog" '
+           'aria-expanded="false" aria-label="Open the mailbox">')
+# what it throws on the grass, then the post and its foot
+R(MB + 4, 41, 10, 1, '#2d5340')
+R(MB + 6, 35, 3, 6, WOOD_D)
+R(MB + 7, 35, 1, 6, WOOD_M)
+R(MB + 5, 40, 5, 1, INK)
+# the flag, up: the mail is waiting
+R(MB + 15, 18, 1, 7, INK)
+R(MB + 16, 18, 3, 2, GOLD, 'flag')
+R(MB + 16, 18, 1, 2, GOLD_L, 'flag')
+# the box
+grid(MB, BTOP, rows, {'k': INK, 'r': TERRA, 'd': TERRA_D, 'w': '#3d2415', 'g': GOLD})
 out.append('</g>')
 
-# the pointer, parked on the first icon; main.js moves it
-out.append('<g id="cursor" transform="translate(81.5 59)">')
+# the pointer: it walks with the ground, then lands on the mailbox
+out.append('<g id="cursor" transform="translate(30 32)">')
 grid(0, 0, CURSOR, {'w': CREAM})
 out.append('</g>')
 
+out.append('</g>')   # the field
+out.append('</g>')   # the world, back onto the glass
+out.append('</g>')   # the glass itself
+
+# the pointer, parked on the first icon; main.js moves it
 R(142, 95, 3, 2, GOLD, 'blink')
 for x, y, w, h, f in ((73, 94, 4, 4, GOLD_L), (78, 95, 3, 3, '#c8603f'), (83, 94, 5, 4, OLIVE_L)):
     R(x, y, w, h, f)
-# webcam
-sprite([[136, 38, 12, 12, GOLD]])
-P('M139 41h1v1h-1zM143 41h1v1h-1zM139 44h1v1h5v-1h1v1h-1v1h-5v-1h-1z', WOOD_D)
 
 # wall clock, showing Philippine time
 sprite([[19, 84, 41, 22, WOOD], [23, 106, 5, 1, WOOD_D], [51, 106, 5, 1, WOOD_D], [34, 81, 11, 2, SAND_D]])
@@ -479,18 +490,15 @@ word = 'MY WORKS'
     f'shape-rendering="crispEdges" role="img" aria-label="My works">'
     f'<path d="{px_path(word)}" fill="#e8c39e"/></svg>\n')
 
-icon = ICONS['works']
+# the tab icon: the same mailbox, five pixels wide
+icon = ('k....', 'kkkkk', 'krrrk', 'krkrk', 'krrrk', 'kkkkk', 'k.k..')
+ramp = {'k': INK, 'r': TERRA}
 tab = []
 for r, row in enumerate(icon):
     for c, cell in enumerate(row):
         if cell == '.':
             continue
-        run = 1
-        while c + run < len(row) and row[c + run] == cell:
-            run += 1
-        if run > 0 and (c == 0 or row[c - 1] != cell):
-            tab.append(f'<rect x="{4 + c}" y="{5 + r}" width="{run}" height="1" '
-                       f'fill="{"#2b1a10" if cell == "k" else RAMPS["works"][cell]}"/>')
+        tab.append(f'<rect x="{5 + c}" y="{4 + r}" width="1" height="1" fill="{ramp[cell]}"/>')
 (root / 'assets/svg/favicon.svg').write_text(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" '
     'shape-rendering="crispEdges"><rect width="16" height="16" fill="#2b1a10"/>'
