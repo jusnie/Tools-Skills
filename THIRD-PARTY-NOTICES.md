@@ -50,6 +50,18 @@ and this file, with any copy.
   `docs/` assets are not copied. The skill needs the Playwright MCP server to
   capture a page, which is a runtime dependency, not part of the copy.
 
+## Lanyard component (portfolio hero)
+
+- **File:** [`portfolio/components/Lanyard3D.jsx`](portfolio/components/Lanyard3D.jsx) and its stylesheet
+- **Author:** David Haz ([@DavidHDev](https://github.com/DavidHDev))
+- **Source:** https://github.com/DavidHDev/react-bits (`src/content/Components/Lanyard/`)
+- **License:** MIT + Commons Clause License Condition v1.0, Copyright (c) 2026 David Haz
+- **Changes:** vendored unchanged apart from the stylesheet import path and a header comment. The card textures in `portfolio/public/card/` are ours, drawn by `portfolio/tools/card-art.py`.
+
+The Commons Clause means the component may ship inside this site but may not be
+sold, sublicensed or redistributed as a component (alone, bundled, or ported).
+Keep the header comment and this notice with any copy.
+
 ## Images on the portfolio
 
 The four scenes and the portrait in `portfolio/assets/img/` were generated for

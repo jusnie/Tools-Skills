@@ -16,7 +16,7 @@ recoverable in git at commit `773604b`.
 
 | Section | Component | Driven by |
 | --- | --- | --- |
-| Hero lanyard ID card (draggable, spring physics) | `components/Lanyard.js` | `profile.name`, `profile.role`, `profile.photo` |
+| Hero lanyard ID card (3D, drag + click to turn) | `components/Lanyard3D.jsx` (React Bits) + `components/HeroCard.js` | `public/card/front.png`, `public/card/back.png` |
 | Skills ticker line | `app/page.js` | `skills` |
 | 01 About | `app/page.js` | `profile.about` |
 | 02 What I do (spotlight cards) | `components/Spotlight.js` | `services` |
@@ -32,10 +32,8 @@ quiet supporting states:
 
 | What | How |
 | --- | --- |
-| Hero hold | pinned for 85 % of a viewport while the badge leans, the straps go taut and the room pulls away |
-| The turn | a `badge:side` event flips the card to its back as the hold passes the midpoint, and back again on the way up |
-| Pointer parallax | `gsap.quickTo` on `.id-card__tilt`, ±12° horizontally, ±9° vertically, heavily damped |
-| The rig | while the card turns, the clip foreshortens (`scaleX` from 1 to 0.28) and the specular band sweeps across the silver, driven from the same frame loop as the swing |
+| Hero hold | pinned for 85 % of a viewport while the room pulls away (`.stage` rises and fades) |
+| The card | its own engine: a Verlet strap, drag with pointer capture, and a click that turns it over (React Bits) |
 | Work track | scrubbed sideways with the section, pinned by the CSS sticky it already had |
 | Entrances | `ScrollTrigger.batch` — a capped 60 ms stagger when items arrive as a group, once |
 | Journey line | `scaleY` on the accent rule, scrubbed to the list |
@@ -46,12 +44,15 @@ card changes sides instantly.
 
 ## Editing
 
+- **Card faces:** the two textures in `public/card/` are drawn by
+  `tools/card-art.py` (`/tmp/pixvenv/bin/python tools/card-art.py`, needs Pillow).
+  Edit that script, not the PNGs, so the art stays reproducible.
 - **Content:** `app/data.js` — the only file you normally touch. `profile.tagline`
   and each project's `color` are no longer rendered (the cards are neutral
   surfaces); either fill them in or ignore them.
-- **Photo:** drop a square image in `public/` (e.g. `public/photo.jpg`) and set
-  `photo: "/photo.jpg"` in `app/data.js`. Without it the card shows a placeholder
-  silhouette.
+- **Photo:** the card face is a texture now, so a photo goes into
+  `tools/card-art.py` (paste it over the placeholder box) and gets re-rendered.
+  `profile.photo` is no longer read by anything.
 - **Tab title / description:** `app/layout.js`, built from `profile.name` and
   `profile.role`.
 - **Type:** Geist Sans and Geist Mono, self-hosted through the `geist` package
@@ -61,6 +62,17 @@ card changes sides instantly.
   clears WCAG AA on its surface.
 - **Deploy:** push to GitHub and import the repo at vercel.com, or run
   `npm run build` and host the output anywhere Node runs.
+
+## The lanyard
+
+`components/Lanyard3D.jsx` is the Lanyard component from
+[React Bits](https://github.com/DavidHDev/react-bits) by David Haz, vendored
+unchanged apart from its stylesheet import path and a header comment. It draws
+the strap and the card in three.js, so `three` is a dependency. Its licence is
+MIT + Commons Clause: fine to ship inside this site, not to resell or
+redistribute as a component. The notice lives in `THIRD-PARTY-NOTICES.md`, and
+`HeroCard.js` code-splits it so three.js (~200 kB gzipped) loads after first
+paint instead of blocking it.
 
 ## Design notes
 

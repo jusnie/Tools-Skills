@@ -1,4 +1,4 @@
-import Lanyard from "../components/Lanyard";
+import HeroCard from "../components/HeroCard";
 import ScrollEffects from "../components/ScrollEffects";
 import CopyEmail from "../components/CopyEmail";
 import Spotlight from "../components/Spotlight";
@@ -30,12 +30,9 @@ export default function Home() {
           <h1 className="sr-only">
             {profile.name}, {profile.role}
           </h1>
-          <Lanyard
-            name={profile.name}
-            role={profile.role}
-            photo={profile.photo}
-            email={profile.email}
-          />
+          <div className="stage">
+            <HeroCard />
+          </div>
           <p className="hero__meta">{profile.role}</p>
           <a className="hero__cue" href="#work">
             Scroll
