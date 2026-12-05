@@ -448,41 +448,6 @@ a {
   color: var(--ink-2);
 }
 
-.flip {
-  position: absolute;
-  top: 50%;
-  right: -14px;
-  z-index: 3;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid rgba(23, 24, 27, 0.14);
-  background: var(--paper);
-  color: var(--ink-2);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-  transform: translateY(-50%);
-  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
-}
-
-.flip:hover {
-  background: #fff;
-  color: var(--ink);
-}
-
-.flip:active {
-  transform: translateY(-50%) scale(0.96);
-}
-
-.flip svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
 
 /* Skills strip: the same list as the chips, set as a quiet ticker line. */
 .marquee {

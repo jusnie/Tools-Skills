@@ -96,9 +96,21 @@ export default function Lanyard({ name, role, photo, email }) {
       const r = el.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
     };
+    // A tap is a pointer press that stays still; two taps in a row turn the card
+    // over. Doing it here rather than on dblclick keeps touch and mouse the same.
+    let tap = { t: 0, x: 0, y: 0 };
+    let downAt = 0;
+    let downX = 0;
+    let downY = 0;
+    let moved = 0;
+
     const down = (e) => {
-      if (e.button !== 0 || e.target.closest("[data-no-drag]")) return;
+      if (e.button !== 0) return;
       const [px, py] = point(e);
+      downAt = performance.now();
+      downX = px;
+      downY = py;
+      moved = 0;
       grab = { dx: x - px, dy: y - py, x, y };
       vx = vy = 0;
       badge.setPointerCapture(e.pointerId);
@@ -108,11 +120,22 @@ export default function Lanyard({ name, role, photo, email }) {
     const move = (e) => {
       if (!grab) return;
       const [px, py] = point(e);
+      moved = Math.max(moved, Math.hypot(px - downX, py - downY));
       grab.x = Math.min(Math.max(px + grab.dx, 40), width - 40);
       grab.y = Math.min(Math.max(py + grab.dy, 60), height - 80);
     };
     const up = (e) => {
       if (!grab) return;
+      if (e.type === "pointerup" && performance.now() - downAt < 260 && moved < 8) {
+        const [px, py] = point(e);
+        const now = performance.now();
+        if (now - tap.t < 340 && Math.hypot(px - tap.x, py - tap.y) < 40) {
+          setFlipped((v) => !v);
+          tap = { t: 0, x: 0, y: 0 };
+        } else {
+          tap = { t: now, x: px, y: py };
+        }
+      }
       vx = Math.max(-1500, Math.min(vx, 1500));
       vy = Math.max(-1500, Math.min(vy, 1500));
       grab = null;
@@ -169,7 +192,22 @@ export default function Lanyard({ name, role, photo, email }) {
 
   return (
     <div className="stage" ref={stage}>
-      <div className="id-card" ref={card}>
+      <div
+        className="id-card"
+        ref={card}
+        role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        aria-label={
+          flipped ? "ID card, back showing. Double-click or press Enter to turn it over" : "ID card, front showing. Double-click or press Enter to turn it over"
+        }
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setFlipped((v) => !v);
+          }
+        }}
+      >
         <div className={`id-card__flip${flipped ? " is-flipped" : ""}`}>
           <div className="face face--front" aria-hidden={flipped}>
             <div className="slot" />
@@ -215,19 +253,6 @@ export default function Lanyard({ name, role, photo, email }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="flip"
-          data-no-drag
-          onClick={() => setFlipped((v) => !v)}
-          aria-pressed={flipped}
-          aria-label={flipped ? "Turn the card to the front" : "Turn the card over"}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3.5 12a8.5 8.5 0 0 1 14.4-6.1M20.5 12a8.5 8.5 0 0 1-14.4 6.1" strokeLinecap="round" />
-            <path d="M18 2.5v4h-4M6 21.5v-4h4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
       </div>
 
       <svg className="rig" aria-hidden="true">
