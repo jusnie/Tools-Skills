@@ -293,34 +293,62 @@ for tx, ty, h in ((12, 19, 9), (36, 18, 11), (60, 20, 8), (88, 18, 10), (112, 20
                   (140, 18, 11), (164, 20, 9)):
     pine(hills, tx, ty, h)
 
-# a farmhouse with smoke, and a windmill on the next hill
-hx, hy = 76, 19
-hills.r(hx - 1, hy, 19, 8, WALL)
-hills.r(hx - 1, hy, 19, 1, WALL_L)
-hills.r(hx - 3, hy - 4, 23, 4, ROOF_D)
-hills.r(hx - 3, hy - 4, 23, 1, TERRA_L)
-hills.r(hx + 13, hy - 8, 3, 5, WOODD)
-hills.r(hx + 13, hy - 8, 3, 1, '#a9744f')
-hills.r(hx + 2, hy + 3, 4, 5, '#3b2416')
-hills.r(hx + 8, hy + 2, 3, 3, GOLD)
-hills.r(hx + 8, hy + 2, 3, 1, FLOWER_G)
-hills.r(hx + 12, hy + 2, 3, 3, GOLD)
-hills.r(hx + 12, hy + 2, 3, 1, FLOWER_G)
-for sx, sy, sw in ((14, -11, 3), (16, -13, 2), (13, -15, 2)):
-    hills.r(hx + sx, hy + sy, sw, 2, '#e0d5c0')
+# a farmhouse with smoke, a barn beside it, a fence round the yard, and a windmill
+BASE = 21                       # the ground line the buildings stand on
+hx = 66
+# the yard, with a hedge instead of a second fence across the view
+hills.r(hx - 4, BASE, 40, 1, CROP_C)
+for x in range(hx - 4, hx + 36, 5):
+    hills.r(x, BASE - 3, 4, 2, '#3f6146')
+    hills.r(x + 1, BASE - 4, 2, 1, '#4d7a58')
+# the house
+hills.r(hx, BASE - 8, 16, 8, WALL)
+hills.r(hx, BASE - 8, 16, 1, WALL_L)
+hills.r(hx, BASE - 8, 2, 8, '#e6bc8b')
+hills.r(hx, BASE - 1, 16, 1, '#cfa67c')
+hills.r(hx - 2, BASE - 12, 20, 4, ROOF_D)
+hills.r(hx - 2, BASE - 12, 20, 1, TERRA_L)
+hills.r(hx + 11, BASE - 17, 3, 6, WOODD)
+hills.r(hx + 11, BASE - 17, 3, 1, '#a9744f')
+hills.r(hx + 2, BASE - 5, 3, 5, '#3b2416')
+hills.r(hx + 7, BASE - 6, 3, 3, GOLD)
+hills.r(hx + 7, BASE - 6, 3, 1, FLOWER_G)
+hills.r(hx + 12, BASE - 6, 3, 3, GOLD)
+hills.r(hx + 12, BASE - 6, 3, 1, FLOWER_G)
+hills.r(hx + 7, BASE - 3, 1, 2, '#3b2416')
+hills.r(hx + 12, BASE - 3, 1, 2, '#3b2416')
+hills.r(hx + 8, BASE - 1, 6, 1, '#8a6b45')
+# the barn: taller, with a big door and a cross-braced gable
+bx = hx + 21
+hills.r(bx, BASE - 11, 14, 11, '#b5563c')
+hills.r(bx, BASE - 11, 14, 1, '#c9684a')
+hills.r(bx, BASE - 11, 2, 11, '#c9684a')
+hills.r(bx - 1, BASE - 15, 16, 4, ROOF_D)
+hills.r(bx - 1, BASE - 15, 16, 1, TERRA_L)
+hills.r(bx + 4, BASE - 6, 7, 6, '#7a3128')
+hills.r(bx + 7, BASE - 6, 1, 6, '#5c2018')
+hills.r(bx + 4, BASE - 3, 7, 1, '#5c2018')
+hills.r(bx + 2, BASE - 12, 3, 1, '#c9684a')
+# smoke, drifting off the chimney
+for sx, sy, sw in ((12, -20, 3), (14, -22, 2), (11, -24, 2), (15, -25, 1)):
+    hills.r(hx + sx, BASE + sy, sw, 2, '#e0d5c0')
 
-wx, wy = 132, 19
-hills.r(wx - 3, wy, 7, 10, '#d8c7a6')
-hills.r(wx - 3, wy, 2, 10, '#eee0c4')
-hills.r(wx + 2, wy, 2, 10, '#bfae8d')
-hills.r(wx - 5, wy - 2, 11, 2, WOODD)
-hills.r(wx - 5, wy - 2, 11, 1, '#a9744f')
-hills.r(wx - 1, wy + 3, 3, 2, '#5b4a35')
-hills.r(wx - 1, wy + 7, 3, 2, '#5b4a35')
+# the windmill, forty units further along the road
+wx, wy = 124, 21
+hills.r(wx - 3, wy - 12, 7, 12, '#d8c7a6')
+hills.r(wx - 3, wy - 12, 2, 12, '#eee0c4')
+hills.r(wx + 2, wy - 12, 2, 12, '#bfae8d')
+hills.r(wx - 5, wy - 14, 11, 2, WOODD)
+hills.r(wx - 5, wy - 14, 11, 1, '#a9744f')
+hills.r(wx - 1, wy - 9, 3, 2, '#5b4a35')
+hills.r(wx - 1, wy - 5, 3, 2, '#5b4a35')
 for i in range(1, 7):
     for sx, sy in ((i, -i), (i, i), (-i, -i), (-i, i)):
-        hills.r(wx + sx, wy - 2 + sy, 1, 1, '#6b5236')
-hills.disc(wx, wy - 2, 1, '#5b4a35')
+        hills.r(wx + sx, wy - 14 + sy, 1, 1, '#6b5236')
+    if i % 2 == 0:
+        hills.r(wx + i, wy - 14 - i, 2, 1, '#8a7350')
+        hills.r(wx - i, wy - 14 - i, 2, 1, '#8a7350')
+hills.disc(wx, wy - 14, 1, '#5b4a35')
 
 # the shoulder the field slides over
 hills.r(0, 24, 176, 18, HILL_MID_D)

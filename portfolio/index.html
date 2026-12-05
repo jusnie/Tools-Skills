@@ -25,6 +25,27 @@
 <defs>
 <pattern id="wall" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#d9b48c"/><rect width="2" height="16" fill="#cfa67c"/><path d="M9 3h1v1h1v1h-1v1H9V5H8V4h1zM9 11h1v1H9z" fill="#c49a70"/></pattern>
 <pattern id="floor" width="48" height="16" patternUnits="userSpaceOnUse" y="144"><rect width="48" height="16" fill="#8a5a3b"/><path d="M0 0h48v1H0zM0 8h48v1H0zM12 1h1v7h-1zM36 9h1v7h-1z" fill="#6b422a"/><path d="M18 3h8v1h-8zM2 12h6v1H2z" fill="#9c6a47"/></pattern>
+<pattern id="d-sh" width="2" height="2" patternUnits="userSpaceOnUse">
+<rect width="1" height="1" fill="#2b1a10"/>
+<rect x="1" y="1" width="1" height="1" fill="#2b1a10"/>
+</pattern>
+<pattern id="d-sh4" width="2" height="2" patternUnits="userSpaceOnUse">
+<rect width="1" height="1" fill="#2b1a10"/>
+</pattern>
+<pattern id="d-lt" width="2" height="2" patternUnits="userSpaceOnUse">
+<rect width="1" height="1" fill="#e4c49f"/>
+<rect x="1" y="1" width="1" height="1" fill="#e4c49f"/>
+</pattern>
+<pattern id="d-lt4" width="2" height="2" patternUnits="userSpaceOnUse">
+<rect width="1" height="1" fill="#e4c49f"/>
+</pattern>
+<pattern id="d-fl" width="2" height="2" patternUnits="userSpaceOnUse">
+<rect width="1" height="1" fill="#5b3620"/>
+<rect x="1" y="1" width="1" height="1" fill="#5b3620"/>
+</pattern>
+<pattern id="d-warm" width="2" height="2" patternUnits="userSpaceOnUse">
+<rect width="1" height="1" fill="#fff8ea"/>
+</pattern>
 <clipPath id="screen-clip"><rect x="74" y="50" width="72" height="42"/></clipPath>
 <g id="px-glyphs">
 <g id="px-A"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1z"/></g>
@@ -71,6 +92,18 @@
 <rect x="-600" y="144" width="1400" height="700" fill="url(#floor)"/>
 <rect x="-600" y="140" width="1400" height="4" fill="#a9744f"/>
 <rect x="-600" y="144" width="1400" height="2" fill="#4a2f1e"/>
+<rect x="56" y="24" width="3" height="84" fill="url(#d-lt4)"/>
+<rect x="59" y="24" width="2" height="84" fill="url(#d-lt4)"/>
+<rect x="150" y="44" width="56" height="1" fill="url(#d-sh)"/>
+<rect x="150" y="45" width="56" height="3" fill="url(#d-sh4)"/>
+<rect x="89" y="37" width="24" height="1" fill="url(#d-sh4)"/>
+<rect x="161" y="73" width="30" height="1" fill="url(#d-sh)"/>
+<rect x="161" y="74" width="30" height="3" fill="url(#d-sh4)"/>
+<rect x="14" y="118" width="192" height="1" fill="url(#d-sh)"/>
+<rect x="16" y="119" width="188" height="3" fill="url(#d-sh4)"/>
+<rect x="70" y="108" width="80" height="1" fill="url(#d-sh4)"/>
+<rect x="150" y="108" width="52" height="1" fill="url(#d-sh4)"/>
+<rect x="28" y="130" width="34" height="1" fill="url(#d-sh)"/>
 <rect x="-10" y="6" width="11" height="1" fill="#5c3a24"/>
 <rect x="-6" y="7" width="3" height="4" fill="#fff1c9" class="twinkle" style="animation-delay:0.0s"/>
 <rect x="1" y="9" width="11" height="1" fill="#5c3a24"/>
@@ -151,6 +184,25 @@
 <rect x="9" y="65" width="52" height="3" fill="#2b1a10"/>
 <rect x="10" y="64" width="50" height="5" fill="#2b1a10"/>
 <rect x="10" y="65" width="50" height="3" fill="#a9744f"/>
+<path d="M22 30h1v1h1v-1h1v1h1v1h-1v1h-1v-1h-1v1h-1v-1h-1z" fill="#7a6852" class="sky-day"/>
+<rect x="9" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="9" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="15" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="15" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="21" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="21" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="27" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="27" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="33" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="33" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="39" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="39" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="45" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="45" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="51" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="51" y="15" width="2" height="1" fill="#c99a6e"/>
+<rect x="57" y="15" width="2" height="2" fill="#a9744f"/>
+<rect x="57" y="15" width="2" height="1" fill="#c99a6e"/>
 <rect x="45" y="58" width="10" height="7" fill="#2b1a10"/>
 <rect x="46" y="57" width="8" height="9" fill="#2b1a10"/>
 <rect x="46" y="58" width="8" height="7" fill="#a9503a"/>
@@ -180,6 +232,24 @@
 <rect x="57" y="47" width="5" height="18" fill="#a9503a"/>
 <rect x="6" y="15" width="58" height="3" fill="#4a2f1e"/>
 <path d="M10 20h1v26h-1zM13 20h1v26h-1zM57 20h1v26h-1zM60 20h1v26h-1z" fill="#8a3a2a"/>
+<rect x="22" y="68" width="19" height="14" fill="#2b1a10"/>
+<rect x="23" y="67" width="17" height="16" fill="#2b1a10"/>
+<rect x="23" y="68" width="17" height="14" fill="#7a4a2e"/>
+<rect x="25" y="70" width="13" height="10" fill="#f0d9b5"/>
+<rect x="25" y="70" width="13" height="3" fill="#b9c9cf"/>
+<rect x="25" y="73" width="13" height="4" fill="#8fa3a8"/>
+<rect x="25" y="77" width="13" height="3" fill="#557759"/>
+<rect x="30" y="72" width="3" height="4" fill="#c8603f"/>
+<rect x="29" y="73" width="2" height="2" fill="#f0c070"/>
+<rect x="25" y="70" width="13" height="1" fill="#f6e3c5"/>
+<rect x="31" y="63" width="1" height="5" fill="#8a8f98"/>
+<rect x="30" y="62" width="3" height="1" fill="#8a8f98"/>
+<rect x="61" y="54" width="9" height="9" fill="#2b1a10"/>
+<rect x="62" y="53" width="7" height="11" fill="#2b1a10"/>
+<rect x="62" y="54" width="7" height="9" fill="#f6e3c5"/>
+<rect x="64" y="56" width="3" height="5" fill="#c8915f"/>
+<rect x="64" y="57" width="3" height="2" fill="#4a2f1e"/>
+<rect x="62" y="54" width="7" height="1" fill="#fff8ea"/>
 <rect x="85" y="18" width="32" height="22" fill="#2b1a10"/>
 <rect x="86" y="17" width="30" height="24" fill="#2b1a10"/>
 <rect x="86" y="18" width="30" height="22" fill="#7a4a2e"/>
@@ -306,6 +376,9 @@
 <rect x="140" y="164" width="2" height="1" fill="#c8603f"/>
 <rect x="44" y="167" width="2" height="1" fill="#c8603f"/>
 <rect x="140" y="167" width="2" height="1" fill="#c8603f"/>
+<rect x="44" y="166" width="96" height="1" fill="url(#d-sh)"/>
+<rect x="46" y="167" width="92" height="2" fill="url(#d-sh4)"/>
+<rect x="48" y="156" width="88" height="1" fill="url(#d-warm)"/>
 <rect x="17" y="116" width="8" height="46" fill="#2b1a10"/>
 <rect x="18" y="115" width="6" height="48" fill="#2b1a10"/>
 <rect x="195" y="116" width="8" height="46" fill="#2b1a10"/>
@@ -323,6 +396,15 @@
 <rect x="28" y="117" width="34" height="14" fill="#2b1a10"/>
 <rect x="28" y="118" width="34" height="12" fill="#8a5a3b"/>
 <rect x="41" y="123" width="8" height="2" fill="#f0c070"/>
+<rect x="34" y="110" width="17" height="6" fill="#f6e3c5"/>
+<rect x="34" y="110" width="17" height="1" fill="#fff8ea"/>
+<rect x="36" y="112" width="12" height="1" fill="#c8915f"/>
+<rect x="36" y="114" width="8" height="1" fill="#c8915f"/>
+<rect x="52" y="111" width="12" height="2" fill="#f0c070"/>
+<rect x="64" y="111" width="3" height="2" fill="#e8a08a"/>
+<rect x="51" y="111" width="1" height="2" fill="#4a2f1e"/>
+<rect x="62" y="106" width="16" height="2" fill="#4a2f1e"/>
+<rect x="63" y="106" width="14" height="1" fill="#5c3a24"/>
 <rect x="22" y="113" width="34" height="1" fill="#c8915f"/>
 <rect x="60" y="112" width="22" height="1" fill="#c8915f"/>
 <rect x="86" y="114" width="40" height="1" fill="#c8915f"/>
@@ -369,6 +451,18 @@
 <rect x="121" y="168" width="1" height="1" fill="#5c3a24"/>
 <rect x="146" y="154" width="10" height="1" fill="#5c3a24"/>
 <rect x="64" y="148" width="8" height="1" fill="#5c3a24"/>
+<rect x="27" y="173" width="20" height="4" fill="#a9503a"/>
+<rect x="27" y="173" width="20" height="1" fill="#c8603f"/>
+<rect x="28" y="170" width="18" height="3" fill="#6f7a45"/>
+<rect x="28" y="170" width="18" height="1" fill="#8a9a55"/>
+<rect x="26" y="167" width="21" height="3" fill="#557759"/>
+<rect x="26" y="167" width="21" height="1" fill="#4d7a58"/>
+<rect x="29" y="164" width="16" height="3" fill="#e8c39e"/>
+<rect x="29" y="164" width="16" height="1" fill="#f6e3c5"/>
+<rect x="43" y="160" width="3" height="13" fill="#4a2f1e"/>
+<rect x="43" y="160" width="1" height="13" fill="#5c3a24"/>
+<rect x="25" y="177" width="24" height="1" fill="url(#d-sh)"/>
+<rect x="27" y="178" width="20" height="2" fill="url(#d-sh4)"/>
 <rect x="53" y="168" width="8" height="3" fill="#2b1a10"/>
 <rect x="54" y="167" width="6" height="5" fill="#2b1a10"/>
 <rect x="61" y="170" width="8" height="3" fill="#2b1a10"/>
@@ -522,6 +616,29 @@
 </g>
 </g>
 </g>
+<rect x="201" y="52" width="5" height="2" fill="#8a8f98"/>
+<rect x="205" y="54" width="1" height="2" fill="#8a8f98"/>
+<path d="M196 58h12v2h-2v-9h-8v9h-2z" fill="#3b4150"/>
+<rect x="196" y="60" width="2" height="6" fill="#3b4150"/>
+<rect x="206" y="60" width="2" height="6" fill="#3b4150"/>
+<rect x="193" y="66" width="8" height="8" fill="#2b1a10"/>
+<rect x="194" y="65" width="6" height="10" fill="#2b1a10"/>
+<rect x="203" y="66" width="8" height="8" fill="#2b1a10"/>
+<rect x="204" y="65" width="6" height="10" fill="#2b1a10"/>
+<rect x="194" y="66" width="6" height="8" fill="#3b4150"/>
+<rect x="204" y="66" width="6" height="8" fill="#3b4150"/>
+<rect x="195" y="67" width="4" height="4" fill="#596174"/>
+<rect x="205" y="67" width="4" height="4" fill="#596174"/>
+<rect x="195" y="71" width="4" height="2" fill="#2a2f3a"/>
+<rect x="205" y="71" width="4" height="2" fill="#2a2f3a"/>
+<rect x="83" y="93" width="9" height="5" fill="#fff1c9"/>
+<rect x="83" y="93" width="9" height="1" fill="#fff8ea"/>
+<rect x="90" y="93" width="2" height="2" fill="#c8915f"/>
+<rect x="84" y="96" width="6" height="1" fill="#c8915f"/>
+<rect x="95" y="92" width="7" height="5" fill="#d8e3c4"/>
+<rect x="95" y="92" width="7" height="1" fill="#fff8ea"/>
+<rect x="100" y="92" width="2" height="2" fill="#c8915f"/>
+<rect x="96" y="95" width="4" height="1" fill="#c8915f"/>
 <rect x="142" y="95" width="3" height="2" fill="#f0c070" class="blink"/>
 <rect x="73" y="94" width="4" height="4" fill="#fff1c9"/>
 <rect x="78" y="95" width="3" height="3" fill="#c8603f"/>
@@ -659,12 +776,18 @@
 <rect x="184" y="104" width="8" height="4" fill="#2b1a10"/>
 <rect x="171" y="105" width="8" height="2" fill="#f6e3c5"/>
 <rect x="184" y="105" width="8" height="2" fill="#f6e3c5"/>
+<rect x="150" y="106" width="50" height="1" fill="url(#d-sh)"/>
+<rect x="152" y="107" width="46" height="1" fill="url(#d-sh4)"/>
 <g class="zzz" style="animation-delay:0.0s">
 <path d="M194 82h1v1h-1zM195 82h1v1h-1zM196 82h1v1h-1zM197 82h1v1h-1zM198 82h1v1h-1zM198 83h1v1h-1zM197 84h1v1h-1zM196 85h1v1h-1zM195 86h1v1h-1zM194 87h1v1h-1zM194 88h1v1h-1zM195 88h1v1h-1zM196 88h1v1h-1zM197 88h1v1h-1zM198 88h1v1h-1z" fill="#7a4a2e"/>
 </g>
 <g class="zzz" style="animation-delay:1.2s">
 <path d="M200 74h1v1h-1zM201 74h1v1h-1zM202 74h1v1h-1zM203 74h1v1h-1zM204 74h1v1h-1zM204 75h1v1h-1zM203 76h1v1h-1zM202 77h1v1h-1zM201 78h1v1h-1zM200 79h1v1h-1zM200 80h1v1h-1zM201 80h1v1h-1zM202 80h1v1h-1zM203 80h1v1h-1zM204 80h1v1h-1z" fill="#7a4a2e"/>
 </g>
+<rect x="58" y="34" width="1" height="1" fill="#fff8ea" class="mote" style="opacity:0.8"/>
+<rect x="62" y="47" width="1" height="1" fill="#fff8ea" class="mote" style="opacity:0.5"/>
+<rect x="59" y="63" width="1" height="1" fill="#fff8ea" class="mote" style="opacity:0.7"/>
+<rect x="64" y="78" width="1" height="1" fill="#fff8ea" class="mote" style="opacity:0.45"/>
 </svg>
 <!-- scene:end -->
         <p class="hint" id="hint">Scroll to enter my computer<span aria-hidden="true">▼</span></p>
@@ -681,28 +804,28 @@
 
         <ul class="grid" role="list">
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-meadowlight.svg" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">01</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-meadowlight.svg?v=2" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">01</span></div>
             <h2>Meadowlight</h2>
             <p>A small farming game about a valley that only grows at night. Godot 4, hand-placed tiles, and a lighting pass that took longer than the crops did.</p>
             <p class="tags"><span>Godot 4</span><span>GDScript</span><span>Pixel art</span></p>
             <a href="mailto:hello@jusnie.dev?subject=Meadowlight%20case%20study">Ask for the case study</a>
           </li>
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-signal.svg" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">02</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-signal.svg?v=2" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">02</span></div>
             <h2>Signal Deep</h2>
             <p>A 72-hour jam build: you are a lighthouse keeper answering a radio that should not be working. Won the audio category and lost the sleep category.</p>
             <p class="tags"><span>Game jam</span><span>Audio</span><span>Narrative</span></p>
             <a href="mailto:hello@jusnie.dev?subject=Signal%20Deep%20case%20study">Ask for the case study</a>
           </li>
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-lantern.svg" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">03</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-lantern.svg?v=2" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">03</span></div>
             <h2>Lantern UI</h2>
             <p>An open-source component kit for game menus: focus rings that read from a couch, and a nine-slice frame that stays crisp at every integer scale.</p>
             <p class="tags"><span>TypeScript</span><span>Design system</span><span>MIT</span></p>
             <a href="mailto:hello@jusnie.dev?subject=Lantern%20UI%20case%20study">Ask for the case study</a>
           </li>
           <li class="card">
-            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-notes.svg" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">04</span></div>
+            <div class="thumb"><img class="thumb__art" src="assets/svg/thumb-notes.svg?v=2" alt="" width="96" height="64" loading="lazy" decoding="async"><span class="num" aria-hidden="true">04</span></div>
             <h2>Field Notes</h2>
             <p>A weekly notebook about drawing small things: palettes, silhouette studies, and the pixel measuring I keep doing before I start.</p>
             <p class="tags"><span>Writing</span><span>Sprites</span><span>Process</span></p>

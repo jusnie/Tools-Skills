@@ -39,6 +39,25 @@ the two that were made on purpose.
   label is a chip that turns terracotta when the folder is active, which is also
   the only hover state the icons need.
 
+## The 64-bit pass
+
+Where a surface used to be one flat rectangle it now has two or three tones and
+a dithered seam between them — the trick 32- and 64-bit era sprite work used
+instead of gradients, and it stays inside the no-gradients rule because it is
+made of pixels.
+
+- **Light.** The room is lit from the window: a faint warm dither on the plaster
+  beside it, and contact shadows kept to one or two pixels under the shelf, the
+  frames, the print, the desk lip, the drawer, the rug and the cat.
+- **New objects, all of them quiet.** A photo on the wall above the clock, the
+  light switch beside the monitor, a bird passing outside the glass, rings on
+  the curtain rod, a pad and a pencil on the desk, a coaster under the mug, two
+  notes stuck to the bezel, headphones on a hook on the right wall, a stack of
+  books on the floor, and four specks of dust hanging in the light.
+- **The house in the hills** got a front door, two lit windows, a chimney with
+  smoke, a hedge round the yard, a barn with a braced gable, and the windmill
+  was rebuilt so its tower stands on the ground line instead of floating.
+
 ## The walk inside the monitor
 
 The screen is not a desktop with icons any more. It is a landscape you walk

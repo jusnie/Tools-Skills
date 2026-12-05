@@ -26,6 +26,13 @@ LEAF = '#2c4a38'
 GOLD, GOLD_L, GLOW = '#f0c070', '#fff1c9', '#fff8ea'
 SAND, SAND_D = '#f0d9b5', '#c8915f'
 FUR, STRIPE = '#c8915f', '#8a5a3b'
+# extra tones, so big surfaces can be shaded instead of flat
+WALL_L, WALL_SH = '#e4c49f', '#c2946b'
+FLOOR_SH, FLOOR_LL = '#5b3620', '#b07b52'
+WOOD_SH = '#3a2417'
+TERRA_L = '#c8603f'
+OLIVE_D = '#57613a'
+PLASTIC, PLASTIC_L = '#3b4150', '#596174'
 
 SCENE = (6, 6, 208, 176)          # what the hero frames when it is zoomed out
 SCREEN = (74, 50, 72, 42)         # the monitor's picture, and where the zoom ends
@@ -168,6 +175,15 @@ out.append('<pattern id="floor" width="48" height="16" patternUnits="userSpaceOn
            f'<rect width="48" height="16" fill="{FLOOR}"/>'
            f'<path d="M0 0h48v1H0zM0 8h48v1H0zM12 1h1v7h-1zM36 9h1v7h-1z" fill="{FLOOR_D}"/>'
            f'<path d="M18 3h8v1h-8zM2 12h6v1H2z" fill="{FLOOR_L}"/></pattern>')
+# half-tone and quarter-tone dithers: the lighting is blended, never a gradient
+for pid, colour, step in (('d-sh', '#2b1a10', 1), ('d-sh4', '#2b1a10', 2),
+                          ('d-lt', WALL_L, 1), ('d-lt4', WALL_L, 2),
+                          ('d-fl', FLOOR_SH, 1), ('d-warm', GLOW, 2)):
+    out.append(f'<pattern id="{pid}" width="2" height="2" patternUnits="userSpaceOnUse">')
+    out.append(f'<rect width="1" height="1" fill="{colour}"/>')
+    if step == 1:
+        out.append(f'<rect x="1" y="1" width="1" height="1" fill="{colour}"/>')
+    out.append('</pattern>')
 out.append(f'<clipPath id="screen-clip"><rect x="{SCREEN[0]}" y="{SCREEN[1]}" width="{SCREEN[2]}" height="{SCREEN[3]}"/></clipPath>')
 out.append('<g id="px-glyphs">')
 for ch, rows in G.items():
@@ -182,6 +198,23 @@ R(-600, -600, 1400, 744, 'url(#wall)')
 R(-600, 144, 1400, 700, 'url(#floor)')
 R(-600, 140, 1400, 4, WOOD_L)
 R(-600, 144, 1400, 2, WOOD_D)
+
+# the room is lit from one side: light pooling on the plaster by the window, and
+# contact shadows kept to two or three pixels under everything that stands
+R(56, 24, 3, 84, 'url(#d-lt4)')
+R(59, 24, 2, 84, 'url(#d-lt4)')
+# shelf, frames, and the print on the right wall
+R(150, 44, 56, 1, 'url(#d-sh)')
+R(150, 45, 56, 3, 'url(#d-sh4)')
+R(89, 37, 24, 1, 'url(#d-sh4)')
+R(161, 73, 30, 1, 'url(#d-sh)')
+R(161, 74, 30, 3, 'url(#d-sh4)')
+# the desk, and the things resting on it
+R(14, 118, 192, 1, 'url(#d-sh)')
+R(16, 119, 188, 3, 'url(#d-sh4)')
+R(70, 108, 80, 1, 'url(#d-sh4)')
+R(150, 108, 52, 1, 'url(#d-sh4)')
+R(28, 130, 34, 1, 'url(#d-sh)')
 
 # string lights: 24 bulbs, each one twinkling out of step with its neighbours
 for i in range(24):
@@ -214,6 +247,14 @@ R(34, 23, 2, 38, WOOD)
 R(15, 41, 40, 2, WOOD)
 sprite([[10, 65, 50, 3, WOOD_L]])
 
+# a bird goes past the window, on the outside of the glass
+P('M22 30h1v1h1v-1h1v1h1v1h-1v1h-1v-1h-1v1h-1v-1h-1z', '#7a6852', 'sky-day')
+
+# the curtain rod, with its rings
+for x in range(9, 61, 6):
+    R(x, 15, 2, 2, WOOD_L)
+    R(x, 15, 2, 1, '#c99a6e')
+
 # a small pot on the sill, in front of the pane
 sprite([[46, 58, 8, 7, TERRA]])
 R(45, 57, 10, 2, '#c8603f')
@@ -221,6 +262,24 @@ sprite([[43, 50, 4, 7, OLIVE], [50, 48, 4, 9, OLIVE_L], [47, 45, 4, 7, OLIVE]])
 # curtains, and their folds
 sprite([[8, 17, 8, 30, TERRA], [8, 47, 5, 18, TERRA], [54, 17, 8, 30, TERRA], [57, 47, 5, 18, TERRA], [6, 15, 58, 3, WOOD_D]])
 P('M10 20h1v26h-1zM13 20h1v26h-1zM57 20h1v26h-1zM60 20h1v26h-1z', TERRA_D)
+
+# a small photo on the wall between the frame and the shelf, hung on a nail
+sprite([[23, 68, 17, 14, WOOD]])
+R(25, 70, 13, 10, SAND)
+R(25, 70, 13, 3, '#b9c9cf')
+R(25, 73, 13, 4, '#8fa3a8')
+R(25, 77, 13, 3, MOSS)
+R(30, 72, 3, 4, '#c8603f')
+R(29, 73, 2, 2, GOLD)
+R(25, 70, 13, 1, CREAM)
+R(31, 63, 1, 5, '#8a8f98')
+R(30, 62, 3, 1, '#8a8f98')
+
+# the light switch, inside the door frame of the room
+sprite([[62, 54, 7, 9, CREAM]])
+R(64, 56, 3, 5, SAND_D)
+R(64, 57, 3, 2, WOOD_D)
+R(62, 54, 7, 1, GLOW)
 
 # framed picture: a little landscape, because every wall has one
 sprite([[86, 18, 30, 22, WOOD]])
@@ -288,6 +347,9 @@ for i in range(6):
 for y in range(155, 169, 3):
     R(44, y, 2, 1, '#c8603f')
     R(140, y, 2, 1, '#c8603f')
+R(44, 166, 96, 1, 'url(#d-sh)')
+R(46, 167, 92, 2, 'url(#d-sh4)')
+R(48, 156, 88, 1, 'url(#d-warm)')
 
 # desk
 sprite([[18, 116, 6, 46, WOOD], [196, 116, 6, 46, WOOD]])
@@ -295,6 +357,17 @@ sprite([[14, 108, 192, 3, SAND_D], [16, 111, 188, 7, FLOOR]])
 P('M20 109h30v1H20zM90 109h46v1H90zM170 109h24v1h-24z', CREAM_DD)
 sprite([[28, 118, 34, 12, FLOOR]])
 R(41, 123, 8, 2, GOLD)
+
+# on the desk: a pad with a pencil, and a coaster under the mug
+R(34, 110, 17, 6, CREAM)
+R(34, 110, 17, 1, GLOW)
+R(36, 112, 12, 1, SAND_D)
+R(36, 114, 8, 1, SAND_D)
+R(52, 111, 12, 2, GOLD)
+R(64, 111, 3, 2, '#e8a08a')
+R(51, 111, 1, 2, WOOD_D)
+R(62, 106, 16, 2, WOOD_D)
+R(63, 106, 14, 1, WOOD_M)
 # the boards: long grain, one knot, and the shadow the top throws on the apron
 for x, w in ((22, 34), (60, 22), (86, 40), (134, 18), (156, 34), (192, 8)):
     R(x, 112 + (x % 3), w, 1, SAND_D)
@@ -326,6 +399,20 @@ for x, y in ((30, 152), (86, 158), (168, 150), (58, 172), (120, 168)):
     R(x + 1, y, 1, 1, WOOD_M)
 R(146, 154, 10, 1, WOOD_M)
 R(64, 148, 8, 1, WOOD_M)
+
+# a stack of books left on the floor by the tower
+R(27, 173, 20, 4, TERRA)
+R(27, 173, 20, 1, TERRA_L)
+R(28, 170, 18, 3, OLIVE)
+R(28, 170, 18, 1, OLIVE_L)
+R(26, 167, 21, 3, MOSS)
+R(26, 167, 21, 1, '#4d7a58')
+R(29, 164, 16, 3, CREAM_D)
+R(29, 164, 16, 1, CREAM)
+R(43, 160, 3, 13, WOOD_D)
+R(43, 160, 1, 13, WOOD_M)
+R(25, 177, 24, 1, 'url(#d-sh)')
+R(27, 178, 20, 2, 'url(#d-sh4)')
 
 # slippers left by the rug
 sprite([[54, 168, 6, 3, TERRA], [62, 170, 6, 3, TERRA]])
@@ -429,6 +516,25 @@ out.append('</g>')   # the field
 out.append('</g>')   # the world, back onto the glass
 out.append('</g>')   # the glass itself
 
+# headphones on a hook on the right-hand wall
+R(201, 52, 5, 2, '#8a8f98')
+R(205, 54, 1, 2, '#8a8f98')
+P('M196 58h12v2h-2v-9h-8v9h-2z', PLASTIC)
+R(196, 60, 2, 6, PLASTIC)
+R(206, 60, 2, 6, PLASTIC)
+sprite([[194, 66, 6, 8, PLASTIC], [204, 66, 6, 8, PLASTIC]])
+R(195, 67, 4, 4, PLASTIC_L)
+R(205, 67, 4, 4, PLASTIC_L)
+R(195, 71, 4, 2, '#2a2f3a')
+R(205, 71, 4, 2, '#2a2f3a')
+
+# notes stuck to the bezel
+for nx, ny, nw, nf in ((83, 93, 9, GOLD_L), (95, 92, 7, '#d8e3c4')):
+    R(nx, ny, nw, 5, nf)
+    R(nx, ny, nw, 1, GLOW)
+    R(nx + nw - 2, ny, 2, 2, SAND_D)
+    R(nx + 1, ny + 3, nw - 3, 1, SAND_D)
+
 # the pointer, parked on the first icon; main.js moves it
 R(142, 95, 3, 2, GOLD, 'blink')
 for x, y, w, h, f in ((73, 94, 4, 4, GOLD_L), (78, 95, 3, 3, '#c8603f'), (83, 94, 5, 4, OLIVE_L)):
@@ -483,10 +589,16 @@ R(162, 101, 2, 1, '#c8603f')
 P('M161 103h1v1h2v-1h1v1h-1v1h-2v-1h-1z', WOOD)
 P('M150 101h5v1h-5zM151 104h4v-1h4v1h-4zM171 101h5v1h-5zM171 104h4v1h-4z', GLOW)
 sprite([[171, 105, 8, 2, CREAM], [184, 105, 8, 2, CREAM]])
+R(150, 106, 50, 1, 'url(#d-sh)')
+R(152, 107, 46, 1, 'url(#d-sh4)')
 for i, (x, y) in enumerate([(194, 82), (200, 74)]):
     out.append(f'<g class="zzz" style="animation-delay:{i * 1.2}s">')
     px('Z', x, y, WOOD)
     out.append('</g>')
+
+# dust hanging in the light from the window
+for dx, dy, o in ((58, 34, .8), (62, 47, .5), (59, 63, .7), (64, 78, .45)):
+    R(dx, dy, 1, 1, GLOW, 'mote', f'opacity:{o}')
 
 # ---------------------------------------------------------------- ship it
 body = '\n'.join(out)
