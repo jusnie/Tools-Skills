@@ -161,7 +161,7 @@ export default function Lanyard({ name, role, photo }) {
       <use href={`#${id}`} className="strap-stitch" />
       <use href={`#${id}`} className="strap-center" />
       <text className="strap-print" dy="4">
-        <textPath href={`#${id}`} startOffset="12">{"PORTFOLIO  •  ".repeat(3)}</textPath>
+        <textPath href={`#${id}`} startOffset="12">{"YASUDA.DEV  •  ".repeat(3)}</textPath>
       </text>
     </>
   );
@@ -170,7 +170,7 @@ export default function Lanyard({ name, role, photo }) {
     <div className="stage" ref={stage}>
       <div className="id-card" ref={card}>
         <div className="slot" />
-        <span className="id-label">PORTFOLIO ID</span>
+        <span className="id-label">YASUDA.DEV</span>
         <div className="photo">
           {photo ? (
             <img src={photo} alt={name} draggable="false" />
