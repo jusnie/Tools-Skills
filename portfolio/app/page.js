@@ -30,7 +30,12 @@ export default function Home() {
           <h1 className="sr-only">
             {profile.name}, {profile.role}
           </h1>
-          <Lanyard name={profile.name} role={profile.role} photo={profile.photo} />
+          <Lanyard
+            name={profile.name}
+            role={profile.role}
+            photo={profile.photo}
+            email={profile.email}
+          />
           <p className="hero__meta">{profile.role}</p>
           <a className="hero__cue" href="#work">
             Scroll

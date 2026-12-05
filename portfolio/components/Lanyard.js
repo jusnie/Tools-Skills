@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // A hanging ID card you can grab, pull and let bounce.
-export default function Lanyard({ name, role, photo }) {
+export default function Lanyard({ name, role, photo, email }) {
+  const [flipped, setFlipped] = useState(false);
   const stage = useRef(null);
   const card = useRef(null);
   const left = useRef(null);
@@ -96,7 +97,7 @@ export default function Lanyard({ name, role, photo }) {
       return [e.clientX - r.left, e.clientY - r.top];
     };
     const down = (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || e.target.closest("[data-no-drag]")) return;
       const [px, py] = point(e);
       grab = { dx: x - px, dy: y - py, x, y };
       vx = vy = 0;
@@ -169,28 +170,64 @@ export default function Lanyard({ name, role, photo }) {
   return (
     <div className="stage" ref={stage}>
       <div className="id-card" ref={card}>
-        <div className="slot" />
-        <span className="id-label">YASUDA.DEV</span>
-        <div className="photo">
-          {photo ? (
-            <img src={photo} alt={name} draggable="false" />
-          ) : (
-            <>
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="38" r="19" />
-                <path d="M14 100C14 75 30 63 50 63S86 75 86 100Z" />
-              </svg>
-              <span>Your photo here</span>
-            </>
-          )}
+        <div className={`id-card__flip${flipped ? " is-flipped" : ""}`}>
+          <div className="face face--front" aria-hidden={flipped}>
+            <div className="slot" />
+            <span className="id-label">YASUDA.DEV</span>
+            <div className="photo">
+              {photo ? (
+                <img src={photo} alt={name} draggable="false" />
+              ) : (
+                <>
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="38" r="19" />
+                    <path d="M14 100C14 75 30 63 50 63S86 75 86 100Z" />
+                  </svg>
+                  <span>Your photo here</span>
+                </>
+              )}
+            </div>
+            <strong>{name}</strong>
+            <small>{role}</small>
+            <div className="id-meta">
+              <span>ID No. 0001</span>
+              <span>{new Date().getFullYear()}</span>
+            </div>
+            <div className="barcode" />
+          </div>
+
+          <div className="face face--back" aria-hidden={!flipped}>
+            <div className="magstripe" />
+            <div className="back-body">
+              <p className="back-label">If found, return to</p>
+              <p className="back-mail">{email}</p>
+            </div>
+            <div className="back-rows">
+              <span>Holder</span>
+              <span>{name}</span>
+              <span>Role</span>
+              <span>{role}</span>
+              <span>Issued</span>
+              <span>{new Date().getFullYear()}</span>
+            </div>
+            <div className="barcode" />
+            <p className="back-serial">0001 · YASUDA.DEV</p>
+          </div>
         </div>
-        <strong>{name}</strong>
-        <small>{role}</small>
-        <div className="id-meta">
-          <span>ID No. 0001</span>
-          <span>{new Date().getFullYear()}</span>
-        </div>
-        <div className="barcode" />
+
+        <button
+          type="button"
+          className="flip"
+          data-no-drag
+          onClick={() => setFlipped((v) => !v)}
+          aria-pressed={flipped}
+          aria-label={flipped ? "Turn the card to the front" : "Turn the card over"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 12a8.5 8.5 0 0 1 14.4-6.1M20.5 12a8.5 8.5 0 0 1-14.4 6.1" strokeLinecap="round" />
+            <path d="M18 2.5v4h-4M6 21.5v-4h4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
 
       <svg className="rig" aria-hidden="true">

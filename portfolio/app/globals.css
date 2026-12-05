@@ -218,17 +218,10 @@ a {
   left: 0;
   z-index: 1;
   width: 264px;
-  padding: 20px 20px 16px;
-  border-radius: var(--r-lg);
-  background: var(--paper);
   color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
+  perspective: 1100px;
   transform-origin: top center;
   will-change: transform;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 24px 48px rgba(0, 0, 0, 0.45);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -239,12 +232,50 @@ a {
   cursor: grabbing;
 }
 
-.id-card > * {
+.id-card__flip {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease);
+}
+
+.id-card__flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.face--front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 16px;
+}
+
+.face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+
+.face > * {
   position: relative;
   flex-shrink: 0;
 }
 
-.id-card::before {
+.face--front::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -278,6 +309,7 @@ a {
 }
 
 .photo {
+  position: relative;
   width: 168px;
   height: 168px;
   margin-bottom: 12px;
@@ -355,6 +387,101 @@ a {
     transparent 9px 11px
   );
   opacity: 0.85;
+}
+
+.magstripe {
+  height: 44px;
+  background: var(--ink);
+}
+
+.back-body {
+  padding: 16px 20px 0;
+}
+
+.back-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.back-mail {
+  margin-top: 4px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.back-rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 16px 20px 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.back-rows span:nth-child(odd) {
+  color: var(--ink-2);
+}
+
+.back-rows span:nth-child(even) {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.face--back .barcode {
+  width: auto;
+  margin: 16px 20px 0;
+}
+
+.back-serial {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+
+.flip {
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 24, 27, 0.14);
+  background: var(--paper);
+  color: var(--ink-2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+
+.flip:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.flip:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.flip svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
 }
 
 /* Skills strip: the same list as the chips, set as a quiet ticker line. */
@@ -779,6 +906,10 @@ footer {
   .motion .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .id-card__flip {
     transition: none;
   }
 }
