@@ -99,8 +99,8 @@ export default function ScrollEffects() {
           scrollTrigger: {
             trigger: hero,
             start: "top top",
-            end: "+=85%",
-            scrub: 0.7,
+            end: "+=60%",
+            scrub: 0.6,
             pin: true,
             pinSpacing: true,
             anticipatePin: 1,

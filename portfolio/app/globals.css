@@ -138,16 +138,11 @@ html {
 /* Hero: the badge is the only object in the room. */
 .hero {
   position: relative;
-  min-height: min(92svh, 780px);
+  min-height: clamp(520px, 88svh, 760px);
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  padding: 24px clamp(20px, 5vw, 72px) 40px;
-}
-
-.stage {
-  position: absolute;
-  inset: 0;
+  padding: 24px clamp(20px, 5vw, 72px) 32px;
 }
 
 .hero__meta {
@@ -191,11 +186,14 @@ html {
   fill: none;
 }
 
-/* The lanyard itself is a three.js canvas (components/Lanyard3D.jsx); it fills
-   the stage, and the strap runs off the top edge of the hero. */
+/* The lanyard itself is a three.js canvas (components/Lanyard3D.jsx). The stage
+   is a column, not the whole viewport: on a wide screen a full-bleed canvas
+   made the card read small and the strap spread across the entire hero. */
 .stage {
   position: absolute;
   inset: 0;
+  max-width: 640px;
+  margin-inline: auto;
   z-index: 1;
 }
 
