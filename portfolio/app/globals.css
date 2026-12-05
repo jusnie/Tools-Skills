@@ -754,7 +754,9 @@ h2 {
 .copy {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 232px;
   min-height: 44px;
   margin-top: 16px;
   padding: 0 20px;

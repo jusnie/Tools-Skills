@@ -30,6 +30,7 @@ export default function ScrollEffects() {
     root.classList.add("motion");
     const turn = (side) => window.dispatchEvent(new CustomEvent("badge:side", { detail: side }));
 
+    let safety = 0;
     const ctx = gsap.context(() => {
       // Read-out bar.
       gsap.to(".progress", {
@@ -54,6 +55,18 @@ export default function ScrollEffects() {
             overwrite: true,
           }),
       });
+
+      // Safety net: anything already on screen when the page is restored from
+      // cache or the triggers are rebuilt must never stay invisible.
+      safety = setTimeout(() => {
+        gsap.utils.toArray(".reveal").forEach((el) => {
+          const box = el.getBoundingClientRect();
+          const onScreen = box.top < window.innerHeight && box.bottom > 0;
+          if (onScreen && getComputedStyle(el).opacity === "0") {
+            gsap.to(el, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", overwrite: true });
+          }
+        });
+      }, 700);
 
       // The journey line draws itself as the list comes into view.
       gsap.to(".timeline", {
@@ -84,6 +97,7 @@ export default function ScrollEffects() {
       const hero = document.querySelector(".hero");
       const lean = document.querySelector(".id-card__lean");
       if (hero) {
+        let side = "front";
         const heroTl = gsap.timeline({
           scrollTrigger: {
             trigger: hero,
@@ -93,6 +107,14 @@ export default function ScrollEffects() {
             pin: true,
             pinSpacing: true,
             anticipatePin: 1,
+            // The card turns at 45% of the hold and turns back on the way up.
+            onUpdate: (self) => {
+              const want = self.progress > 0.45 ? "back" : "front";
+              if (want !== side) {
+                side = want;
+                turn(want);
+              }
+            },
           },
         });
 
@@ -104,30 +126,23 @@ export default function ScrollEffects() {
         if (lean) {
           heroTl.to(lean, { rotationY: -14, rotationX: 8, duration: 0.6, ease: "power2.inOut" }, 0);
         }
-
-        // The side changes at the midpoint of the hold, in both directions.
-        ScrollTrigger.create({
-          trigger: hero,
-          start: "top top-=40",
-          end: "bottom top-=40",
-          onEnter: () => turn("back"),
-          onLeaveBack: () => turn("front"),
-        });
       }
 
-      // Pointer parallax on the card: a few degrees, heavily damped.
-      const tiltEl = document.querySelector(".id-card__tilt");
-      if (tiltEl) {
-        const rx = gsap.quickTo(tiltEl, "rotationX", { duration: 0.7, ease: "power3" });
-        const ry = gsap.quickTo(tiltEl, "rotationY", { duration: 0.7, ease: "power3" });
-        const move = (e) => {
-          ry((e.clientX / window.innerWidth - 0.5) * 12);
-          rx((e.clientY / window.innerHeight - 0.5) * -9);
-        };
-        window.addEventListener("pointermove", move, { passive: true });
-        ctx.add(() => window.removeEventListener("pointermove", move));
-      }
     });
+
+    // Pointer parallax on the card: a few degrees, heavily damped. Kept outside
+    // the GSAP context because it is a plain listener, not a tween.
+    const tiltEl = document.querySelector(".id-card__tilt");
+    let pointerMove = null;
+    if (tiltEl) {
+      const rx = gsap.quickTo(tiltEl, "rotationX", { duration: 0.7, ease: "power3" });
+      const ry = gsap.quickTo(tiltEl, "rotationY", { duration: 0.7, ease: "power3" });
+      pointerMove = (e) => {
+        ry((e.clientX / window.innerWidth - 0.5) * 12);
+        rx((e.clientY / window.innerHeight - 0.5) * -9);
+      };
+      window.addEventListener("pointermove", pointerMove, { passive: true });
+    }
 
     // Fonts change the measurements the triggers were built on.
     if (document.fonts?.ready) {
@@ -137,6 +152,8 @@ export default function ScrollEffects() {
     return () => {
       button?.removeEventListener("click", toTop);
       window.removeEventListener("scroll", showTop);
+      if (pointerMove) window.removeEventListener("pointermove", pointerMove);
+      clearTimeout(safety);
       ctx.revert();
       root.classList.remove("motion");
     };

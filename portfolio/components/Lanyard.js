@@ -114,7 +114,8 @@ export default function Lanyard({ name, role, photo, email }) {
     };
     // A tap is a pointer press that stays still; two taps in a row turn the card
     // over. Doing it here rather than on dblclick keeps touch and mouse the same.
-    let tap = { t: 0, x: 0, y: 0 };
+    // -Infinity, not 0: the first tap must never look like the second one.
+    let tap = { t: -Infinity, x: 0, y: 0 };
     let downAt = 0;
     let downX = 0;
     let downY = 0;
@@ -147,7 +148,7 @@ export default function Lanyard({ name, role, photo, email }) {
         const now = performance.now();
         if (now - tap.t < 340 && Math.hypot(px - tap.x, py - tap.y) < 40) {
           setFlipped((v) => !v);
-          tap = { t: 0, x: 0, y: 0 };
+          tap = { t: -Infinity, x: 0, y: 0 };
         } else {
           tap = { t: now, x: px, y: py };
         }
