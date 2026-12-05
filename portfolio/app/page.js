@@ -4,31 +4,57 @@ import CopyEmail from "../components/CopyEmail";
 import Spotlight from "../components/Spotlight";
 import { profile, projects, skills, services, journey } from "./data";
 
+const ArrowUp = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V5M6 11l6-6 6 6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const ArrowDown = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <ScrollEffects />
       <div className="top-fade" aria-hidden="true" />
 
-      <main id="top">
+      <main id="main">
         <header className="hero">
-          <div className="blob one" aria-hidden="true" />
-          <div className="blob two" aria-hidden="true" />
-          <h1 className="sr-only">{profile.name}, {profile.role}</h1>
+          <h1 className="sr-only">
+            {profile.name}, {profile.role}
+          </h1>
           <Lanyard name={profile.name} role={profile.role} photo={profile.photo} />
+          <p className="hero__meta">{profile.role}</p>
+          <a className="hero__cue" href="#work">
+            Scroll
+            <ArrowDown />
+          </a>
         </header>
 
         <div className="marquee" aria-hidden="true">
-          <div>{[...skills, ...skills, ...skills].join("  ✦  ")}</div>
+          <div>{[...skills, ...skills, ...skills].join("   ·   ")}</div>
         </div>
 
         <section id="about" className="block">
-          <h2 className="reveal">About me</h2>
-          <p className="reveal big">{profile.about}</p>
+          <h2>
+            <span className="index">01</span>
+            About
+          </h2>
+          <p className="big reveal">{profile.about}</p>
         </section>
 
         <section className="block">
-          <h2 className="reveal">What I do</h2>
+          <h2>
+            <span className="index">02</span>
+            What I do
+          </h2>
           <div className="services">
             {services.map((s, i) => (
               <div key={s.title} className="reveal" style={{ transitionDelay: `${i * 100}ms` }}>
@@ -44,11 +70,14 @@ export default function Home() {
 
         <section id="work" className="horizontal">
           <div className="sticky">
-            <h2>Selected work</h2>
+            <h2>
+              <span className="index">03</span>
+              Selected work
+            </h2>
             <div className="track">
               {projects.map((p, i) => (
-                <article key={p.title} className="card" style={{ background: p.color }}>
-                  <span>0{i + 1}</span>
+                <article key={p.title} className="card">
+                  <span className="index">0{i + 1}</span>
                   <div>
                     <h3>{p.title}</h3>
                     <p>{p.text}</p>
@@ -61,16 +90,24 @@ export default function Home() {
         </section>
 
         <section className="block">
-          <h2 className="reveal">Skills</h2>
+          <h2>
+            <span className="index">04</span>
+            Skills
+          </h2>
           <ul className="skills">
             {skills.map((s, i) => (
-              <li key={s} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>{s}</li>
+              <li key={s} className="reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+                {s}
+              </li>
             ))}
           </ul>
         </section>
 
         <section className="block">
-          <h2 className="reveal">My journey</h2>
+          <h2>
+            <span className="index">05</span>
+            Journey
+          </h2>
           <ol className="timeline">
             {journey.map((j) => (
               <li key={j.title} className="reveal">
@@ -83,19 +120,32 @@ export default function Home() {
         </section>
 
         <section id="contact" className="block contact">
-          <h2 className="reveal">Let&apos;s work together</h2>
-          <a className="reveal button" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <h2 className="reveal">Get in touch</h2>
+          <a className="button reveal" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
           <CopyEmail email={profile.email} />
           <p className="reveal">
             {profile.links.map((l) => (
-              <a key={l.label} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>
+              <a key={l.label} href={l.url} target="_blank" rel="noreferrer">
+                {l.label}
+              </a>
             ))}
           </p>
         </section>
       </main>
 
-      <footer>© {new Date().getFullYear()} {profile.name} · {profile.role}</footer>
-      <button type="button" className="to-top" aria-label="Back to top">↑</button>
+      <footer>
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>{profile.role}</span>
+      </footer>
+
+      <button type="button" className="to-top" aria-label="Back to top">
+        <ArrowUp />
+      </button>
     </>
   );
 }

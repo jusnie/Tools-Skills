@@ -2,6 +2,15 @@
   "name": "scroll-portfolio",
   "private": true,
   "version": "1.0.0",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
-  "dependencies": { "next": "^15", "react": "^19", "react-dom": "^19" }
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "geist": "^1.9.2",
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19"
+  }
 }
