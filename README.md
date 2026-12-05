@@ -5,14 +5,12 @@ and for the things they build.
 
 ## Site
 
-[`portfolio/`](portfolio) — a one-page game portfolio painted in 64-bit pixels:
-a 9:16 room at dusk that you scroll into, a lane inside the monitor that walks
-to a mailbox, four project cards, and a pixel-font identity. The paintings are
-drawn with [`skills/pixel-art-studio`](skills/pixel-art-studio/SKILL.md) (Pillow,
-hue-shifted ramps, cel shading) and emitted as SVG by the Python builders in
-`portfolio/tools/`, so the room stays crisp when the hero zooms into it. Static
-HTML, CSS and one small script. Run it with
-`python3 -m http.server 8000 --directory portfolio`.
+[`portfolio/`](portfolio) — a one-page scroll portfolio in Next.js: a lanyard ID
+card you can grab and throw in the hero, a skills marquee, an about block,
+service cards with a pointer-following spotlight, work cards that slide sideways
+as you scroll, a timeline whose line draws itself, and a contact block with a
+copy-email button. All content lives in `portfolio/app/data.js`. Run it with
+`npm install && npm run dev` inside `portfolio/` (Node 18+).
 
 ## Skills
 

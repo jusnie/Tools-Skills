@@ -1,7 +1,6 @@
 node_modules/
 __pycache__/
+.next/
 .DS_Store
 google_drive/
 *-preview.png
-portfolio/prev.svg
-portfolio/node_modules
