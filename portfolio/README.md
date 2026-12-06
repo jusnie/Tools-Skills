@@ -16,6 +16,7 @@ recoverable in git at commit `773604b`.
 
 | Section | Component | Driven by |
 | --- | --- | --- |
+| Liquid intro (plays on load, any tap skips) | `components/LiquidIntro.js` | self-contained canvas |
 | Hero lanyard ID card (3D, drag + click to turn) | `components/Lanyard3D.jsx` (React Bits) + `components/HeroCard.js` | `public/card/front.webp`, `public/card/back.webp` |
 | Skills ticker line | `app/page.js` | `skills` |
 | 01 About | `app/page.js` | `profile.about` |

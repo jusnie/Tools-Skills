@@ -11,6 +11,10 @@ const Lanyard3D = dynamic(() => import("./Lanyard3D"), { ssr: false });
 // card into a rainbow.
 export default function HeroCard() {
   const [narrow, setNarrow] = useState(false);
+  // The lanyard drops its card in on mount. While the liquid intro owns the
+  // screen that would happen unseen, so the card waits for the intro to lift
+  // (and falls back to mounting anyway if the intro never reports back).
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 720px)");
@@ -19,6 +23,22 @@ export default function HeroCard() {
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
+
+  useEffect(() => {
+    if (!document.querySelector("[data-liquid-intro]")) {
+      setVisible(true);
+      return;
+    }
+    const show = () => setVisible(true);
+    window.addEventListener("liquid-intro:done", show);
+    const fallback = setTimeout(show, 8000);
+    return () => {
+      window.removeEventListener("liquid-intro:done", show);
+      clearTimeout(fallback);
+    };
+  }, []);
+
+  if (!visible) return null;
 
   return (
     <Lanyard3D
