@@ -12,6 +12,19 @@ recoverable in git at commit `773604b`.
 
 `npm run build && npm start` for a production build.
 
+## Brand
+
+| File | What it is |
+| --- | --- |
+| `public/brand/mark.svg` | the mark alone: red tile with a cut corner, bold Y punched in ink |
+| `public/brand/lockup.svg` | mark + `YASUDA.DEV` wordmark, for paper |
+| `public/brand/lockup-reverse.svg` | the same lockup for dark grounds |
+| `public/brand/*.png` | raster exports of the above |
+| `app/icon.svg` | the mark, served as the favicon |
+
+Regenerate with `python tools/brand-logo.py` (needs `fonttools`). The wordmark is
+Geist Mono converted to outlines, so the SVGs carry no font dependency.
+
 ## What's on the page
 
 | Section | Component | Driven by |
