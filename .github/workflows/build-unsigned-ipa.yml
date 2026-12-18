@@ -29,12 +29,18 @@ jobs:
 
       - name: Package app as unsigned IPA
         run: |
-          APP_PATH=$(find "$RUNNER_TEMP/DerivedData/Build/Products" -type d -name 'ShortDramaBrowser.app' -print -quit)
-          test -n "$APP_PATH" && test -d "$APP_PATH"
+          set -euxo pipefail
+          PRODUCTS="$RUNNER_TEMP/DerivedData/Build/Products"
+          echo "Built products:"
+          find "$PRODUCTS" -maxdepth 4 -print
+          APP_PATH=$(find "$PRODUCTS" -type d -name '*.app' -print -quit)
+          test -n "$APP_PATH"
+          test -d "$APP_PATH"
           mkdir -p "$RUNNER_TEMP/package/Payload"
-          ditto "$APP_PATH" "$RUNNER_TEMP/package/Payload/ShortDramaBrowser.app"
+          ditto "$APP_PATH" "$RUNNER_TEMP/package/Payload/$(basename "$APP_PATH")"
           cd "$RUNNER_TEMP/package"
           /usr/bin/zip -qry "$GITHUB_WORKSPACE/ShortDramaBrowser-unsigned.ipa" Payload
+          test -s "$GITHUB_WORKSPACE/ShortDramaBrowser-unsigned.ipa"
 
       - name: Preserve Xcode build log for diagnostics
         if: always()
