@@ -16,16 +16,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build for iPhone and iPad (unsigned)
-        run: >-
-          xcodebuild
-          -project ShortDramaBrowser.xcodeproj
-          -scheme ShortDramaBrowser
-          -configuration Release
-          -sdk iphoneos
-          -derivedDataPath "$RUNNER_TEMP/DerivedData"
-          CODE_SIGNING_ALLOWED=NO
-          CODE_SIGNING_REQUIRED=NO
-          CODE_SIGN_IDENTITY="" 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ShortDramaBrowser.xcodeproj \
+            -scheme ShortDramaBrowser \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
 
       - name: Package app as unsigned IPA
         run: |
