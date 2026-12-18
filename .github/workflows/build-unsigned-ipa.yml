@@ -15,17 +15,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Use HeirDrama site icon when its favicon is available
+      - name: Use Shorts site icon when its favicon is available
         run: |
-          if curl --fail --location --silent --show-error https://heirdrama.com/favicon.ico -o "$RUNNER_TEMP/heirdrama.ico"; then
-            if python3 -m pip install --quiet Pillow && python3 - "$RUNNER_TEMP/heirdrama.ico" ShortDramaBrowser/Assets.xcassets/AppIcon.appiconset/AppIcon.png <<'PY'
+          if curl --fail --location --silent --show-error https://www.shorts-drama.com/favicon.ico -o "$RUNNER_TEMP/shorts.ico"; then
+            if python3 -m pip install --quiet Pillow && python3 - "$RUNNER_TEMP/shorts.ico" ShortDramaBrowser/Assets.xcassets/AppIcon.appiconset/AppIcon.png <<'PY'
           import sys
           from PIL import Image
           icon = Image.open(sys.argv[1]).convert("RGB")
           icon.resize((1024, 1024), Image.Resampling.LANCZOS).save(sys.argv[2], format="PNG")
           PY
             then
-              echo "Using the HeirDrama website favicon as the app icon."
+              echo "Using the Shorts website favicon as the app icon."
             else
               echo "Could not convert the website favicon; retaining bundled fallback icon."
             fi

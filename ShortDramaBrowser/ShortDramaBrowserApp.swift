@@ -3,10 +3,10 @@ import SwiftUI
 @main
 struct ShortDramaBrowserApp: App {
     private let homeSite = DramaSite(
-        id: "heirdrama",
-        name: "HeirDrama",
-        detail: "Browse short dramas on HeirDrama",
-        url: URL(string: "https://heirdrama.com/")!
+        id: "shorts",
+        name: "Shorts",
+        detail: "Watch short dramas on Shorts",
+        url: URL(string: "https://www.shorts-drama.com/")!
     )
 
     var body: some Scene {
