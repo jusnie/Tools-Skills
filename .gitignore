@@ -1,0 +1,5 @@
+# Local extracted payload and APK build outputs
+IORBIT/
+build/
+__pycache__/
+*.py[cod]

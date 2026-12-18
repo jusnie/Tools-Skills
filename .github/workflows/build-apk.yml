@@ -1,0 +1,114 @@
+name: Build OrbitAi APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/eb181983-tools-skills
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Install APK alignment and signing tools
+        run: sdkmanager "build-tools;35.0.0"
+
+      - name: Rebuild unsigned APK from the compiled payload
+        run: |
+          python3 scripts/rebuild_apk.py \
+            google_drive/IORBIT.zip \
+            android/index.html \
+            build/IORBIT-unsigned.apk
+
+      - name: Align, sign, and verify APK
+        run: |
+          set -euo pipefail
+
+          # setup-android puts sdkmanager below <sdk-root>/cmdline-tools/.../bin.
+          sdkmanager_path="$(command -v sdkmanager)"
+          sdk_root="${sdkmanager_path%%/cmdline-tools/*}"
+          if [[ "$sdk_root" == "$sdkmanager_path" ]]; then
+            sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/.android/sdk}}"
+          fi
+          build_tools="$sdk_root/build-tools/35.0.0"
+          test -x "$build_tools/zipalign"
+          test -x "$build_tools/apksigner"
+
+          "$build_tools/zipalign" -f -p 4 \
+            build/IORBIT-unsigned.apk \
+            build/IORBIT-aligned.apk
+
+          # This is an ephemeral test key, not a Play Store release key.
+          key_dir="$RUNNER_TEMP/orbitai-test-key"
+          mkdir -p "$key_dir"
+          keytool -genkeypair -noprompt \
+            -keystore "$key_dir/test.jks" \
+            -storetype JKS \
+            -storepass orbitai-test-password \
+            -keypass orbitai-test-password \
+            -alias orbitai-test \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 3650 \
+            -dname "CN=OrbitAi Test"
+
+          "$build_tools/apksigner" sign \
+            --ks "$key_dir/test.jks" \
+            --ks-key-alias orbitai-test \
+            --ks-pass pass:orbitai-test-password \
+            --key-pass pass:orbitai-test-password \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --out build/OrbitAi.apk \
+            build/IORBIT-aligned.apk
+
+          "$build_tools/apksigner" verify --verbose --print-certs \
+            build/OrbitAi.apk
+
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          required = {
+              "AndroidManifest.xml",
+              "classes.dex",
+              "resources.arsc",
+              "assets/www/index.html",
+          }
+          with ZipFile("build/OrbitAi.apk") as apk:
+              assert apk.testzip() is None, "APK ZIP integrity check failed"
+              names = set(apk.namelist())
+              assert required <= names, f"Missing APK entries: {required - names}"
+              assert "IORBIT/AndroidManifest.xml" not in names
+              assert apk.read("assets/www/index.html") == Path(
+                  "android/index.html"
+              ).read_bytes(), "Patched HTML was not preserved"
+          print("APK payload, ZIP integrity, and patched HTML verified")
+          PY
+
+          sha256sum build/OrbitAi.apk
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbitai-apk
+          path: build/OrbitAi.apk
+          if-no-files-found: error
+          retention-days: 30
