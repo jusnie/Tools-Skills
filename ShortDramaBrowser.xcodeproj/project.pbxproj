@@ -15,7 +15,7 @@
 		A20000000000000000000002 /* SiteChooserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteChooserView.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* DramaWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DramaWebView.swift; sourceTree = "<group>"; };
 		A20000000000000000000004 /* ShortDramaBrowser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShortDramaBrowser.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A20000000000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000000000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "ShortDramaBrowser/Assets.xcassets"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 /* Begin PBXFrameworksBuildPhase section */
 		A30000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
