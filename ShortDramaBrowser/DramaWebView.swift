@@ -3,18 +3,12 @@ import WebKit
 
 struct DramaWebView: View {
     let site: DramaSite
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             WebView(url: site.url)
                 .navigationTitle(site.name)
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button("Sites") { dismiss() }
-                    }
-                }
         }
     }
 }
