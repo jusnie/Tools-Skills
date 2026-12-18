@@ -85,6 +85,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
+          import struct
 
           required = {
               "AndroidManifest.xml",
@@ -100,7 +101,15 @@ jobs:
               assert apk.read("assets/www/index.html") == Path(
                   "android/index.html"
               ).read_bytes(), "Patched HTML was not preserved"
-          print("APK payload, ZIP integrity, and patched HTML verified")
+              resources = apk.getinfo("resources.arsc")
+              assert resources.compress_type == 0, "resources.arsc must be stored"
+              with open("build/OrbitAi.apk", "rb") as raw:
+                  raw.seek(resources.header_offset)
+                  header = raw.read(30)
+                  name_len, extra_len = struct.unpack_from("<HH", header, 26)
+                  data_offset = resources.header_offset + 30 + name_len + extra_len
+              assert data_offset % 4 == 0, "resources.arsc must be 4-byte aligned"
+          print("APK payload, ZIP integrity, patched HTML, and resources alignment verified")
           PY
 
           sha256sum build/OrbitAi.apk

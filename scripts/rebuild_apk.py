@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path, PurePosixPath
-from zipfile import ZipFile, ZipInfo
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ARCHIVE_ROOT = "IORBIT"
 HTML_ENTRY = "assets/www/index.html"
@@ -22,6 +22,9 @@ REQUIRED_ENTRIES = {
     HTML_ENTRY,
 }
 SIGNATURE_SUFFIXES = (".RSA", ".DSA", ".EC", ".SF")
+# Android 11+ (target SDK 30+) requires this table to be stored uncompressed
+# and aligned so PackageManager can memory-map it during installation.
+UNCOMPRESSED_ENTRIES = {"resources.arsc"}
 
 
 def apk_entry_name(archive_name: str) -> str:
@@ -73,15 +76,19 @@ def rebuild(archive_path: Path, patched_html_path: Path, output_path: Path) -> N
             else:
                 data = source.read(info)
 
-            # Keep the original compression method and Unix permissions, but do
-            # not carry over local-header extras from the old ZIP/APK.
+            # Keep the original compression method and Unix permissions, except
+            # for resources.arsc, which Android requires to be uncompressed.
+            # Do not carry over local-header extras from the old ZIP/APK.
+            compress_type = (
+                ZIP_STORED if entry_name in UNCOMPRESSED_ENTRIES else info.compress_type
+            )
             rebuilt_info = ZipInfo(entry_name, date_time=info.date_time)
-            rebuilt_info.compress_type = info.compress_type
+            rebuilt_info.compress_type = compress_type
             rebuilt_info.external_attr = info.external_attr
             rebuilt_info.internal_attr = info.internal_attr
             rebuilt_info.create_system = info.create_system
             rebuilt_info.comment = info.comment
-            output.writestr(rebuilt_info, data, compress_type=info.compress_type)
+            output.writestr(rebuilt_info, data, compress_type=compress_type)
             written.add(entry_name)
 
         missing = REQUIRED_ENTRIES - written
