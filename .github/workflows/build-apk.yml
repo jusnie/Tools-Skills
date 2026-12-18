@@ -7,7 +7,7 @@ on:
       - arena/eb181983-tools-skills
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -104,6 +104,21 @@ jobs:
           PY
 
           sha256sum build/OrbitAi.apk
+
+      - name: Publish APK for direct download
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp build/OrbitAi.apk OrbitAi.apk
+          git add OrbitAi.apk
+          if git diff --cached --quiet; then
+            echo "Signed APK is already up to date"
+            exit 0
+          fi
+          # [skip ci] prevents this artifact commit from starting another build.
+          git commit -m "chore: update OrbitAi APK [skip ci]"
+          git push origin "HEAD:refs/heads/arena/eb181983-tools-skills"
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
