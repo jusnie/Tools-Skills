@@ -1,0 +1,45 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ShortDramaBrowser/**'
+      - 'ShortDramaBrowser.xcodeproj/**'
+      - '.github/workflows/build-unsigned-ipa.yml'
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build for iPhone and iPad (unsigned)
+        run: >-
+          xcodebuild
+          -project ShortDramaBrowser.xcodeproj
+          -scheme ShortDramaBrowser
+          -configuration Release
+          -sdk iphoneos
+          -derivedDataPath "$RUNNER_TEMP/DerivedData"
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+
+      - name: Package app as unsigned IPA
+        run: |
+          APP_PATH="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/ShortDramaBrowser.app"
+          test -d "$APP_PATH"
+          mkdir -p "$RUNNER_TEMP/package/Payload"
+          ditto "$APP_PATH" "$RUNNER_TEMP/package/Payload/ShortDramaBrowser.app"
+          cd "$RUNNER_TEMP/package"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/ShortDramaBrowser-unsigned.ipa" Payload
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShortDramaBrowser-unsigned-ipa
+          path: ShortDramaBrowser-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
