@@ -1,0 +1,2276 @@
+{
+  "user": "jusnie",
+  "fetched_at": "2026-12-29T19:04:03.008871+00:00",
+  "sources": {
+    "contributions": "https://github.com/users/jusnie/contributions",
+    "events": "https://github.com/jusnie?tab=activity"
+  },
+  "contributions": {
+    "total": 878,
+    "days": [
+      {
+        "date": "2025-12-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2025-12-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2025-12-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2025-12-31",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-01-31",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-02-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-03-31",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-15",
+        "level": 1,
+        "count": 11
+      },
+      {
+        "date": "2026-04-16",
+        "level": 1,
+        "count": 5
+      },
+      {
+        "date": "2026-04-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-04-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-05-31",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-06-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-07-31",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-03",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-13",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-08-31",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-01",
+        "level": 1,
+        "count": 2
+      },
+      {
+        "date": "2026-09-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-03",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-09-04",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-12",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-09-13",
+        "level": 1,
+        "count": 9
+      },
+      {
+        "date": "2026-09-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-28",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-09-30",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-01",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-03",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-10-04",
+        "level": 1,
+        "count": 4
+      },
+      {
+        "date": "2026-10-05",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-06",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-07",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-09",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-10",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-10-11",
+        "level": 1,
+        "count": 6
+      },
+      {
+        "date": "2026-10-12",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-13",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-10-14",
+        "level": 1,
+        "count": 6
+      },
+      {
+        "date": "2026-10-15",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-10-16",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-20",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-21",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-22",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-23",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-10-24",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-10-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-27",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-28",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-10-29",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-10-30",
+        "level": 2,
+        "count": 22
+      },
+      {
+        "date": "2026-10-31",
+        "level": 4,
+        "count": 80
+      },
+      {
+        "date": "2026-11-01",
+        "level": 2,
+        "count": 21
+      },
+      {
+        "date": "2026-11-02",
+        "level": 1,
+        "count": 2
+      },
+      {
+        "date": "2026-11-03",
+        "level": 1,
+        "count": 4
+      },
+      {
+        "date": "2026-11-04",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-11-05",
+        "level": 1,
+        "count": 2
+      },
+      {
+        "date": "2026-11-06",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-11-07",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-11-08",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-09",
+        "level": 1,
+        "count": 2
+      },
+      {
+        "date": "2026-11-10",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-11",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-11-12",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-11-13",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-11-14",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-16",
+        "level": 1,
+        "count": 10
+      },
+      {
+        "date": "2026-11-17",
+        "level": 1,
+        "count": 9
+      },
+      {
+        "date": "2026-11-18",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-19",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-20",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-11-21",
+        "level": 3,
+        "count": 31
+      },
+      {
+        "date": "2026-11-22",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-11-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-24",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-11-25",
+        "level": 1,
+        "count": 9
+      },
+      {
+        "date": "2026-11-26",
+        "level": 2,
+        "count": 24
+      },
+      {
+        "date": "2026-11-27",
+        "level": 2,
+        "count": 19
+      },
+      {
+        "date": "2026-11-28",
+        "level": 2,
+        "count": 22
+      },
+      {
+        "date": "2026-11-29",
+        "level": 4,
+        "count": 39
+      },
+      {
+        "date": "2026-11-30",
+        "level": 2,
+        "count": 16
+      },
+      {
+        "date": "2026-12-01",
+        "level": 2,
+        "count": 23
+      },
+      {
+        "date": "2026-12-02",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-03",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-12-04",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-12-05",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-12-06",
+        "level": 1,
+        "count": 5
+      },
+      {
+        "date": "2026-12-07",
+        "level": 3,
+        "count": 33
+      },
+      {
+        "date": "2026-12-08",
+        "level": 1,
+        "count": 9
+      },
+      {
+        "date": "2026-12-09",
+        "level": 1,
+        "count": 10
+      },
+      {
+        "date": "2026-12-10",
+        "level": 1,
+        "count": 8
+      },
+      {
+        "date": "2026-12-11",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-12",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-12-13",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-12-14",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-12-15",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-16",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "date": "2026-12-17",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-18",
+        "level": 4,
+        "count": 48
+      },
+      {
+        "date": "2026-12-19",
+        "level": 4,
+        "count": 227
+      },
+      {
+        "date": "2026-12-20",
+        "level": 3,
+        "count": 28
+      },
+      {
+        "date": "2026-12-21",
+        "level": 2,
+        "count": 13
+      },
+      {
+        "date": "2026-12-22",
+        "level": 2,
+        "count": 16
+      },
+      {
+        "date": "2026-12-23",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-24",
+        "level": 2,
+        "count": 13
+      },
+      {
+        "date": "2026-12-25",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-26",
+        "level": 0,
+        "count": 0
+      },
+      {
+        "date": "2026-12-27",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "date": "2026-12-28",
+        "level": 2,
+        "count": 16
+      },
+      {
+        "date": "2026-12-29",
+        "level": 3,
+        "count": 33
+      }
+    ],
+    "first_date": "2025-12-28",
+    "last_date": "2026-12-29",
+      "note": "Public contribution calendar and public repository commits only; no private repository commit details are requested."
+  },
+  "recent_commits": [
+    {
+      "sha": "326bbc7b7f1f51eb8869081b3ad1895d990f0999",
+      "short_sha": "326bbc7",
+      "message": "Merge pull request #11 from jusnie/feat/bronze-8",
+      "date": "2026-12-28T18:41:19Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/326bbc7b7f1f51eb8869081b3ad1895d990f0999"
+    },
+    {
+      "sha": "32ff8010bfe19a9e589d99720807df915b80d205",
+      "short_sha": "32ff801",
+      "message": "chore: bronze climb entry 8",
+      "date": "2026-12-28T18:41:14Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/32ff8010bfe19a9e589d99720807df915b80d205"
+    },
+    {
+      "sha": "cffc5c5229f95aa18eba70ef21b836eae491d333",
+      "short_sha": "cffc5c5",
+      "message": "Merge pull request #7 from jusnie/feat/bronze-4",
+      "date": "2026-12-28T18:40:35Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/cffc5c5229f95aa18eba70ef21b836eae491d333"
+    },
+    {
+      "sha": "2b39300cbbe5c4eca0b3446ee0a8d83ded5fff26",
+      "short_sha": "2b39300",
+      "message": "chore: bronze climb entry 4",
+      "date": "2026-12-28T18:40:29Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/2b39300cbbe5c4eca0b3446ee0a8d83ded5fff26"
+    },
+    {
+      "sha": "164368d84f66fb429368af8fe642a5d6f13013e7",
+      "short_sha": "164368d",
+      "message": "Merge pull request #5 from jusnie/feat/bronze-2",
+      "date": "2026-12-28T18:40:13Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/164368d84f66fb429368af8fe642a5d6f13013e7"
+    },
+    {
+      "sha": "bd305a201e7d374ae75c70da6eb83a4068f1d8d0",
+      "short_sha": "bd305a2",
+      "message": "chore: bronze climb entry 2",
+      "date": "2026-12-28T18:40:06Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/bd305a201e7d374ae75c70da6eb83a4068f1d8d0"
+    },
+    {
+      "sha": "9a9be09d2531b4b272cced6b0515c899273d2935",
+      "short_sha": "9a9be09",
+      "message": "docs: update audit captures with liquid glass navigation and lens",
+      "date": "2026-12-28T18:34:45Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/9a9be09d2531b4b272cced6b0515c899273d2935"
+    },
+    {
+      "sha": "ccc874b09d33be50c0705eec585457109baa6257",
+      "short_sha": "ccc874b",
+      "message": "Merge pull request #3 from jusnie/feat/achievements-coauthor",
+      "date": "2026-12-28T18:30:50Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/ccc874b09d33be50c0705eec585457109baa6257"
+    },
+    {
+      "sha": "135b98ba61b93a8608a089fe96619a40ca403bf7",
+      "short_sha": "135b98b",
+      "message": "chore: add co-authored achievement marker",
+      "date": "2026-12-28T18:30:41Z",
+      "repo": "jusnie/Tools-Skills",
+      "repo_name": "Tools-Skills",
+      "branch": "main",
+      "url": "https://github.com/jusnie/Tools-Skills/commit/135b98ba61b93a8608a089fe96619a40ca403bf7"
+    },
+    {
+      "sha": "5aec20011b25570ada500086c5396468e7c503e8",
+      "short_sha": "5aec200",
+      "message": "feat(ios): liquid glass navigation bar with interactive sliding lens [ios-player-audit]",
+      "date": "2026-12-28T16:54:05Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/5aec20011b25570ada500086c5396468e7c503e8"
+    },
+    {
+      "sha": "adee41e369a69d1e6b87b8ee92036c265a35f173",
+      "short_sha": "adee41e",
+      "message": "docs: add device framing to audit screenshots for clear Light Mode boundary definition",
+      "date": "2026-12-28T15:51:30Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/adee41e369a69d1e6b87b8ee92036c265a35f173"
+    },
+    {
+      "sha": "450bf5c00598b54c8152a0d9533a0cfe6f0f48b4",
+      "short_sha": "450bf5c",
+      "message": "fix(ios): add color tokens and break down nav bar expressions [ios-player-audit]",
+      "date": "2026-12-28T10:49:08Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/450bf5c00598b54c8152a0d9533a0cfe6f0f48b4"
+    },
+    {
+      "sha": "55d424d3f72aa0de562c67b5fb3484574eb4be3b",
+      "short_sha": "55d424d",
+      "message": "fix(ios): use Int for scrollToSectionId in HomeView and PlayerAuditView [ios-player-audit]",
+      "date": "2026-12-27T19:11:12Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/55d424d3f72aa0de562c67b5fb3484574eb4be3b"
+    },
+    {
+      "sha": "453bca917c75900a2972e61c78607370482fb27f",
+      "short_sha": "453bca9",
+      "message": "feat(ios): implement Home screen strictly matching home_section_ui_spec.md and style JSON [ios-player-audit]",
+      "date": "2026-12-27T17:43:49Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/453bca917c75900a2972e61c78607370482fb27f"
+    },
+    {
+      "sha": "9210cc85fea9adf3850b55f9c5b702cbd54ffdaa",
+      "short_sha": "9210cc8",
+      "message": "[ios-player-audit] Remove GlassEffectContainer group merging and render clean compact liquid glass tab bar directly from style JSON",
+      "date": "2026-12-27T16:01:52Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/9210cc85fea9adf3850b55f9c5b702cbd54ffdaa"
+    },
+    {
+      "sha": "033d361ded9f5ca262863f742bf2c76fad3be00c",
+      "short_sha": "033d361",
+      "message": "[ios-player-audit] Port UI/UX directly from apple-music-style.json: main.tabs (home;playlists;library;search), no indicator pill, compact liquid glass dock and capsule mini player",
+      "date": "2026-12-27T15:42:34Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/033d361ded9f5ca262863f742bf2c76fad3be00c"
+    },
+    {
+      "sha": "ff67c0f40153ecf018f9bb519cce630d2ad4b90f",
+      "short_sha": "ff67c0f",
+      "message": "fix(ios): use AppleMusicStyleTheme.mutedText in SettingsView and add audit watcher [ios-player-audit]",
+      "date": "2026-12-27T10:17:41Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/ff67c0f40153ecf018f9bb519cce630d2ad4b90f"
+    },
+    {
+      "sha": "ea46037ca6809991e65d6c76292a5ff302f3dae1",
+      "short_sha": "ea46037",
+      "message": "feat(ios): port Apple Music style & 394 SF symbols to native Swift, remove old audit shots [ios-player-audit]",
+      "date": "2026-12-27T09:55:31Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/ea46037ca6809991e65d6c76292a5ff302f3dae1"
+    },
+    {
+      "sha": "c70eb5f1c33a031cfe27a3be3ea05b6de572532f",
+      "short_sha": "c70eb5f",
+      "message": "docs(audit): save latest iOS audit captures and composite for Apple Music style",
+      "date": "2026-12-27T07:46:47Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/c70eb5f1c33a031cfe27a3be3ea05b6de572532f"
+    },
+    {
+      "sha": "07ae24a62f3ec665ad830a1b7c2cca2b39ef1f7f",
+      "short_sha": "07ae24a",
+      "message": "feat(ios): integrate Apple Music full application style & consolidate skin [player-audit]",
+      "date": "2026-12-27T02:35:05Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/07ae24a62f3ec665ad830a1b7c2cca2b39ef1f7f"
+    },
+    {
+      "sha": "edc5b58a0ef465b3a0bfab92c73a166d0d43d28b",
+      "short_sha": "edc5b58",
+      "message": "docs(audit): add full iOS app screenshot audits across all screens and composite [skip ci]",
+      "date": "2026-12-27T02:10:09Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/edc5b58a0ef465b3a0bfab92c73a166d0d43d28b"
+    },
+    {
+      "sha": "2e16087e85b99e92c13566c4644be4b26947fc3f",
+      "short_sha": "2e16087",
+      "message": "Merge pull request #12 from jusnie/arena/686eb346-aureatine",
+      "date": "2026-12-27T01:43:02Z",
+      "repo": "jusnie/aureatine",
+      "repo_name": "aureatine",
+      "branch": "main",
+      "url": "https://github.com/jusnie/aureatine/commit/2e16087e85b99e92c13566c4644be4b26947fc3f"
+    },
+    {
+      "sha": "8e6c9d780a3f2a77eded42241224657fa1a0f280",
+      "short_sha": "8e6c9d7",
+      "message": "Give the switch real AI and Coach roles",
+      "date": "2026-12-27T01:42:55Z",
+      "repo": "jusnie/aureatine",
+      "repo_name": "aureatine",
+      "branch": "main",
+      "url": "https://github.com/jusnie/aureatine/commit/8e6c9d780a3f2a77eded42241224657fa1a0f280"
+    },
+    {
+      "sha": "9375704a1bb9c941536ae90e1f6077bdaf91c174",
+      "short_sha": "9375704",
+      "message": "docs(audit): update responsive iOS Apple Music 13 captures and matched comparison [skip ci]",
+      "date": "2026-12-27T01:12:26Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/9375704a1bb9c941536ae90e1f6077bdaf91c174"
+    },
+    {
+      "sha": "6d1309d9eca528236f14d8b957e236120fe386de",
+      "short_sha": "6d1309d",
+      "message": "fix(ios): make AppleMusic13 player responsive across all device sizes without stretching [player-audit]",
+      "date": "2026-12-27T00:54:48Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/6d1309d9eca528236f14d8b957e236120fe386de"
+    },
+    {
+      "sha": "10d1a607a55f93a4ab68dd566cfda8901bf7dfdd",
+      "short_sha": "10d1a60",
+      "message": "docs(audit): update 1:1 matched Android vs iOS player and lyrics audit captures",
+      "date": "2026-12-26T19:20:51Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/10d1a607a55f93a4ab68dd566cfda8901bf7dfdd"
+    },
+    {
+      "sha": "cb4757c6d7c03d07d3586a699f0cf64a7ad37bad",
+      "short_sha": "cb4757c",
+      "message": "ci(ios): switch runner to macos-latest to avoid macos-15 capacity queue [player-audit]",
+      "date": "2026-12-26T19:10:10Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/cb4757c6d7c03d07d3586a699f0cf64a7ad37bad"
+    },
+    {
+      "sha": "d36ea5abcafaf3283b3a4916ef486b8b23f3ec1f",
+      "short_sha": "d36ea5a",
+      "message": "fix(ios): align NowPlayingView line-for-line to Android AppleMusic13 Reference [player-audit]",
+      "date": "2026-12-26T18:44:17Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/d36ea5abcafaf3283b3a4916ef486b8b23f3ec1f"
+    },
+    {
+      "sha": "baf2925c6cdce497fb31ba2d626e774cb8214158",
+      "short_sha": "baf2925",
+      "message": "docs(audit): update side-by-side player match with real artwork capture",
+      "date": "2026-12-26T18:37:54Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/baf2925c6cdce497fb31ba2d626e774cb8214158"
+    },
+    {
+      "sha": "32668cf5338ba654b41fc52298e1fd070d25eb48",
+      "short_sha": "32668cf",
+      "message": "fix(ios): clear dynamic island for now playing header and offset cover artwork [player-audit]",
+      "date": "2026-12-26T18:36:47Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/32668cf5338ba654b41fc52298e1fd070d25eb48"
+    },
+    {
+      "sha": "0b97db6a063c4b7807a86052cd8dfe2b43c3198a",
+      "short_sha": "0b97db6",
+      "message": "fix(ios): restore real 1989 album art fixture, add PLAYING FROM top bar header and ambient gradient backdrop [player-audit]",
+      "date": "2026-12-26T18:16:41Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/0b97db6a063c4b7807a86052cd8dfe2b43c3198a"
+    },
+    {
+      "sha": "b2879d467a4d459a35ad51f3e01016827a12634a",
+      "short_sha": "b2879d4",
+      "message": "docs(audit): update latest visual audit captures after screen zoom and glass gradient fix",
+      "date": "2026-12-26T17:44:21Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/b2879d467a4d459a35ad51f3e01016827a12634a"
+    },
+    {
+      "sha": "d07c23ac0cead10a3d6a15ad7bca3839d8cea936",
+      "short_sha": "d07c23a",
+      "message": "fix(ios): adjust lyrics top padding to clear dynamic island, enable full-bleed glass blur and retry launch [player-audit]",
+      "date": "2026-12-26T15:52:29Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/d07c23ac0cead10a3d6a15ad7bca3839d8cea936"
+    },
+    {
+      "sha": "76e765f49962854b13610296591184196e0d74f9",
+      "short_sha": "76e765f",
+      "message": "fix(ios): ensure lyrics header respects top safe area while glass blur stays full bleed [player-audit]",
+      "date": "2026-12-26T15:39:09Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/76e765f49962854b13610296591184196e0d74f9"
+    },
+    {
+      "sha": "14fdd624b8405b2eed09bbd05f2f2be5e2cce42a",
+      "short_sha": "14fdd62",
+      "message": "fix(ios): remove extraneous closing brace in NowPlayingView [player-audit]",
+      "date": "2026-12-26T15:27:55Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/14fdd624b8405b2eed09bbd05f2f2be5e2cce42a"
+    },
+    {
+      "sha": "f67be6574ebb100978c1b5fd2746ef22230fac4d",
+      "short_sha": "f67be65",
+      "message": "fix(ios): remove cut black bottom, apply Android blue glass blur wash, and match header buttons [player-audit]",
+      "date": "2026-12-26T15:16:12Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/f67be6574ebb100978c1b5fd2746ef22230fac4d"
+    },
+    {
+      "sha": "59bc8966939ad55875d8b5c2ec1d7ec1b5c7ad0a",
+      "short_sha": "59bc896",
+      "message": "fix(ios): async reload album artwork fixture without blocking launch [player-audit]",
+      "date": "2026-12-26T14:49:22Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/59bc8966939ad55875d8b5c2ec1d7ec1b5c7ad0a"
+    },
+    {
+      "sha": "95131c9f9660eab98ebba697ecf83d392c26949d",
+      "short_sha": "95131c9",
+      "message": "fix(ios): pre-populate live album artwork before capturing first deck [player-audit]",
+      "date": "2026-12-26T14:27:54Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/95131c9f9660eab98ebba697ecf83d392c26949d"
+    },
+    {
+      "sha": "ed6899c12b6f466614650765b883ccc882b66bd0",
+      "short_sha": "ed6899c",
+      "message": "ci(ios): target macos-15 runner pool to bypass macos-14 queue constraints [player-audit]",
+      "date": "2026-12-26T14:15:02Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/ed6899c12b6f466614650765b883ccc882b66bd0"
+    },
+    {
+      "sha": "a3363d5b8592cc95b1e5ccb41fe4e3e066cb7f31",
+      "short_sha": "a3363d5",
+      "message": "fix(audit): ensure simulator app launches before data container retrieval [player-audit]",
+      "date": "2026-12-26T13:27:20Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/a3363d5b8592cc95b1e5ccb41fe4e3e066cb7f31"
+    },
+    {
+      "sha": "8caa63c29d83360297e582b880c325d1f338947d",
+      "short_sha": "8caa63c",
+      "message": "fix(audit): terminate simulator app only after first launch with safe timeout [player-audit]",
+      "date": "2026-12-26T13:15:17Z",
+      "repo": "jusnie/Derbis",
+      "repo_name": "Derbis",
+      "branch": "arena/db458541-derbis",
+      "url": "https://github.com/jusnie/Derbis/commit/8caa63c29d83360297e582b880c325d1f338947d"
+    }
+  ],
+  "public_events_sample": {
+    "count": 197,
+    "first_date": "2026-12-20",
+    "last_date": "2026-12-28",
+    "types": {
+      "PushEvent": 127,
+      "DeleteEvent": 7,
+      "CreateEvent": 15,
+      "PullRequestEvent": 46,
+      "IssuesEvent": 2
+    },
+    "note": "Events API sample is capped at 300 public events; it is not used for the yearly grid."
+  }
+}

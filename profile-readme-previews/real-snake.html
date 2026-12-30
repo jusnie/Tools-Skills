@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Real Snake — what GitHub creators use</title>
+  <style>
+    :root{--bg:#0d1117;--panel:#151b24;--panel2:#1a2230;--text:#f0f3f8;--muted:#9aa7b8;--line:#2a3442;--accent:#40c463;--mint:#7ee7d4;--pink:#ff6b9d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    header{padding:56px 0 24px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font:700 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:18px 0 8px;font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.045em}
+    .subtitle{max-width:900px;margin:0;color:var(--muted);font-size:18px}
+    .notice{margin:24px 0 0;padding:14px 17px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--muted);font-size:14px}
+    .notice strong{color:var(--text)}
+    .section{padding:34px 0 8px}.section h2{margin:0 0 6px;font-size:26px}.section p.lead{margin:0 0 18px;color:var(--muted);font-size:15px}
+    .demo{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:18px}
+    .demo h3{margin:0 0 12px;font-size:17px}.demo .tag{color:var(--accent);font:700 10px ui-monospace,Consolas,monospace;letter-spacing:.12em;margin-left:8px}
+    .demo img,.demo picture img{display:block;width:100%;height:auto;border-radius:8px;background:#ffffff08}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .creators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px;padding:0;list-style:none}
+    .creators li{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
+    .creators b{display:block;font-size:15px}.creators span{color:var(--muted);font-size:12.5px}
+    pre{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#0a0e13;color:#c9e8d4;font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;max-height:520px}
+    .steps{counter-reset:s;margin:0 0 22px;padding:0;list-style:none}
+    .steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line);color:var(--muted);font-size:14.5px}
+    .steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:8px;background:var(--accent);color:#0a1f10;display:flex;align-items:center;justify-content:center;font-weight:800}
+    .steps b{color:var(--text)}
+    footer{padding:26px 0 44px;color:var(--muted);font-size:13.5px}
+    .back{display:inline-flex;gap:8px;align-items:center;margin-top:26px;padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:650;font-size:14px}
+    .back:hover{border-color:var(--accent)}
+    @media(max-width:860px){.grid2{grid-template-columns:1fr}.creators{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">🟩 The real deal · verified on live profiles</span>
+    <h1>The snake GitHub creators actually use</h1>
+    <p class="subtitle">Almost every profile with this animation runs <strong><a href="https://github.com/Platane/snk" target="_blank" rel="noopener">Platane/snk</a></strong> (6.2k ⭐, GitHub Marketplace). A GitHub Action reads your <strong>real contribution graph</strong>, generates an animated SVG where the snake eats your actual contributions, and refreshes it automatically. Nothing fake — it is your real GitHub data, on GitHub's own render.</p>
+    <div class="notice"><strong>Verified examples below.</strong> I checked these profiles live: the author's own profile embeds it, and code search returns dozens of profile READMEs using the exact same <code>github-contribution-grid-snake.svg</code> pattern.</div>
+    <a class="back" href="/">← Back to the 16-design gallery</a>
+  </header>
+
+  <section class="section">
+    <h2>1 · The real animations, live</h2>
+    <p class="lead">These are the genuine <code>Platane/snk</code> output files from its official <code>output</code> branch — the exact kind of file that would live on your profile.</p>
+
+    <div class="demo">
+      <h3>Classic GitHub light + dark <span class="tag">AUTO-SWITCHES WITH YOUR GITHUB THEME</span></h3>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="real-snake/github-contribution-grid-snake-dark.svg?v=nokia3" />
+        <source media="(prefers-color-scheme: light)" srcset="real-snake/github-contribution-grid-snake.svg?v=nokia3" />
+        <img alt="official github contribution grid snake animation" src="real-snake/github-contribution-grid-snake.svg?v=nokia3">
+      </picture>
+    </div>
+
+    <div class="grid2">
+      <div class="demo">
+        <h3>Ocean colors <span class="tag">CUSTOM PALETTE</span></h3>
+        <img src="real-snake/github-contribution-grid-snake-ocean.svg?v=nokia3" alt="official snake animation, ocean palette" loading="lazy">
+      </div>
+      <div class="demo">
+        <h3>Grey / monochrome <span class="tag">CUSTOM PALETTE</span></h3>
+        <img src="real-snake/github-contribution-grid-snake-grey.svg?v=nokia3" alt="official snake animation, grey palette" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2 · Creators with this exact snake on their profile README</h2>
+    <p class="lead">Verified just now via GitHub code search + reading their READMEs directly.</p>
+    <ul class="creators">
+      <li><b><a href="https://github.com/Platane" target="_blank" rel="noopener">Platane</a></b><span>Author of snk · his own profile README embeds the dark/light snake picture block</span></li>
+      <li><b><a href="https://github.com/mishmanners" target="_blank" rel="noopener">Mish Manners</a></b><span>“Watch my contribution graph get eaten by the snake 🐍” — embeds github-snake.svg from her output branch</span></li>
+      <li><b><a href="https://github.com/george-gca" target="_blank" rel="noopener">George GCA</a></b><span>Runs <code>snake.yml</code> with Platane/snk/svg-only@v3 on his profile repo</span></li>
+      <li><b><a href="https://github.com/evypersonal" target="_blank" rel="noopener">evypersonal</a></b><span>Profile README snake via the same svg-only workflow (cobrinha.yml)</span></li>
+      <li><b><a href="https://github.com/JayantGoel001" target="_blank" rel="noopener">JayantGoel001</a></b><span>Profile repo with snake.yml + 3D profile + WakaTime automations</span></li>
+      <li><b><a href="https://github.com/GabrielaSenna" target="_blank" rel="noopener">GabrielaSenna</a></b><span>Profile README using github-contribution-grid-snake.svg</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>3 · What I would install on <code>jusnie/jusnie</code></h2>
+    <p class="lead">The same setup those creators run — copied from the proven configs, adapted to your username.</p>
+
+    <ol class="steps">
+      <li><b>Add the workflow</b> <code>.github/workflows/snake.yml</code> to your profile repo (below). It runs on every push + daily, and writes the SVGs to an <code>output</code> branch so <code>main</code> stays clean.</li>
+      <li><b>Run it once</b> (I trigger it via the API, or you click “Run workflow” in the Actions tab) → generates <code>github-contribution-grid-snake.svg</code> + <code>-dark.svg</code> from your real 878-contribution graph.</li>
+      <li><b>Embed the picture block</b> in your README (below) — GitHub automatically shows dark or light version to match each visitor's theme.</li>
+      <li><b>Done forever</b> — the cron keeps it fresh every day; no manual regeneration, unlike static GIFs.</li>
+    </ol>
+
+    <div class="grid2">
+      <div class="demo">
+        <h3><code>.github/workflows/snake.yml</code> <span class="tag">EXACTLY WHAT GEORGE-GCA + EVYPERSONAL RUN</span></h3>
+<pre>name: Generate Snake Animation
+
+on:
+  schedule:
+    - cron: "0 */24 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: generate github-contribution-grid-snake.svg
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: push to the output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}</pre>
+      </div>
+      <div class="demo">
+        <h3>README embed <span class="tag">DARK + LIGHT AUTO-SWITCH</span></h3>
+<pre>&lt;picture&gt;
+  &lt;source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/jusnie/jusnie/output/github-contribution-grid-snake-dark.svg"
+  /&gt;
+  &lt;source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/jusnie/jusnie/output/github-contribution-grid-snake.svg"
+  /&gt;
+  &lt;img
+    alt="github contribution grid snake animation"
+    src="https://raw.githubusercontent.com/jusnie/jusnie/output/github-contribution-grid-snake.svg"
+  /&gt;
+&lt;/picture&gt;
+
+_Generated with
+[Platane/snk](https://github.com/Platane/snk)_</pre>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:18px"><strong>One-time requirement:</strong> your profile repo needs <em>Settings → Actions → General → Workflow permissions → “Read and write”</em> so the action can push the <code>output</code> branch. I can check/set this via the API when installing.</div>
+  </section>
+
+  <footer>Real data, real creators, zero mockups. The 16 hand-drawn design previews remain in the <a href="/">gallery</a> if you still want a full custom theme around the snake.</footer>
+</div>
+</body>
+</html>
