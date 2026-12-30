@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Yasuda.Dev — README Preview Gallery</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #151b24;
+      --panel-2: #1a2230;
+      --text: #f0f3f8;
+      --muted: #9aa7b8;
+      --line: #2a3442;
+      --accent: #9baaff;
+      --mint: #7ee7d4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% -10%, rgba(155, 170, 255, .16), transparent 32rem),
+        radial-gradient(circle at 92% 4%, rgba(126, 231, 212, .09), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1440px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 64px 0 34px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--mint);
+      font: 700 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--mint);
+      box-shadow: 0 0 0 5px rgba(126, 231, 212, .1);
+    }
+    h1 { margin: 18px 0 8px; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -.045em; }
+    .subtitle { max-width: 760px; margin: 0; color: var(--muted); font-size: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--panel); color: var(--text); text-decoration: none; font-weight: 650; font-size: 14px;
+    }
+    .button:hover { border-color: var(--accent); background: var(--panel-2); }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: #111522; }
+    .notice {
+      margin: 28px 0 0; padding: 14px 17px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+      border-radius: 10px; background: rgba(21, 27, 36, .8); color: var(--muted); font-size: 14px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 34px 0 60px; }
+    .card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    }
+    .preview-link { display: block; position: relative; overflow: hidden; background: #090c11; }
+    .preview-link img { display: block; width: 100%; height: auto; transition: transform .25s ease; }
+    .preview-link:hover img { transform: scale(1.012); }
+    .number {
+      position: absolute; top: 14px; left: 14px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px; background: rgba(13, 17, 23, .86); color: #fff;
+      font: 700 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em;
+      backdrop-filter: blur(8px);
+    }
+    .info { padding: 20px 22px 22px; border-top: 1px solid var(--line); }
+    .info h2 { margin: 0; font-size: 23px; line-height: 1.25; }
+    .info p { min-height: 48px; margin: 7px 0 16px; color: var(--muted); font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .links a { font-size: 13px; text-decoration: none; }
+    .links .button { min-height: 36px; padding: 6px 12px; }
+    footer { padding: 0 0 46px; color: var(--muted); font-size: 14px; }
+    footer strong { color: var(--text); }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 24px, 680px); }
+      header { padding-top: 40px; }
+      .grid { grid-template-columns: 1fr; gap: 22px; }
+      .info p { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow"><span class="dot"></span> Live preview · 16 concepts</div>
+      <h1>Yasuda.Dev README Lab</h1>
+      <p class="subtitle">Sixteen distinct directions for your GitHub profile, built with your real projects, links, artwork, public commits, and contribution data. Open any design full-size, then inspect its matching Markdown draft.</p>
+      <div class="toolbar">
+        <a class="button primary" href="real-snake.html?v=nokia3" style="background:#40c463;border-color:#40c463;color:#06220e">🟩 THE REAL SNAKE creators use →</a>
+        <a class="button primary" href="commits.html">NEW: Commit + Snake 09–16 →</a>
+        <a class="button" href="#designs">Original 01–08 ↓</a>
+        <a class="button" href="contact-sheet-all.png?v=nokia2" target="_blank" rel="noopener">All-16 contact sheet ↗</a>
+        <a class="button" href="README.md" target="_blank" rel="noopener">Gallery &amp; apply instructions ↗</a>
+      </div>
+      <p class="notice"><strong>Preview status:</strong> this is a live gallery of design mockups—not your published GitHub profile. The live <code>jusnie/jusnie</code> README has not been changed. Numbers in the images are snapshots; the Markdown drafts use live GitHub badges.</p>
+    </header>
+
+    <main class="grid" id="designs">
+      <article class="card">
+        <a class="preview-link" href="png/01-github-dark.png?v=nokia2" target="_blank" rel="noopener"><span class="number">01</span><img src="png/01-github-dark.png?v=nokia2" alt="GitHub Dark README design preview" width="1200" height="1600"></a>
+        <div class="info"><h2>GitHub Dark</h2><p>Native dark UI, periwinkle accents, and your existing animated artwork.</p><div class="links"><a class="button primary" href="png/01-github-dark.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/01-github-dark.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/01-github-dark.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/02-minimal-light.png?v=nokia2" target="_blank" rel="noopener"><span class="number">02</span><img src="png/02-minimal-light.png?v=nokia2" alt="Minimal Light README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Minimal Light</h2><p>Quiet typography, thin rules, and generous whitespace.</p><div class="links"><a class="button primary" href="png/02-minimal-light.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/02-minimal-light.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/02-minimal-light.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/03-terminal-green.png?v=nokia2" target="_blank" rel="noopener"><span class="number">03</span><img src="png/03-terminal-green.png?v=nokia2" alt="Terminal Green README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Terminal Green</h2><p>Monospace type, command-line personality, and subtle scanlines.</p><div class="links"><a class="button primary" href="png/03-terminal-green.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/03-terminal-green.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/03-terminal-green.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/04-gradient-glass.png?v=nokia2" target="_blank" rel="noopener"><span class="number">04</span><img src="png/04-gradient-glass.png?v=nokia2" alt="Gradient Glass README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Gradient Glass</h2><p>Soft gradients, translucent cards, and lavender-mint accents.</p><div class="links"><a class="button primary" href="png/04-gradient-glass.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/04-gradient-glass.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/04-gradient-glass.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/05-brutalist-pop.png?v=nokia2" target="_blank" rel="noopener"><span class="number">05</span><img src="png/05-brutalist-pop.png?v=nokia2" alt="Brutalist Pop README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Brutalist Pop</h2><p>Bold blocks, thick borders, offset shadows, and bright color.</p><div class="links"><a class="button primary" href="png/05-brutalist-pop.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/05-brutalist-pop.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/05-brutalist-pop.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/06-editorial-serif.png?v=nokia2" target="_blank" rel="noopener"><span class="number">06</span><img src="png/06-editorial-serif.png?v=nokia2" alt="Editorial Serif README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Editorial Serif</h2><p>A magazine layout with warm paper tones and serif headlines.</p><div class="links"><a class="button primary" href="png/06-editorial-serif.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/06-editorial-serif.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/06-editorial-serif.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/07-mobile-first.png?v=nokia2" target="_blank" rel="noopener"><span class="number">07</span><img src="png/07-mobile-first.png?v=nokia2" alt="Mobile First README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Mobile First</h2><p>A narrow single column with app-store-style project cards.</p><div class="links"><a class="button primary" href="png/07-mobile-first.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/07-mobile-first.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/07-mobile-first.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+      <article class="card">
+        <a class="preview-link" href="png/08-derbis-studio.png?v=nokia2" target="_blank" rel="noopener"><span class="number">08</span><img src="png/08-derbis-studio.png?v=nokia2" alt="Derbis Studio README design preview" width="1200" height="1600" loading="lazy"></a>
+        <div class="info"><h2>Derbis Studio</h2><p>A music-led hero, colorful waveform, and project tracklist.</p><div class="links"><a class="button primary" href="png/08-derbis-studio.png?v=nokia2" target="_blank" rel="noopener">Full preview ↗</a><a class="button" href="options/08-derbis-studio.md" target="_blank" rel="noopener">README draft</a><a class="button" href="headers/08-derbis-studio.png?v=nokia2" target="_blank" rel="noopener">Header</a></div></div>
+      </article>
+    </main>
+
+    <footer><strong>Pick a number from 01–16.</strong> Every design has a full-size PNG, complete README draft, and matching header artwork. Designs 09–16 also include real public commits and a looping contribution-snake GIF. No external scripts, fonts, or trackers are used by this gallery.</footer>
+  </div>
+</body>
+</html>
